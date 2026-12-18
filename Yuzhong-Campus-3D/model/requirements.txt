@@ -1,0 +1,6 @@
+numpy==2.3.5
+scipy==1.17.0
+shapely==2.2.0
+mapbox-earcut==2.1.0
+# Optional, for adding fresh characters not already in src/glyphs.json:
+# fonttools==4.69.1

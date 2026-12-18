@@ -1,0 +1,887 @@
+{
+  "scope": "控制点逐一留出后，公开导览/斜照与路网参考点的平面差异。这不是仪器测得的地面精度。斜照按局部平面近似，不能反算楼高。",
+  "source": "SOURCES.md · PLAN, WINTER, OSM. © OpenStreetMap contributors, ODbL 1.0",
+  "surveys": [
+    {
+      "reference": "PLAN",
+      "note": "矩阵乘列向量 [u,v,1]，最后一行为 3 行时使用齐次除法。图像宽度按下列像素数等比缩放，像素坐标起点左上角。",
+      "imageWidthPx": 1550,
+      "matrixPixelToXY": [
+        [
+          1.0541194462120838,
+          0.01157719177190102,
+          -907.2025766748803
+        ],
+        [
+          0.012674482718774912,
+          -1.0528551928214998,
+          463.53325332639827
+        ]
+      ],
+      "count": 35,
+      "median_m": 3.234,
+      "p95_m": 13.454,
+      "pairs": [
+        {
+          "id": "West outer",
+          "pixel": [
+            536.8,
+            214.5
+          ],
+          "reference_xy": [
+            -339.72,
+            257.31
+          ],
+          "leaveOutXY": [
+            -338.764,
+            243.997
+          ],
+          "leaveOutDistance_m": 13.347
+        },
+        {
+          "id": "North east",
+          "pixel": [
+            1237,
+            196.5
+          ],
+          "reference_xy": [
+            401.15,
+            278.61
+          ],
+          "leaveOutXY": [
+            398.722,
+            271.605
+          ],
+          "leaveOutDistance_m": 7.414
+        },
+        {
+          "id": "School promenade NW",
+          "pixel": [
+            539,
+            398
+          ],
+          "reference_xy": [
+            -336,
+            51.37
+          ],
+          "leaveOutXY": [
+            -334.31,
+            51.323
+          ],
+          "leaveOutDistance_m": 1.691
+        },
+        {
+          "id": "School promenade NE",
+          "pixel": [
+            1241,
+            387
+          ],
+          "reference_xy": [
+            407.67,
+            70.07
+          ],
+          "leaveOutXY": [
+            405.231,
+            72.166
+          ],
+          "leaveOutDistance_m": 3.216
+        },
+        {
+          "id": "Shuzhi W",
+          "pixel": [
+            795,
+            503
+          ],
+          "reference_xy": [
+            -65.51,
+            -56.49
+          ],
+          "leaveOutXY": [
+            -63.274,
+            -55.945
+          ],
+          "leaveOutDistance_m": 2.301
+        },
+        {
+          "id": "Shuzhi E",
+          "pixel": [
+            1062.9,
+            499
+          ],
+          "reference_xy": [
+            217.28,
+            -49.95
+          ],
+          "leaveOutXY": [
+            219.097,
+            -48.192
+          ],
+          "leaveOutDistance_m": 2.528
+        },
+        {
+          "id": "SW bend",
+          "pixel": [
+            364,
+            630
+          ],
+          "reference_xy": [
+            -514.49,
+            -189.41
+          ],
+          "leaveOutXY": [
+            -516.495,
+            -195.719
+          ],
+          "leaveOutDistance_m": 6.62
+        },
+        {
+          "id": "Housing crossing",
+          "pixel": [
+            446,
+            626
+          ],
+          "reference_xy": [
+            -428.79,
+            -189.52
+          ],
+          "leaveOutXY": [
+            -429.969,
+            -189.973
+          ],
+          "leaveOutDistance_m": 1.263
+        },
+        {
+          "id": "Museum turn",
+          "pixel": [
+            568.5,
+            625
+          ],
+          "reference_xy": [
+            -300.9,
+            -185.7
+          ],
+          "leaveOutXY": [
+            -300.678,
+            -187.472
+          ],
+          "leaveOutDistance_m": 1.786
+        },
+        {
+          "id": "Library east",
+          "pixel": [
+            752,
+            622
+          ],
+          "reference_xy": [
+            -111.28,
+            -183.13
+          ],
+          "leaveOutXY": [
+            -107.132,
+            -181.699
+          ],
+          "leaveOutDistance_m": 4.387
+        },
+        {
+          "id": "Lecture south",
+          "pixel": [
+            1102.5,
+            619
+          ],
+          "reference_xy": [
+            260.87,
+            -172.51
+          ],
+          "leaveOutXY": [
+            262.246,
+            -174.486
+          ],
+          "leaveOutDistance_m": 2.408
+        },
+        {
+          "id": "Sports hall",
+          "pixel": [
+            1245,
+            483
+          ],
+          "reference_xy": [
+            410.23,
+            -21.44
+          ],
+          "leaveOutXY": [
+            410.832,
+            -29.806
+          ],
+          "leaveOutDistance_m": 8.388
+        },
+        {
+          "id": "East drive",
+          "pixel": [
+            1455,
+            482
+          ],
+          "reference_xy": [
+            630.6,
+            -17.37
+          ],
+          "leaveOutXY": [
+            632.43,
+            -26.58
+          ],
+          "leaveOutDistance_m": 9.39
+        },
+        {
+          "id": "Museum X",
+          "pixel": [
+            640,
+            735
+          ],
+          "reference_xy": [
+            -226.52,
+            -297.83
+          ],
+          "leaveOutXY": [
+            -223.8,
+            -302.595
+          ],
+          "leaveOutDistance_m": 5.487
+        },
+        {
+          "id": "Southeast X",
+          "pixel": [
+            1210,
+            727
+          ],
+          "reference_xy": [
+            380,
+            -287
+          ],
+          "leaveOutXY": [
+            376.331,
+            -286.376
+          ],
+          "leaveOutDistance_m": 3.722
+        },
+        {
+          "id": "West plaza",
+          "pixel": [
+            926,
+            562
+          ],
+          "reference_xy": [
+            75,
+            -118
+          ],
+          "leaveOutXY": [
+            75.443,
+            -116.307
+          ],
+          "leaveOutDistance_m": 1.75
+        },
+        {
+          "id": "West service",
+          "pixel": [
+            445,
+            512
+          ],
+          "reference_xy": [
+            -431.06,
+            -70.15
+          ],
+          "leaveOutXY": [
+            -432.322,
+            -69.847
+          ],
+          "leaveOutDistance_m": 1.298
+        },
+        {
+          "id": "North circle",
+          "pixel": [
+            923,
+            463
+          ],
+          "reference_xy": [
+            71.3,
+            -13.1
+          ],
+          "leaveOutXY": [
+            71.101,
+            -12.178
+          ],
+          "leaveOutDistance_m": 0.943
+        },
+        {
+          "id": "Southern elbow",
+          "pixel": [
+            1144,
+            794
+          ],
+          "reference_xy": [
+            307.5,
+            -361.54
+          ],
+          "leaveOutXY": [
+            307.985,
+            -357.162
+          ],
+          "leaveOutDistance_m": 4.404
+        },
+        {
+          "id": "Eastern dome",
+          "pixel": [
+            1057,
+            200
+          ],
+          "reference_xy": [
+            204.86,
+            273.54
+          ],
+          "leaveOutXY": [
+            209.59,
+            265.876
+          ],
+          "leaveOutDistance_m": 9.006
+        },
+        {
+          "id": "W232146051",
+          "pixel": [
+            585,
+            183
+          ],
+          "reference_xy": [
+            -286.5981059981053,
+            276.12243742423607
+          ],
+          "leaveOutXY": [
+            -288.618,
+            278.648
+          ],
+          "leaveOutDistance_m": 3.234
+        },
+        {
+          "id": "W232146057",
+          "pixel": [
+            654,
+            34
+          ],
+          "reference_xy": [
+            -215.9404895427716,
+            435.26765568952385
+          ],
+          "leaveOutXY": [
+            -217.688,
+            436.323
+          ],
+          "leaveOutDistance_m": 2.041
+        },
+        {
+          "id": "W232146074",
+          "pixel": [
+            767,
+            33
+          ],
+          "reference_xy": [
+            -98.11241329492108,
+            436.419719744609
+          ],
+          "leaveOutXY": [
+            -98.352,
+            439.081
+          ],
+          "leaveOutDistance_m": 2.672
+        },
+        {
+          "id": "W232146101",
+          "pixel": [
+            582,
+            34
+          ],
+          "reference_xy": [
+            -293.55,
+            432.21500000000003
+          ],
+          "leaveOutXY": [
+            -293.255,
+            435.903
+          ],
+          "leaveOutDistance_m": 3.7
+        },
+        {
+          "id": "W232146095",
+          "pixel": [
+            490,
+            318
+          ],
+          "reference_xy": [
+            -383.14475931346965,
+            128.20482490296575
+          ],
+          "leaveOutXY": [
+            -387.246,
+            135.365
+          ],
+          "leaveOutDistance_m": 8.252
+        },
+        {
+          "id": "W232146122",
+          "pixel": [
+            736,
+            348
+          ],
+          "reference_xy": [
+            -127.08742636831562,
+            98.152811499836
+          ],
+          "leaveOutXY": [
+            -127.355,
+            106.68
+          ],
+          "leaveOutDistance_m": 8.532
+        },
+        {
+          "id": "W232146108",
+          "pixel": [
+            1140,
+            351
+          ],
+          "reference_xy": [
+            299.00192240641775,
+            112.24135516758993
+          ],
+          "leaveOutXY": [
+            298.516,
+            108.056
+          ],
+          "leaveOutDistance_m": 4.213
+        },
+        {
+          "id": "W232146097",
+          "pixel": [
+            1087,
+            258
+          ],
+          "reference_xy": [
+            240.84031241543065,
+            205.80278746482347
+          ],
+          "leaveOutXY": [
+            241.689,
+            205.65
+          ],
+          "leaveOutDistance_m": 0.862
+        },
+        {
+          "id": "W232146112",
+          "pixel": [
+            1086,
+            214
+          ],
+          "reference_xy": [
+            239.40297129781274,
+            253.25763752308598
+          ],
+          "leaveOutXY": [
+            240.125,
+            251.748
+          ],
+          "leaveOutDistance_m": 1.674
+        },
+        {
+          "id": "W232146083",
+          "pixel": [
+            644,
+            667
+          ],
+          "reference_xy": [
+            -219.15812483623912,
+            -231.8421947694113
+          ],
+          "leaveOutXY": [
+            -220.771,
+            -230.41
+          ],
+          "leaveOutDistance_m": 2.157
+        },
+        {
+          "id": "W232146096",
+          "pixel": [
+            1360,
+            801
+          ],
+          "reference_xy": [
+            537.0687582231203,
+            -375.5619200392252
+          ],
+          "leaveOutXY": [
+            535.295,
+            -361.129
+          ],
+          "leaveOutDistance_m": 14.542
+        },
+        {
+          "id": "W346918607",
+          "pixel": [
+            589,
+            453
+          ],
+          "reference_xy": [
+            -284.667540283339,
+            5.355498882196066
+          ],
+          "leaveOutXY": [
+            -280.927,
+            -6.186
+          ],
+          "leaveOutDistance_m": 12.132
+        },
+        {
+          "id": "W464554880",
+          "pixel": [
+            645,
+            328
+          ],
+          "reference_xy": [
+            -224.845,
+            125.625
+          ],
+          "leaveOutXY": [
+            -223.415,
+            126.446
+          ],
+          "leaveOutDistance_m": 1.649
+        },
+        {
+          "id": "W464554913",
+          "pixel": [
+            307,
+            807
+          ],
+          "reference_xy": [
+            -573.3222121136967,
+            -381.8118833219825
+          ],
+          "leaveOutXY": [
+            -574.568,
+            -382.432
+          ],
+          "leaveOutDistance_m": 1.391
+        },
+        {
+          "id": "W464554892",
+          "pixel": [
+            1332,
+            446
+          ],
+          "reference_xy": [
+            505.9575843528536,
+            -1.3701868683691858
+          ],
+          "leaveOutXY": [
+            501.704,
+            11.658
+          ],
+          "leaveOutDistance_m": 13.705
+        }
+      ]
+    },
+    {
+      "reference": "WINTER",
+      "note": "矩阵乘列向量 [u,v,1]，最后一行为 3 行时使用齐次除法。图像宽度按下列像素数等比缩放，像素坐标起点左上角。",
+      "imageWidthPx": 1330,
+      "matrixPixelToXY": [
+        [
+          -0.0038812045883013387,
+          1.7919760874929511,
+          -356.89634911145134
+        ],
+        [
+          0.922885574109442,
+          -0.10713240210814953,
+          -700.417631373008
+        ],
+        [
+          -1.5458875630046654e-05,
+          0.0011354193892174603,
+          0.7840349588026568
+        ]
+      ],
+      "count": 17,
+      "median_m": 12.071,
+      "p95_m": 34.687,
+      "pairs": [
+        {
+          "id": "plaza",
+          "pixel": [
+            655,
+            246
+          ],
+          "reference_xy": [
+            75,
+            -118
+          ],
+          "leaveOutXY": [
+            78.38,
+            -114.979
+          ],
+          "leaveOutDistance_m": 4.533
+        },
+        {
+          "id": "plaza s",
+          "pixel": [
+            591,
+            244
+          ],
+          "reference_xy": [
+            76,
+            -178
+          ],
+          "leaveOutXY": [
+            73.572,
+            -171.446
+          ],
+          "leaveOutDistance_m": 6.99
+        },
+        {
+          "id": "plaza n",
+          "pixel": [
+            724,
+            245
+          ],
+          "reference_xy": [
+            74,
+            -53.35
+          ],
+          "leaveOutXY": [
+            75.595,
+            -57.234
+          ],
+          "leaveOutDistance_m": 4.199
+        },
+        {
+          "id": "museum E",
+          "pixel": [
+            601,
+            155
+          ],
+          "reference_xy": [
+            -111.28,
+            -183.13
+          ],
+          "leaveOutXY": [
+            -82.123,
+            -164.754
+          ],
+          "leaveOutDistance_m": 34.464
+        },
+        {
+          "id": "power",
+          "pixel": [
+            484,
+            88
+          ],
+          "reference_xy": [
+            -226.52,
+            -297.83
+          ],
+          "leaveOutXY": [
+            -247.921,
+            -317.364
+          ],
+          "leaveOutDistance_m": 28.976
+        },
+        {
+          "id": "LiXing",
+          "pixel": [
+            402,
+            481
+          ],
+          "reference_xy": [
+            380,
+            -287
+          ],
+          "leaveOutXY": [
+            380.754,
+            -296.274
+          ],
+          "leaveOutDistance_m": 9.304
+        },
+        {
+          "id": "L junction",
+          "pixel": [
+            539,
+            406
+          ],
+          "reference_xy": [
+            300,
+            -198
+          ],
+          "leaveOutXY": [
+            297.273,
+            -199.847
+          ],
+          "leaveOutDistance_m": 3.293
+        },
+        {
+          "id": "L diagonal",
+          "pixel": [
+            340,
+            399
+          ],
+          "reference_xy": [
+            308,
+            -362
+          ],
+          "leaveOutXY": [
+            287.036,
+            -346.857
+          ],
+          "leaveOutDistance_m": 25.862
+        },
+        {
+          "id": "main E",
+          "pixel": [
+            782,
+            512
+          ],
+          "reference_xy": [
+            410,
+            -21.44
+          ],
+          "leaveOutXY": [
+            427.993,
+            -20.628
+          ],
+          "leaveOutDistance_m": 18.012
+        },
+        {
+          "id": "main S",
+          "pixel": [
+            532,
+            513
+          ],
+          "reference_xy": [
+            414,
+            -188
+          ],
+          "leaveOutXY": [
+            411.959,
+            -195.816
+          ],
+          "leaveOutDistance_m": 8.078
+        },
+        {
+          "id": "main NW",
+          "pixel": [
+            774,
+            408
+          ],
+          "reference_xy": [
+            290,
+            -24.73
+          ],
+          "leaveOutXY": [
+            301.995,
+            -23.377
+          ],
+          "leaveOutDistance_m": 12.071
+        },
+        {
+          "id": "library apron",
+          "pixel": [
+            658,
+            167
+          ],
+          "reference_xy": [
+            -59,
+            -121
+          ],
+          "leaveOutXY": [
+            -64.648,
+            -113.167
+          ],
+          "leaveOutDistance_m": 9.657
+        },
+        {
+          "id": "road arc",
+          "pixel": [
+            392,
+            133
+          ],
+          "reference_xy": [
+            -138,
+            -373
+          ],
+          "leaveOutXY": [
+            -129.812,
+            -391.007
+          ],
+          "leaveOutDistance_m": 19.781
+        },
+        {
+          "id": "NW gardens",
+          "pixel": [
+            813,
+            156
+          ],
+          "reference_xy": [
+            -66,
+            58
+          ],
+          "leaveOutXY": [
+            -86.363,
+            28.824
+          ],
+          "leaveOutDistance_m": 35.579
+        },
+        {
+          "id": "East center",
+          "pixel": [
+            657,
+            514
+          ],
+          "reference_xy": [
+            413,
+            -111
+          ],
+          "leaveOutXY": [
+            414.344,
+            -108.439
+          ],
+          "leaveOutDistance_m": 2.892
+        },
+        {
+          "id": "Wen",
+          "pixel": [
+            923,
+            510
+          ],
+          "reference_xy": [
+            407.66,
+            70.07
+          ],
+          "leaveOutXY": [
+            418.543,
+            79.937
+          ],
+          "leaveOutDistance_m": 14.69
+        },
+        {
+          "id": "Wenhua",
+          "pixel": [
+            1219,
+            493
+          ],
+          "reference_xy": [
+            401.15,
+            278.6
+          ],
+          "leaveOutXY": [
+            387.277,
+            269.697
+          ],
+          "leaveOutDistance_m": 16.484
+        }
+      ]
+    }
+  ]
+}

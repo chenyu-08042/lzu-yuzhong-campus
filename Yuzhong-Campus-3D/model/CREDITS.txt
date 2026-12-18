@@ -1,0 +1,7 @@
+榆中校区 · 从东门到萃英山｜兰州大学榆中校区三维建筑与道路习作。公开资料约束下的风格化复原，非校方测绘成果。建筑尺寸、道路宽度、绿植和坡面细节均含推定。
+建筑与道路底图：© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright
+Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+Campus expansion cross-check: Contains modified Copernicus Sentinel data 2026.
+校区导览与建筑外观参考：兰州大学榆中校区综合办公室 https://yuzhong.lzu.edu.cn/ · 兰州大学本科招生网 https://zsb.lzu.edu.cn/
+字形参考：Noto Serif CJK SC Bold · SIL OFL 1.1.
+道路与环境交叉参考：视听校园 · 兰州大学萃英在线（2026），青春兰大校园街景（2019）。公开照片仅供外观比对，不随模型分发。

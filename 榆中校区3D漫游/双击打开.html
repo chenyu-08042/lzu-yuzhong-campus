@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143f3b">
+<title>榆中校区漫游 · 兰州大学</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./资源/app.css">
+</head>
+<body>
+<canvas id="view" aria-label="榆中校区三维视图，可使用键盘和鼠标探索" tabindex="0"></canvas>
+<main id="hud" hidden>
+<header>
+<div class="brand panel"><svg class="sig" viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 43h44M7 40V24l13-4V10l5-3 5 3v10l13 4v16M12 39V27l8-2v15m18-1V27l-8-2v15M20 18h10M25 24v16"/><circle cx="25" cy="13" r="2.2" stroke-width="1.35"/><path d="M2 19 12 9l5 6m16-1 6-9 9 14" stroke="#c08139" stroke-width="1.8"/></g></svg><div><b>榆中校区</b><small>兰州大学 · 三维漫游</small></div></div>
+<div class="mode panel" role="group" aria-label="视角切换">
+<button type="button" id="air" class="chip" aria-label="自由视角 (V)" title="自由视角 (V)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 6 21 11 12 16Z M3 15l9 5 9-5 M12 2v1"/></svg>自由视角</button><button type="button" id="walk" class="chip" aria-label="步行漫游 (V)" title="步行漫游 (V)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 5.4a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4 M5.3 13l1.4-3.9 4.9-2.2 3.5 4.3 3.4.7 M11.6 7l-1.7 7.2 4.4 2.6 1.3 5 M10 14l-1.9 4.7-4.2 2"/></svg>步行漫游</button>
+</div>
+<div class="tools panel">
+<button type="button" id="atlas" class="tool" aria-label="校区地图 (M)" title="校区地图 (M)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16 M15 5v16"/></svg><span>校区地图</span></button><button type="button" id="reset" class="tool" aria-label="重置当前视角 (R)" title="重置当前视角 (R)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.6 8.6 0 1 1 1.3 7 M3.5 4v6h6"/></svg></button><button type="button" id="guide" class="tool" aria-label="操作指南 (?)" title="操作指南 (?)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0 M9 9a3.1 3.1 0 1 1 5 2.5c-1.4.9-2 1.2-2 2.7 M12 17h.001"/></svg></button><button type="button" id="full" class="tool" aria-label="切换全屏 (F)" title="切换全屏 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg></button>
+</div>
+</header>
+<button id="minimap" class="panel" title="打开地图，选择地标或沿路漫游" aria-label="打开地图与地标">
+<div class="miniCap"><small id="cap">校园中轴</small><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+<canvas id="mini" width="408" height="214"></canvas>
+<div class="miniFoot"><span id="height">离地 112 米</span><span id="dir">向西</span></div>
+</button>
+<div class="rail panel">
+<button type="button" id="plus" class="tool" aria-label="放大 (+)" title="放大 (+)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16 M12 4v16"/></svg></button><button type="button" id="minus" class="tool" aria-label="缩小 (-)" title="缩小 (-)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button><i></i>
+<button type="button" id="up" class="tool" aria-label="上升 (E)" title="上升 (E)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6-6 6 6 M12 3v18"/></svg></button><button type="button" id="down" class="tool" aria-label="下降 (Q)" title="下降 (Q)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6 6 6-6 M12 21V3"/></svg></button>
+<button id="speed" title="切换步行速度 (X)" hidden>1×</button>
+<i></i><button type="button" id="hide" class="tool" aria-label="隐藏控件 (H)" title="隐藏控件 (H)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+</div>
+<div class="foot">
+<div id="runner" class="panel" hidden>
+<div id="progress"><b id="routename">沿路漫游</b><div class="track"><i id="line"></i></div><small id="distance"></small></div>
+<button id="pause" class="text">暂停</button><button type="button" id="stop" class="tool" aria-label="结束沿路漫游" title="结束沿路漫游"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6Z"/></svg></button>
+</div>
+<div class="hint"><span id="hints"></span></div>
+</div>
+<button id="source" title="数据来源和说明">© OpenStreetMap · Copernicus DEM</button>
+<div id="pad" hidden><i></i></div>
+</main>
+<button type="button" id="reveal" class="tool panel" aria-label="恢复控件 (H)" title="恢复控件 (H)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+<div id="notice" hidden role="status"></div>
+<dialog id="drawer">
+<div class="dialogHead"><div><small>兰州大学 / 榆中校区</small><h2 id="title">校区地图</h2></div><button type="button" id="close" class="tool" aria-label="关闭 (Esc)" title="关闭 (Esc)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14 M5 19 19 5"/></svg></button></div>
+<div id="mapPage">
+<div class="mapCol">
+<div id="wide"><canvas id="plan" width="1680" height="1120" aria-label="点击地图前往附近，北向上"></canvas></div>
+<div class="mapFoot"><span>点击图上任一点前往附近</span><span>模型示意 · 非实地导航</span></div>
+</div>
+<div class="menu"><h3>快速定位</h3><div id="spots"></div><h3>沿路漫游</h3>
+<button class="routeButton" id="go0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a2.5 2.5 0 1 0 .01.001M19 2a2.5 2.5 0 1 0 .01.001M7.4 19.5h8a3.7 3.7 0 0 0 0-7.4H9A3.8 3.8 0 0 1 9 4.5h7.5"/></svg><span>雕塑广场 → 安亭大道<small>途经至公楼南侧</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="routeButton" id="go1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a2.5 2.5 0 1 0 .01.001M19 2a2.5 2.5 0 1 0 .01.001M7.4 19.5h8a3.7 3.7 0 0 0 0-7.4H9A3.8 3.8 0 0 1 9 4.5h7.5"/></svg><span>博物馆西侧弯道<small>通往力行西路方向</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+<div id="helpPage" hidden>
+<p>点击顶部切换视角，或按 <kbd>V</kbd>。在高处切换到步行，将落在相机下方最近的可通行地面。若不熟悉方向，按 <kbd>M</kbd> 打开地图，选择地标或试走两条线路。</p>
+<div class="explain"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 6 21 11 12 16Z M3 15l9 5 9-5 M12 2v1"/></svg>自由视角</h3><p>按住左键拖动环绕，右键拖动平移，滚轮拉近或拉远；双击画面中的位置，将环绕中心移至那里。</p>
+<p><kbd>W A S D</kbd> 或方向键平移，<kbd>Q</kbd> 下降，<kbd>E</kbd> 上升。按住 <kbd>Shift</kbd> 加速。</p></div>
+<div class="explain"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 5.4a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4 M5.3 13l1.4-3.9 4.9-2.2 3.5 4.3 3.4.7 M11.6 7l-1.7 7.2 4.4 2.6 1.3 5 M10 14l-1.9 4.7-4.2 2"/></svg>步行漫游</h3><p>左键拖动转头，<kbd>W A S D</kbd> 或方向键前后左右走。滚轮变焦，<kbd>X</kbd> 切换倍速。沿路漫游时可四处张望，按空格暂停，按方向键接手行走。</p>
+<p>遇到建筑或陡坡会停下。模型以室外场景为主，碰撞为近似计算，不代表所有区域均可通行。</p></div>
+<p><kbd>R</kbd> 当前视角复位　<kbd>Home</kbd> 回到全景　<kbd>H</kbd> 显隐界面　<kbd>F</kbd> 全屏　<kbd>Esc</kbd> 退出路线或面板</p>
+<button id="toMap" class="primary">打开校区地图</button>
+</div>
+<div id="sourcePage" hidden><p>原版三维网格，离线实时渲染。浏览器的材质、光照、雾效和阴影与其他三维软件有所不同。图上位置为模型内部示意，不用于实地导航。</p><pre id="credits"></pre></div>
+</dialog>
+<section id="loading" role="status"><div><svg class="sig" viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 43h44M7 40V24l13-4V10l5-3 5 3v10l13 4v16M12 39V27l8-2v15m18-1V27l-8-2v15M20 18h10M25 24v16"/><circle cx="25" cy="13" r="2.2" stroke-width="1.35"/><path d="M2 19 12 9l5 6m16-1 6-9 9 14" stroke="#c08139" stroke-width="1.8"/></g></svg><h1 id="loadtitle">榆中校区</h1><strong>兰州大学 · 三维漫游</strong>
+<div class="track"><i id="bar"></i></div><p id="stage">正在打开本地资源…</p><button hidden class="primary" id="again" onclick="location.reload()">重新打开</button>
+<noscript>请把整个文件夹解压，再使用允许 JavaScript 的新版 Edge 或 Chrome 打开。</noscript></div></section>
+<script>
+document.getElementById('reveal').hidden=true;
+window.YZFAIL=function(err){let $=s=>document.getElementById(s);$('loading').hidden=false;$('loadtitle').textContent='没有打开三维场景';$('stage').textContent=String(err&&err.message||err);$('again').hidden=false;};
+window.addEventListener('error',function(e){if(e.target.tagName==='SCRIPT'&&!e.target.dataset.chunk)YZFAIL('未找到所需文件。请先解压整个压缩包，确保「资源」文件夹与「双击打开.html」在同一级目录。');else if(e.error)YZFAIL(e.error);},true);
+</script>
+<script src="./资源/campus.js"></script>
+<script src="./资源/render.js"></script>
+<script src="./资源/app.js"></script>
+</body></html>

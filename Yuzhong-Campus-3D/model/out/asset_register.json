@@ -1,0 +1,4156 @@
+{
+  "title": "兰州大学榆中校区 · 外景分组清单",
+  "note": "坐标与三角面统计是三维作品的内部值，不是校园实测尺寸。所有外观均为风格化重建，无实景贴图。",
+  "references": "SOURCES.md",
+  "types": {
+    "DEM": "地表数据改编",
+    "Photo": "外观参考",
+    "Plan": "平面参考",
+    "Inferred": "位置或体块推测",
+    "Art": "视觉设计"
+  },
+  "groups": 170,
+  "triangles": 2019135,
+  "layers": [
+    {
+      "group": 1,
+      "name": "00 · 萃英山与榆中盆地 | DEM / terrain",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "DEM",
+      "note": "30 m 地表模型与校园缓坡融合；山体细节程序化。",
+      "sources": [
+        "DEM"
+      ],
+      "triangles": 207088,
+      "model_bounds_ENU_m": [
+        [
+          -4500.0,
+          -4500.0,
+          -85.79
+        ],
+        [
+          4410.0,
+          4410.0,
+          321.487
+        ]
+      ]
+    },
+    {
+      "group": 2,
+      "name": "00a · 萃英山 | 兰大植被字 / interpreted terraces",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "Art",
+      "note": "按坡面植被成字；笔画、间距及位置按照片估算。",
+      "sources": [
+        "DEM",
+        "P319292",
+        "WEST"
+      ],
+      "triangles": 24354,
+      "model_bounds_ENU_m": [
+        [
+          -1179.617,
+          -191.67,
+          83.647
+        ],
+        [
+          -872.247,
+          259.655,
+          171.443
+        ]
+      ]
+    },
+    {
+      "group": 3,
+      "name": "00c · 萃英山 / planted ridges",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "Art",
+      "note": "山脊植树的分区、密度和株高按照片观感布置。",
+      "sources": [
+        "DEM",
+        "P319292"
+      ],
+      "triangles": 41020,
+      "model_bounds_ENU_m": [
+        [
+          -1295.39,
+          -411.722,
+          42.139
+        ],
+        [
+          -807.727,
+          526.266,
+          228.0
+        ]
+      ]
+    },
+    {
+      "group": 4,
+      "name": "01 · 车行道 / joined asphalt",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "Plan",
+      "note": "公开路网对校方导览和航拍校正；面宽与人行道为估算。路段级依据见 road_network.json。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "LANE",
+        "AERIAL",
+        "WINTER",
+        "ROUTE",
+        "S2"
+      ],
+      "triangles": 4608,
+      "model_bounds_ENU_m": [
+        [
+          -809.7,
+          -536.436,
+          1.679
+        ],
+        [
+          864.476,
+          539.472,
+          43.485
+        ]
+      ]
+    },
+    {
+      "group": 5,
+      "name": "01a · 铺装 / pedestrian courts",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "Plan",
+      "note": "庭院、步道、草坪分叉依公开平面和航拍估计；铺装用色非实测。",
+      "sources": [
+        "PLAN",
+        "OSM",
+        "STREET",
+        "WINTER",
+        "AERIAL"
+      ],
+      "triangles": 14715,
+      "model_bounds_ENU_m": [
+        [
+          -810.868,
+          -537.616,
+          1.77
+        ],
+        [
+          865.644,
+          540.652,
+          43.689
+        ]
+      ]
+    },
+    {
+      "group": 6,
+      "name": "01b · 路缘 / cast stone kerbs",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "Art",
+      "note": "道路与路缘按同一中心线生成，路缘比模型车道高 0.136 米，为表现值。",
+      "sources": [
+        "STREET",
+        "OSM"
+      ],
+      "triangles": 17712,
+      "model_bounds_ENU_m": [
+        [
+          -809.868,
+          -536.604,
+          1.679
+        ],
+        [
+          864.648,
+          539.644,
+          43.634
+        ]
+      ]
+    },
+    {
+      "group": 7,
+      "name": "01c · 路面线与过街带 / lane markings",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "Art",
+      "note": "西段参考旧照的黄虚线，东侧参考较新航拍的白线，过街带位置为示意。",
+      "sources": [
+        "STREET",
+        "AERIAL"
+      ],
+      "triangles": 2011,
+      "model_bounds_ENU_m": [
+        [
+          -467.085,
+          -373.03,
+          6.895
+        ],
+        [
+          758.0,
+          32.0,
+          21.291
+        ]
+      ]
+    },
+    {
+      "group": 8,
+      "name": "02 · 中心广场 / library court",
+      "collection": "01 · 地形与道路 | Terrain",
+      "basis": "Plan",
+      "note": "圆形广场、东侧草坪和步道据航拍改绘，铺装和尺寸为推定。",
+      "sources": [
+        "PLAN",
+        "AERIAL",
+        "PATH",
+        "WINTER"
+      ],
+      "triangles": 1974,
+      "model_bounds_ENU_m": [
+        [
+          -103.165,
+          -145.45,
+          12.068
+        ],
+        [
+          102.45,
+          -90.55,
+          14.071
+        ]
+      ]
+    },
+    {
+      "group": 9,
+      "name": "03 · 东区田径场 / athletics",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Plan",
+      "note": "运动场分区参照导览及地图；球场数量和画线简化。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 3224,
+      "model_bounds_ENU_m": [
+        [
+          557.0,
+          90.0,
+          2.515
+        ],
+        [
+          672.25,
+          270.0,
+          28.217
+        ]
+      ]
+    },
+    {
+      "group": 10,
+      "name": "03 · 西区田径场 / athletics",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Plan",
+      "note": "运动场分区参照导览及地图；球场数量和画线简化。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 3224,
+      "model_bounds_ENU_m": [
+        [
+          -510.25,
+          255.5,
+          12.258
+        ],
+        [
+          -397.0,
+          427.5,
+          39.59
+        ]
+      ]
+    },
+    {
+      "group": 11,
+      "name": "03 · 南部运动场 / athletics",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Inferred",
+      "note": "卫星图可辨矩形运动场；场线为示意，并非标准田径场实测。",
+      "sources": [
+        "S2"
+      ],
+      "triangles": 134,
+      "model_bounds_ENU_m": [
+        [
+          209.5,
+          -497.0,
+          13.254
+        ],
+        [
+          314.5,
+          -375.0,
+          15.653
+        ]
+      ]
+    },
+    {
+      "group": 12,
+      "name": "03 · 西区篮球场",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Plan",
+      "note": "运动场分区参照导览及地图；球场数量和画线简化。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 2498,
+      "model_bounds_ENU_m": [
+        [
+          -385.0,
+          258.5,
+          11.211
+        ],
+        [
+          -347.0,
+          427.5,
+          17.863
+        ]
+      ]
+    },
+    {
+      "group": 13,
+      "name": "03 · 东区篮球场",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Plan",
+      "note": "运动场分区参照导览及地图；球场数量和画线简化。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 1298,
+      "model_bounds_ENU_m": [
+        [
+          323.5,
+          119.0,
+          6.548
+        ],
+        [
+          382.5,
+          189.0,
+          11.83
+        ]
+      ]
+    },
+    {
+      "group": 14,
+      "name": "03 · 网球场",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Plan",
+      "note": "运动场分区参照导览及地图；球场数量和画线简化。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 354,
+      "model_bounds_ENU_m": [
+        [
+          65.0,
+          220.0,
+          7.018
+        ],
+        [
+          193.0,
+          258.0,
+          12.077
+        ]
+      ]
+    },
+    {
+      "group": 15,
+      "name": "03 · 球场",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Plan",
+      "note": "运动场分区参照导览及地图；球场数量和画线简化。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 318,
+      "model_bounds_ENU_m": [
+        [
+          546.5,
+          -4.0,
+          6.987
+        ],
+        [
+          611.5,
+          36.0,
+          11.459
+        ]
+      ]
+    },
+    {
+      "group": 16,
+      "name": "03 · 简易足球场",
+      "collection": "02 · 运动场地 | Athletics",
+      "basis": "Plan",
+      "note": "运动场分区参照导览及地图；球场数量和画线简化。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 76,
+      "model_bounds_ENU_m": [
+        [
+          -172.0,
+          -14.0,
+          12.029
+        ],
+        [
+          -78.0,
+          44.0,
+          14.199
+        ]
+      ]
+    },
+    {
+      "group": 17,
+      "name": "10 · 天山堂 / Tianshan Hall",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "天山堂为六层，窗格、台阶尺寸、门帘和门厅按照片估计；屏幕文字为场景设计。",
+      "sources": [
+        "PLAN",
+        "FLOORS",
+        "TIAN",
+        "P233829",
+        "MOTTO",
+        "PATH"
+      ],
+      "triangles": 24787,
+      "model_bounds_ENU_m": [
+        [
+          95.915,
+          -45.89,
+          7.881
+        ],
+        [
+          205.603,
+          43.29,
+          43.061
+        ]
+      ]
+    },
+    {
+      "group": 18,
+      "name": "11 · 昆仑堂 / Kunlun Library",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "参照东面三段台阶、底层柱廊、玻璃中庭和门额。西立面及各层窗格未逐一核实。",
+      "sources": [
+        "PLAN",
+        "P233823",
+        "LIBRARY"
+      ],
+      "triangles": 14661,
+      "model_bounds_ENU_m": [
+        [
+          -230.302,
+          -167.36,
+          10.583
+        ],
+        [
+          -94.4,
+          -72.64,
+          46.983
+        ]
+      ]
+    },
+    {
+      "group": 19,
+      "name": "12 · 学24 / Student residence (interpreted frontage)",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Plan",
+      "note": "导览和绕行图支持大致位置。参考同组坡屋顶；门厅、窗型与楼高没有正面实拍确认，因此不绘门牌。",
+      "sources": [
+        "PLAN",
+        "LANE",
+        "AERIAL"
+      ],
+      "triangles": 12866,
+      "model_bounds_ENU_m": [
+        [
+          -415.536,
+          -224.95,
+          15.416
+        ],
+        [
+          -324.464,
+          -201.69,
+          43.413
+        ]
+      ]
+    },
+    {
+      "group": 20,
+      "name": "13 · 贺兰堂 / Helan Hall",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233825",
+        "OSM"
+      ],
+      "triangles": 7412,
+      "model_bounds_ENU_m": [
+        [
+          -53.1,
+          -47.528,
+          9.101
+        ],
+        [
+          41.56,
+          45.38,
+          38.221
+        ]
+      ]
+    },
+    {
+      "group": 21,
+      "name": "14 · 校史馆博物馆 / History Museum",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233820",
+        "AERIAL",
+        "OSM"
+      ],
+      "triangles": 7444,
+      "model_bounds_ENU_m": [
+        [
+          -284.557,
+          -264.998,
+          13.92
+        ],
+        [
+          -159.737,
+          -205.32,
+          34.69
+        ]
+      ]
+    },
+    {
+      "group": 22,
+      "name": "15 · 陇山堂 / southern academic wings",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233812",
+        "AERIAL",
+        "OSM"
+      ],
+      "triangles": 9051,
+      "model_bounds_ENU_m": [
+        [
+          -77.95,
+          -302.205,
+          9.692
+        ],
+        [
+          50.95,
+          -194.445,
+          47.714
+        ]
+      ]
+    },
+    {
+      "group": 23,
+      "name": "15 · 秦岭堂 / southern academic wings",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233813",
+        "AERIAL",
+        "OSM"
+      ],
+      "triangles": 9584,
+      "model_bounds_ENU_m": [
+        [
+          95.05,
+          -294.205,
+          8.199
+        ],
+        [
+          245.205,
+          -182.445,
+          45.241
+        ]
+      ]
+    },
+    {
+      "group": 24,
+      "name": "15b · 南区连廊 / raised link",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Plan",
+      "note": "参照校方导览和地物布局，细节为推定。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 672,
+      "model_bounds_ENU_m": [
+        [
+          44.35,
+          -286.415,
+          11.538
+        ],
+        [
+          100.05,
+          -201.585,
+          25.315
+        ]
+      ]
+    },
+    {
+      "group": 25,
+      "name": "16 · 至公楼 / clock tower & circular west atrium",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "航拍和西视图支持钟塔及中庭形态；高度与投影尺度为估算。",
+      "sources": [
+        "ATRIUM",
+        "P233811",
+        "AERIAL",
+        "WINTER"
+      ],
+      "triangles": 21718,
+      "model_bounds_ENU_m": [
+        [
+          301.74,
+          -185.024,
+          7.57
+        ],
+        [
+          397.587,
+          -40.476,
+          69.14
+        ]
+      ]
+    },
+    {
+      "group": 26,
+      "name": "17 · 明远楼·数理核学组团 / 2025 west extension",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "西部新楼外形及指状组团按校方照片和多时相资料推定，轮廓非实测。",
+      "sources": [
+        "P319292",
+        "WEST",
+        "S2"
+      ],
+      "triangles": 19072,
+      "model_bounds_ENU_m": [
+        [
+          -773.115,
+          -74.413,
+          13.843
+        ],
+        [
+          -549.214,
+          177.838,
+          65.958
+        ]
+      ]
+    },
+    {
+      "group": 27,
+      "name": "18 · 榆中校区正门 / main gate",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "参考校门历史全景，墙饰、英文、浮雕和尺度作了简化。",
+      "sources": [
+        "PLAN",
+        "GATE"
+      ],
+      "triangles": 4453,
+      "model_bounds_ENU_m": [
+        [
+          681.42,
+          -153.065,
+          6.8
+        ],
+        [
+          690.375,
+          -56.935,
+          15.67
+        ]
+      ]
+    },
+    {
+      "group": 28,
+      "name": "18b · 坚守·奋斗 / commemorative group (abstracted)",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Art",
+      "note": "基座边长及高度据报道，其余人物群组和周边绿篱均作抽象示意。",
+      "sources": [
+        "STATUE",
+        "AERIAL",
+        "S2"
+      ],
+      "triangles": 6418,
+      "model_bounds_ENU_m": [
+        [
+          600.07,
+          -128.28,
+          7.774
+        ],
+        [
+          620.022,
+          -83.12,
+          25.854
+        ]
+      ]
+    },
+    {
+      "group": 29,
+      "name": "19 · 宏远楼 / Hongyuan Hall",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233808",
+        "S2"
+      ],
+      "triangles": 7503,
+      "model_bounds_ENU_m": [
+        [
+          435.04,
+          -283.66,
+          7.423
+        ],
+        [
+          668.96,
+          -203.025,
+          37.138
+        ]
+      ]
+    },
+    {
+      "group": 30,
+      "name": "20 · 游泳馆 / floating sinusoidal roof",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233821",
+        "OSM"
+      ],
+      "triangles": 1368,
+      "model_bounds_ENU_m": [
+        [
+          -531.16,
+          141.85,
+          14.364
+        ],
+        [
+          -454.58,
+          239.55,
+          36.621
+        ]
+      ]
+    },
+    {
+      "group": 31,
+      "name": "21 · 体育馆",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233818"
+      ],
+      "triangles": 1112,
+      "model_bounds_ENU_m": [
+        [
+          278.6,
+          83.6,
+          6.069
+        ],
+        [
+          319.4,
+          137.55,
+          22.293
+        ]
+      ]
+    },
+    {
+      "group": 32,
+      "name": "21 · 穹顶",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233814"
+      ],
+      "triangles": 820,
+      "model_bounds_ENU_m": [
+        [
+          313.544,
+          195.206,
+          4.27
+        ],
+        [
+          380.456,
+          257.55,
+          23.884
+        ]
+      ]
+    },
+    {
+      "group": 33,
+      "name": "22 · 将军院 / small red roofs",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233819",
+        "OSM"
+      ],
+      "triangles": 2552,
+      "model_bounds_ENU_m": [
+        [
+          79.13,
+          73.94,
+          5.45
+        ],
+        [
+          191.66,
+          193.345,
+          17.253
+        ]
+      ]
+    },
+    {
+      "group": 34,
+      "name": "22 · 闻欣堂 / auditorium",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233817",
+        "OSM"
+      ],
+      "triangles": 700,
+      "model_bounds_ENU_m": [
+        [
+          -144.892,
+          62.28,
+          9.059
+        ],
+        [
+          -109.278,
+          129.46,
+          25.763
+        ]
+      ]
+    },
+    {
+      "group": 35,
+      "name": "20b · 致远楼（推定位置） / inferred north science building",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Inferred",
+      "note": "外形参考校方实景；用地位置为地物比对推断，未核实门牌。",
+      "sources": [
+        "S2",
+        "P233810",
+        "NORTH"
+      ],
+      "triangles": 16096,
+      "model_bounds_ENU_m": [
+        [
+          -35.784,
+          301.216,
+          4.501
+        ],
+        [
+          39.784,
+          376.784,
+          44.111
+        ]
+      ]
+    },
+    {
+      "group": 36,
+      "name": "31 · 教师住宅 · 6050",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          1.091,
+          209.291,
+          6.766
+        ],
+        [
+          46.829,
+          221.448,
+          26.716
+        ]
+      ]
+    },
+    {
+      "group": 37,
+      "name": "30 · 学9",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 956,
+      "model_bounds_ENU_m": [
+        [
+          -315.879,
+          267.611,
+          10.051
+        ],
+        [
+          -257.311,
+          284.629,
+          33.461
+        ]
+      ]
+    },
+    {
+      "group": 38,
+      "name": "24 · 芝兰苑",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233828",
+        "OSM"
+      ],
+      "triangles": 2492,
+      "model_bounds_ENU_m": [
+        [
+          -129.38,
+          153.4,
+          7.719
+        ],
+        [
+          -75.04,
+          229.622,
+          25.802
+        ]
+      ]
+    },
+    {
+      "group": 39,
+      "name": "32 · 望远楼",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 408,
+      "model_bounds_ENU_m": [
+        [
+          52.727,
+          138.067,
+          7.2
+        ],
+        [
+          77.923,
+          171.023,
+          26.15
+        ]
+      ]
+    },
+    {
+      "group": 40,
+      "name": "30 · 学18",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 956,
+      "model_bounds_ENU_m": [
+        [
+          -244.56,
+          426.26,
+          6.944
+        ],
+        [
+          -187.32,
+          444.27,
+          30.354
+        ]
+      ]
+    },
+    {
+      "group": 41,
+      "name": "32 · 综合用房 · 6060",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 516,
+      "model_bounds_ENU_m": [
+        [
+          -313.332,
+          199.568,
+          10.872
+        ],
+        [
+          -264.438,
+          225.352,
+          28.992
+        ]
+      ]
+    },
+    {
+      "group": 42,
+      "name": "30 · 学15",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 904,
+      "model_bounds_ENU_m": [
+        [
+          -243.652,
+          266.468,
+          8.982
+        ],
+        [
+          -188.658,
+          285.412,
+          32.392
+        ]
+      ]
+    },
+    {
+      "group": 43,
+      "name": "31 · 教师住宅 · 6066",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 520,
+      "model_bounds_ENU_m": [
+        [
+          2.522,
+          159.322,
+          7.416
+        ],
+        [
+          46.368,
+          169.018,
+          26.626
+        ]
+      ]
+    },
+    {
+      "group": 44,
+      "name": "30 · 学22",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 884,
+      "model_bounds_ENU_m": [
+        [
+          -151.711,
+          328.509,
+          6.803
+        ],
+        [
+          -95.019,
+          343.611,
+          30.213
+        ]
+      ]
+    },
+    {
+      "group": 45,
+      "name": "31 · 教13 · 6070",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 424,
+      "model_bounds_ENU_m": [
+        [
+          223.129,
+          225.439,
+          4.806
+        ],
+        [
+          256.881,
+          236.281,
+          24.016
+        ]
+      ]
+    },
+    {
+      "group": 46,
+      "name": "31 · 教师住宅 · 6072",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -56.5,
+          181.48,
+          7.593
+        ],
+        [
+          -13.409,
+          195.07,
+          27.543
+        ]
+      ]
+    },
+    {
+      "group": 47,
+      "name": "31 · 教师住宅 · 6073",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          3.622,
+          123.792,
+          7.857
+        ],
+        [
+          46.268,
+          134.928,
+          27.807
+        ]
+      ]
+    },
+    {
+      "group": 48,
+      "name": "30 · 学20",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 800,
+      "model_bounds_ENU_m": [
+        [
+          -121.301,
+          427.769,
+          5.137
+        ],
+        [
+          -74.918,
+          445.071,
+          28.547
+        ]
+      ]
+    },
+    {
+      "group": 49,
+      "name": "31 · 教师住宅 · 6077",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -57.356,
+          208.824,
+          7.259
+        ],
+        [
+          -14.143,
+          221.086,
+          27.209
+        ]
+      ]
+    },
+    {
+      "group": 50,
+      "name": "30 · 学16",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 884,
+      "model_bounds_ENU_m": [
+        [
+          -245.098,
+          309.472,
+          8.455
+        ],
+        [
+          -187.382,
+          325.108,
+          31.865
+        ]
+      ]
+    },
+    {
+      "group": 51,
+      "name": "31 · 教16 · 6079",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 448,
+      "model_bounds_ENU_m": [
+        [
+          210.794,
+          374.354,
+          2.991
+        ],
+        [
+          244.666,
+          387.226,
+          22.941
+        ]
+      ]
+    },
+    {
+      "group": 52,
+      "name": "30 · 学生公寓1-2号",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 1968,
+      "model_bounds_ENU_m": [
+        [
+          -413.858,
+          7.482,
+          14.125
+        ],
+        [
+          -356.032,
+          64.288,
+          38.028
+        ]
+      ]
+    },
+    {
+      "group": 53,
+      "name": "31 · 教师住宅 · 6081",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 520,
+      "model_bounds_ENU_m": [
+        [
+          4.424,
+          97.374,
+          8.191
+        ],
+        [
+          46.316,
+          108.476,
+          27.401
+        ]
+      ]
+    },
+    {
+      "group": 54,
+      "name": "31 · 教师住宅 · 6082",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -56.121,
+          121.569,
+          8.367
+        ],
+        [
+          -13.309,
+          133.481,
+          28.317
+        ]
+      ]
+    },
+    {
+      "group": 55,
+      "name": "30 · 学21",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 884,
+      "model_bounds_ENU_m": [
+        [
+          -131.94,
+          375.12,
+          5.897
+        ],
+        [
+          -75.3,
+          391.82,
+          29.307
+        ]
+      ]
+    },
+    {
+      "group": 56,
+      "name": "32 · 校园配套 · 6085",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 192,
+      "model_bounds_ENU_m": [
+        [
+          106.815,
+          376.605,
+          3.807
+        ],
+        [
+          141.565,
+          389.515,
+          14.027
+        ]
+      ]
+    },
+    {
+      "group": 57,
+      "name": "30 · 学23",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 884,
+      "model_bounds_ENU_m": [
+        [
+          -131.435,
+          283.125,
+          7.057
+        ],
+        [
+          -72.235,
+          297.915,
+          30.467
+        ]
+      ]
+    },
+    {
+      "group": 58,
+      "name": "32 · 校园配套 · 6090",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 440,
+      "model_bounds_ENU_m": [
+        [
+          258.426,
+          319.646,
+          3.257
+        ],
+        [
+          307.584,
+          336.124,
+          21.377
+        ]
+      ]
+    },
+    {
+      "group": 59,
+      "name": "32 · 综合用房 · 6092",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 548,
+      "model_bounds_ENU_m": [
+        [
+          -243.6,
+          204.54,
+          9.783
+        ],
+        [
+          -191.23,
+          225.71,
+          27.903
+        ]
+      ]
+    },
+    {
+      "group": 60,
+      "name": "24 · 玉树苑",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233826",
+        "OSM"
+      ],
+      "triangles": 2175,
+      "model_bounds_ENU_m": [
+        [
+          -414.26,
+          99.46,
+          12.911
+        ],
+        [
+          -351.981,
+          155.602,
+          30.819
+        ]
+      ]
+    },
+    {
+      "group": 61,
+      "name": "23 · 闻韶楼",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Photo",
+      "note": "闻韶楼外形据照片与旧建筑轮廓估计，西侧连接处参考道路与建筑重叠关系推测为架空通道，未实地核实。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "P233822"
+      ],
+      "triangles": 3334,
+      "model_bounds_ENU_m": [
+        [
+          477.995,
+          -430.984,
+          8.393
+        ],
+        [
+          600.085,
+          -316.745,
+          30.17
+        ]
+      ]
+    },
+    {
+      "group": 62,
+      "name": "31 · 教12 · 6097",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 384,
+      "model_bounds_ENU_m": [
+        [
+          224.602,
+          200.712,
+          5.119
+        ],
+        [
+          257.068,
+          210.898,
+          24.329
+        ]
+      ]
+    },
+    {
+      "group": 63,
+      "name": "32 · 高远楼 · 6098",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 2494,
+      "model_bounds_ENU_m": [
+        [
+          -162.51,
+          -59.44,
+          11.343
+        ],
+        [
+          -82.96,
+          -31.797,
+          35.218
+        ]
+      ]
+    },
+    {
+      "group": 64,
+      "name": "30 · 学生公寓3-4号",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 2046,
+      "model_bounds_ENU_m": [
+        [
+          -517.365,
+          -32.775,
+          16.128
+        ],
+        [
+          -457.585,
+          25.575,
+          41.477
+        ]
+      ]
+    },
+    {
+      "group": 65,
+      "name": "30 · 学13",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 956,
+      "model_bounds_ENU_m": [
+        [
+          -323.038,
+          423.592,
+          8.158
+        ],
+        [
+          -264.062,
+          440.838,
+          31.573
+        ]
+      ]
+    },
+    {
+      "group": 66,
+      "name": "30 · 学10",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 956,
+      "model_bounds_ENU_m": [
+        [
+          -319.749,
+          308.091,
+          9.593
+        ],
+        [
+          -261.181,
+          325.109,
+          33.003
+        ]
+      ]
+    },
+    {
+      "group": 67,
+      "name": "32 · 校园配套 · 6105",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 192,
+      "model_bounds_ENU_m": [
+        [
+          75.152,
+          373.612,
+          4.126
+        ],
+        [
+          99.588,
+          389.587,
+          14.346
+        ]
+      ]
+    },
+    {
+      "group": 68,
+      "name": "31 · 教师住宅 · 6109",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -56.999,
+          157.731,
+          7.911
+        ],
+        [
+          -12.341,
+          168.779,
+          27.861
+        ]
+      ]
+    },
+    {
+      "group": 69,
+      "name": "31 · 教14 · 6112",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 424,
+      "model_bounds_ENU_m": [
+        [
+          222.596,
+          247.756,
+          4.525
+        ],
+        [
+          256.204,
+          258.764,
+          23.735
+        ]
+      ]
+    },
+    {
+      "group": 70,
+      "name": "31 · 教师住宅 · 6114",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 476,
+      "model_bounds_ENU_m": [
+        [
+          -55.449,
+          69.841,
+          9.052
+        ],
+        [
+          -17.111,
+          79.959,
+          28.262
+        ]
+      ]
+    },
+    {
+      "group": 71,
+      "name": "30 · 学12",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 936,
+      "model_bounds_ENU_m": [
+        [
+          -327.096,
+          391.794,
+          8.645
+        ],
+        [
+          -266.874,
+          405.396,
+          32.055
+        ]
+      ]
+    },
+    {
+      "group": 72,
+      "name": "32 · 宁远楼",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 388,
+      "model_bounds_ENU_m": [
+        [
+          54.367,
+          100.917,
+          7.753
+        ],
+        [
+          79.273,
+          132.173,
+          25.963
+        ]
+      ]
+    },
+    {
+      "group": 73,
+      "name": "32 · 校园配套 · 6119",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 536,
+      "model_bounds_ENU_m": [
+        [
+          78.108,
+          273.988,
+          5.25
+        ],
+        [
+          129.972,
+          291.862,
+          23.37
+        ]
+      ]
+    },
+    {
+      "group": 74,
+      "name": "32 · 校园配套 · 6121",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 736,
+      "model_bounds_ENU_m": [
+        [
+          623.838,
+          -500.282,
+          10.254
+        ],
+        [
+          674.432,
+          -446.098,
+          30.454
+        ]
+      ]
+    },
+    {
+      "group": 75,
+      "name": "31 · 教师住宅 · 6123",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -56.105,
+          96.275,
+          8.7
+        ],
+        [
+          -12.964,
+          106.415,
+          28.65
+        ]
+      ]
+    },
+    {
+      "group": 76,
+      "name": "31 · 教17 · 6124",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 448,
+      "model_bounds_ENU_m": [
+        [
+          210.238,
+          394.229,
+          2.734
+        ],
+        [
+          244.611,
+          408.021,
+          22.684
+        ]
+      ]
+    },
+    {
+      "group": 77,
+      "name": "30 · 学生公寓5-6-7号",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 2784,
+      "model_bounds_ENU_m": [
+        [
+          -521.12,
+          51.576,
+          14.768
+        ],
+        [
+          -461.706,
+          141.375,
+          41.2
+        ]
+      ]
+    },
+    {
+      "group": 78,
+      "name": "30 · 学11",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 956,
+      "model_bounds_ENU_m": [
+        [
+          -320.309,
+          346.931,
+          9.106
+        ],
+        [
+          -261.751,
+          363.949,
+          32.516
+        ]
+      ]
+    },
+    {
+      "group": 79,
+      "name": "31 · 教师住宅 · 6129",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          2.434,
+          183.984,
+          7.1
+        ],
+        [
+          45.246,
+          194.716,
+          27.05
+        ]
+      ]
+    },
+    {
+      "group": 80,
+      "name": "31 · 教师住宅 · 6130",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 496,
+      "model_bounds_ENU_m": [
+        [
+          10.173,
+          70.014,
+          8.496
+        ],
+        [
+          49.747,
+          82.316,
+          27.706
+        ]
+      ]
+    },
+    {
+      "group": 81,
+      "name": "30 · 学17",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 1004,
+      "model_bounds_ENU_m": [
+        [
+          -217.049,
+          376.201,
+          7.122
+        ],
+        [
+          -157.751,
+          394.579,
+          30.557
+        ]
+      ]
+    },
+    {
+      "group": 82,
+      "name": "32 · 校园配套 · 5385",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 536,
+      "model_bounds_ENU_m": [
+        [
+          -247.919,
+          24.891,
+          12.154
+        ],
+        [
+          -194.321,
+          42.229,
+          30.274
+        ]
+      ]
+    },
+    {
+      "group": 83,
+      "name": "32 · 校园配套 · 5387",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 520,
+      "model_bounds_ENU_m": [
+        [
+          486.852,
+          -55.428,
+          6.526
+        ],
+        [
+          528.338,
+          -26.252,
+          24.646
+        ]
+      ]
+    },
+    {
+      "group": 84,
+      "name": "32 · 校园配套 · 5389",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 504,
+      "model_bounds_ENU_m": [
+        [
+          -213.289,
+          -29.849,
+          12.377
+        ],
+        [
+          -193.391,
+          19.619,
+          30.497
+        ]
+      ]
+    },
+    {
+      "group": 85,
+      "name": "32 · 校园配套 · 5905",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 952,
+      "model_bounds_ENU_m": [
+        [
+          415.447,
+          242.237,
+          2.973
+        ],
+        [
+          536.603,
+          258.083,
+          23.173
+        ]
+      ]
+    },
+    {
+      "group": 86,
+      "name": "32 · 校园配套 · 5907",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 888,
+      "model_bounds_ENU_m": [
+        [
+          415.6,
+          168.53,
+          3.95
+        ],
+        [
+          518.29,
+          188.09,
+          24.15
+        ]
+      ]
+    },
+    {
+      "group": 87,
+      "name": "32 · 校园配套 · 5908",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 232,
+      "model_bounds_ENU_m": [
+        [
+          142.389,
+          276.959,
+          4.749
+        ],
+        [
+          192.72,
+          286.21,
+          14.969
+        ]
+      ]
+    },
+    {
+      "group": 88,
+      "name": "32 · 校园配套 · 5911",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 408,
+      "model_bounds_ENU_m": [
+        [
+          415.752,
+          196.822,
+          3.766
+        ],
+        [
+          432.358,
+          233.158,
+          21.886
+        ]
+      ]
+    },
+    {
+      "group": 89,
+      "name": "32 · 校园配套 · 5913",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 504,
+      "model_bounds_ENU_m": [
+        [
+          522.93,
+          175.88,
+          3.248
+        ],
+        [
+          539.94,
+          223.88,
+          21.368
+        ]
+      ]
+    },
+    {
+      "group": 90,
+      "name": "32 · 校园配套 · 5914",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 956,
+      "model_bounds_ENU_m": [
+        [
+          149.031,
+          291.811,
+          3.928
+        ],
+        [
+          184.509,
+          368.709,
+          24.291
+        ]
+      ]
+    },
+    {
+      "group": 91,
+      "name": "24 · 桃李食园",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Plan",
+      "note": "参照校方导览和地物布局，细节为推定。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 1550,
+      "model_bounds_ENU_m": [
+        [
+          -305.86,
+          -11.87,
+          13.481
+        ],
+        [
+          -263.48,
+          18.43,
+          30.891
+        ]
+      ]
+    },
+    {
+      "group": 92,
+      "name": "32 · 通信网络中心 · 8608",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 568,
+      "model_bounds_ENU_m": [
+        [
+          -262.295,
+          -79.015,
+          13.479
+        ],
+        [
+          -203.445,
+          -61.535,
+          31.599
+        ]
+      ]
+    },
+    {
+      "group": 93,
+      "name": "31 · 教工宿舍29 · 4877",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -306.568,
+          67.612,
+          12.612
+        ],
+        [
+          -263.592,
+          80.058,
+          32.562
+        ]
+      ]
+    },
+    {
+      "group": 94,
+      "name": "31 · 教工宿舍31 · 4878",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -302.118,
+          92.822,
+          12.222
+        ],
+        [
+          -259.142,
+          105.268,
+          32.172
+        ]
+      ]
+    },
+    {
+      "group": 95,
+      "name": "31 · 教工宿舍30 · 4879",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -245.648,
+          93.842,
+          11.351
+        ],
+        [
+          -202.672,
+          106.298,
+          31.301
+        ]
+      ]
+    },
+    {
+      "group": 96,
+      "name": "31 · 教工宿舍32 · 4880",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -246.328,
+          119.402,
+          11.034
+        ],
+        [
+          -203.362,
+          131.848,
+          30.984
+        ]
+      ]
+    },
+    {
+      "group": 97,
+      "name": "31 · 教工宿舍33 · 4881",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -303.488,
+          118.042,
+          11.921
+        ],
+        [
+          -260.512,
+          130.488,
+          31.871
+        ]
+      ]
+    },
+    {
+      "group": 98,
+      "name": "31 · 教工宿舍34 · 4883",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -248.388,
+          152.452,
+          10.644
+        ],
+        [
+          -205.412,
+          164.908,
+          30.594
+        ]
+      ]
+    },
+    {
+      "group": 99,
+      "name": "31 · 教工宿舍36 · 4884",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -246.328,
+          178.352,
+          10.282
+        ],
+        [
+          -203.362,
+          190.788,
+          30.232
+        ]
+      ]
+    },
+    {
+      "group": 100,
+      "name": "31 · 教工宿舍37 · 4885",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          -306.048,
+          177.502,
+          11.201
+        ],
+        [
+          -263.082,
+          189.948,
+          31.151
+        ]
+      ]
+    },
+    {
+      "group": 101,
+      "name": "30 · 学19",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 904,
+      "model_bounds_ENU_m": [
+        [
+          -186.74,
+          427.71,
+          6.053
+        ],
+        [
+          -130.44,
+          445.68,
+          29.463
+        ]
+      ]
+    },
+    {
+      "group": 102,
+      "name": "31 · 教11 · 4890",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 496,
+      "model_bounds_ENU_m": [
+        [
+          429.18,
+          -60.229,
+          7.005
+        ],
+        [
+          466.369,
+          -48.831,
+          26.215
+        ]
+      ]
+    },
+    {
+      "group": 103,
+      "name": "31 · 教2 · 4891",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 496,
+      "model_bounds_ENU_m": [
+        [
+          426.351,
+          -35.779,
+          6.758
+        ],
+        [
+          463.529,
+          -24.391,
+          25.968
+        ]
+      ]
+    },
+    {
+      "group": 104,
+      "name": "31 · 教4 · 4892",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          483.161,
+          -7.159,
+          5.987
+        ],
+        [
+          528.76,
+          4.419,
+          25.937
+        ]
+      ]
+    },
+    {
+      "group": 105,
+      "name": "31 · 教3 · 4893",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          423.951,
+          -9.209,
+          6.405
+        ],
+        [
+          469.539,
+          2.369,
+          26.355
+        ]
+      ]
+    },
+    {
+      "group": 106,
+      "name": "31 · 教6 · 4894",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          482.13,
+          24.531,
+          5.589
+        ],
+        [
+          527.73,
+          36.109,
+          25.539
+        ]
+      ]
+    },
+    {
+      "group": 107,
+      "name": "31 · 教5 · 4895",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          422.581,
+          22.151,
+          6.014
+        ],
+        [
+          468.18,
+          33.719,
+          25.964
+        ]
+      ]
+    },
+    {
+      "group": 108,
+      "name": "31 · 教8 · 4896",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          482.13,
+          50.431,
+          5.259
+        ],
+        [
+          527.73,
+          61.999,
+          25.209
+        ]
+      ]
+    },
+    {
+      "group": 109,
+      "name": "31 · 教7 · 4897",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          423.271,
+          46.171,
+          5.703
+        ],
+        [
+          468.87,
+          57.739,
+          25.653
+        ]
+      ]
+    },
+    {
+      "group": 110,
+      "name": "31 · 教9 · 4898",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 608,
+      "model_bounds_ENU_m": [
+        [
+          421.901,
+          85.351,
+          5.216
+        ],
+        [
+          467.489,
+          96.249,
+          25.166
+        ]
+      ]
+    },
+    {
+      "group": 111,
+      "name": "31 · 教11 · 4899",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 564,
+      "model_bounds_ENU_m": [
+        [
+          343.79,
+          84.271,
+          5.75
+        ],
+        [
+          387.77,
+          95.489,
+          25.7
+        ]
+      ]
+    },
+    {
+      "group": 112,
+      "name": "31 · 教38 · 4905",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 440,
+      "model_bounds_ENU_m": [
+        [
+          -627.035,
+          -164.635,
+          25.214
+        ],
+        [
+          -594.445,
+          -148.205,
+          44.424
+        ]
+      ]
+    },
+    {
+      "group": 113,
+      "name": "32 · 校园配套 · 4907",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 376,
+      "model_bounds_ENU_m": [
+        [
+          649.768,
+          -30.082,
+          5.163
+        ],
+        [
+          690.232,
+          -13.638,
+          23.283
+        ]
+      ]
+    },
+    {
+      "group": 114,
+      "name": "32 · 校园配套 · 4908",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 824,
+      "model_bounds_ENU_m": [
+        [
+          -151.297,
+          -518.897,
+          16.138
+        ],
+        [
+          -64.003,
+          -497.753,
+          36.68
+        ]
+      ]
+    },
+    {
+      "group": 115,
+      "name": "32 · 校园配套 · 4909",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 616,
+      "model_bounds_ENU_m": [
+        [
+          -238.667,
+          -526.197,
+          17.95
+        ],
+        [
+          -166.863,
+          -510.413,
+          36.07
+        ]
+      ]
+    },
+    {
+      "group": 116,
+      "name": "32 · 校园配套 · 4910",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 152,
+      "model_bounds_ENU_m": [
+        [
+          -274.957,
+          -518.447,
+          18.841
+        ],
+        [
+          -247.933,
+          -509.303,
+          29.061
+        ]
+      ]
+    },
+    {
+      "group": 117,
+      "name": "32 · 校园配套 · 4911",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 108,
+      "model_bounds_ENU_m": [
+        [
+          -410.997,
+          -458.497,
+          20.181
+        ],
+        [
+          -386.623,
+          -449.403,
+          28.201
+        ]
+      ]
+    },
+    {
+      "group": 118,
+      "name": "32 · 校园配套 · 4912",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 666,
+      "model_bounds_ENU_m": [
+        [
+          -377.997,
+          -477.017,
+          19.338
+        ],
+        [
+          -318.373,
+          -449.083,
+          39.707
+        ]
+      ]
+    },
+    {
+      "group": 119,
+      "name": "31 · 教40 · 4913",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 384,
+      "model_bounds_ENU_m": [
+        [
+          -589.047,
+          -388.137,
+          26.279
+        ],
+        [
+          -557.603,
+          -375.493,
+          45.489
+        ]
+      ]
+    },
+    {
+      "group": 120,
+      "name": "32 · 校园配套 · 4927",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 168,
+      "model_bounds_ENU_m": [
+        [
+          -243.635,
+          -30.285,
+          13.037
+        ],
+        [
+          -233.545,
+          0.725,
+          23.257
+        ]
+      ]
+    },
+    {
+      "group": 121,
+      "name": "32 · 干旱实验室 · 4929",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 168,
+      "model_bounds_ENU_m": [
+        [
+          -247.445,
+          -47.745,
+          13.3
+        ],
+        [
+          -215.345,
+          -40.105,
+          23.52
+        ]
+      ]
+    },
+    {
+      "group": 122,
+      "name": "31 · 教15 · 4938",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 244,
+      "model_bounds_ENU_m": [
+        [
+          270.722,
+          239.512,
+          4.348
+        ],
+        [
+          291.708,
+          247.268,
+          23.558
+        ]
+      ]
+    },
+    {
+      "group": 123,
+      "name": "32 · 实验室 · 4951",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 326,
+      "model_bounds_ENU_m": [
+        [
+          -936.484,
+          -500.504,
+          48.997
+        ],
+        [
+          -897.006,
+          -428.986,
+          57.757
+        ]
+      ]
+    },
+    {
+      "group": 124,
+      "name": "32 · 校园配套 · 4952",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 328,
+      "model_bounds_ENU_m": [
+        [
+          -735.95,
+          -383.57,
+          29.327
+        ],
+        [
+          -681.019,
+          -361.65,
+          42.811
+        ]
+      ]
+    },
+    {
+      "group": 125,
+      "name": "32 · 西区教学楼 · 4953",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 312,
+      "model_bounds_ENU_m": [
+        [
+          -663.848,
+          -291.318,
+          26.965
+        ],
+        [
+          -608.752,
+          -272.702,
+          39.819
+        ]
+      ]
+    },
+    {
+      "group": 126,
+      "name": "24 · 学生综合服务中心",
+      "collection": "03 · 校园地标 | Landmarks",
+      "basis": "Plan",
+      "note": "参照校方导览和地物布局，细节为推定。",
+      "sources": [
+        "PLAN",
+        "OSM"
+      ],
+      "triangles": 2265,
+      "model_bounds_ENU_m": [
+        [
+          -181.96,
+          152.98,
+          9.041
+        ],
+        [
+          -144.56,
+          219.63,
+          26.706
+        ]
+      ]
+    },
+    {
+      "group": 127,
+      "name": "32 · DSLAB 智慧农业示范园 · 8131",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 600,
+      "model_bounds_ENU_m": [
+        [
+          -313.461,
+          139.739,
+          11.609
+        ],
+        [
+          -261.099,
+          166.351,
+          31.834
+        ]
+      ]
+    },
+    {
+      "group": 128,
+      "name": "32 · 校园配套 · 4049",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 152,
+      "model_bounds_ENU_m": [
+        [
+          -661.132,
+          -172.032,
+          26.918
+        ],
+        [
+          -650.648,
+          -146.718,
+          37.138
+        ]
+      ]
+    },
+    {
+      "group": 129,
+      "name": "32 · 校园配套 · 4050",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 176,
+      "model_bounds_ENU_m": [
+        [
+          -698.821,
+          -176.471,
+          29.721
+        ],
+        [
+          -686.229,
+          -147.519,
+          39.941
+        ]
+      ]
+    },
+    {
+      "group": 130,
+      "name": "32 · 校园配套 · 4051",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 216,
+      "model_bounds_ENU_m": [
+        [
+          -564.57,
+          -217.209,
+          24.158
+        ],
+        [
+          -556.231,
+          -172.551,
+          34.378
+        ]
+      ]
+    },
+    {
+      "group": 131,
+      "name": "32 · 校园配套 · 4052",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 108,
+      "model_bounds_ENU_m": [
+        [
+          -582.746,
+          -228.426,
+          24.689
+        ],
+        [
+          -555.554,
+          -221.134,
+          32.709
+        ]
+      ]
+    },
+    {
+      "group": 132,
+      "name": "32 · 校园配套 · 4053",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 216,
+      "model_bounds_ENU_m": [
+        [
+          -575.33,
+          -216.021,
+          24.43
+        ],
+        [
+          -567.69,
+          -173.03,
+          34.65
+        ]
+      ]
+    },
+    {
+      "group": 133,
+      "name": "32 · 校园配套 · 4054",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 200,
+      "model_bounds_ENU_m": [
+        [
+          -585.109,
+          -215.508,
+          24.58
+        ],
+        [
+          -578.061,
+          -173.301,
+          34.8
+        ]
+      ]
+    },
+    {
+      "group": 134,
+      "name": "32 · 校园配套 · 4055",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 184,
+      "model_bounds_ENU_m": [
+        [
+          -591.906,
+          -165.517,
+          24.216
+        ],
+        [
+          -557.564,
+          -157.894,
+          34.436
+        ]
+      ]
+    },
+    {
+      "group": 135,
+      "name": "32 · 校园配套 · 4059",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 76,
+      "model_bounds_ENU_m": [
+        [
+          -814.779,
+          -160.259,
+          40.88
+        ],
+        [
+          -799.231,
+          -150.761,
+          48.9
+        ]
+      ]
+    },
+    {
+      "group": 136,
+      "name": "32 · 校园配套 · 4060",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 200,
+      "model_bounds_ENU_m": [
+        [
+          -874.623,
+          -192.773,
+          44.901
+        ],
+        [
+          -863.797,
+          -153.327,
+          55.121
+        ]
+      ]
+    },
+    {
+      "group": 137,
+      "name": "32 · 校园配套 · 4061",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 232,
+      "model_bounds_ENU_m": [
+        [
+          -973.594,
+          -239.133,
+          57.761
+        ],
+        [
+          -954.126,
+          -199.417,
+          68.721
+        ]
+      ]
+    },
+    {
+      "group": 138,
+      "name": "32 · 校园配套 · 4062",
+      "collection": "05 · 配套与住宅 | Auxiliary",
+      "basis": "Plan",
+      "note": "附属或住宅体量。名称沿用公开图，四位数是源要素编号尾号，不是门牌。",
+      "sources": [
+        "OSM",
+        "PLAN"
+      ],
+      "triangles": 144,
+      "model_bounds_ENU_m": [
+        [
+          -978.682,
+          -272.892,
+          55.897
+        ],
+        [
+          -962.218,
+          -250.328,
+          66.96
+        ]
+      ]
+    },
+    {
+      "group": 139,
+      "name": "30 · 学25",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 3702,
+      "model_bounds_ENU_m": [
+        [
+          -416.536,
+          -263.25,
+          16.362
+        ],
+        [
+          -316.464,
+          -241.5,
+          43.762
+        ]
+      ]
+    },
+    {
+      "group": 140,
+      "name": "30 · 学26",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 2854,
+      "model_bounds_ENU_m": [
+        [
+          -383.186,
+          -311.95,
+          17.367
+        ],
+        [
+          -320.814,
+          -290.2,
+          44.194
+        ]
+      ]
+    },
+    {
+      "group": 141,
+      "name": "30 · 学27",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 3054,
+      "model_bounds_ENU_m": [
+        [
+          -382.436,
+          -353.95,
+          17.724
+        ],
+        [
+          -311.564,
+          -332.2,
+          44.68
+        ]
+      ]
+    },
+    {
+      "group": 142,
+      "name": "30 · 学28",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 2978,
+      "model_bounds_ENU_m": [
+        [
+          -506.186,
+          -222.95,
+          17.102
+        ],
+        [
+          -437.814,
+          -201.2,
+          46.451
+        ]
+      ]
+    },
+    {
+      "group": 143,
+      "name": "30 · 学29",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 2778,
+      "model_bounds_ENU_m": [
+        [
+          -496.686,
+          -263.95,
+          17.697
+        ],
+        [
+          -435.314,
+          -242.2,
+          46.682
+        ]
+      ]
+    },
+    {
+      "group": 144,
+      "name": "30 · 学30",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 3154,
+      "model_bounds_ENU_m": [
+        [
+          -489.186,
+          -316.95,
+          17.435
+        ],
+        [
+          -414.814,
+          -295.2,
+          46.65
+        ]
+      ]
+    },
+    {
+      "group": 145,
+      "name": "30 · 学31",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Plan",
+      "note": "部分连体宿舍按一个实体创建。楼号来自公开图，非现行住宿分配确认；西南宿舍屋面参考航拍，细部推定。",
+      "sources": [
+        "OSM",
+        "PLAN",
+        "AERIAL"
+      ],
+      "triangles": 3054,
+      "model_bounds_ENU_m": [
+        [
+          -478.186,
+          -356.95,
+          17.949
+        ],
+        [
+          -407.814,
+          -335.2,
+          46.709
+        ]
+      ]
+    },
+    {
+      "group": 146,
+      "name": "30b · 公寓连廊",
+      "collection": "04 · 学生公寓 | Residences",
+      "basis": "Art",
+      "note": "宿舍连廊为示意。",
+      "sources": [
+        "PLAN"
+      ],
+      "triangles": 48,
+      "model_bounds_ENU_m": [
+        [
+          -451.755,
+          -339.0,
+          22.402
+        ],
+        [
+          -329.245,
+          -223.5,
+          38.326
+        ]
+      ]
+    },
+    {
+      "group": 147,
+      "name": "33 · 学术交流中心",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Photo",
+      "note": "建筑辨识特征参考实景，主体轮廓与比例简化。高度、细部及装饰按画面估计。",
+      "sources": [
+        "PLAN",
+        "P233816"
+      ],
+      "triangles": 3576,
+      "model_bounds_ENU_m": [
+        [
+          303.78,
+          -2.065,
+          6.746
+        ],
+        [
+          391.22,
+          44.22,
+          33.618
+        ]
+      ]
+    },
+    {
+      "group": 148,
+      "name": "34 · 东南组团 126",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1580,
+      "model_bounds_ENU_m": [
+        [
+          107.795,
+          -449.205,
+          12.956
+        ],
+        [
+          144.205,
+          -380.795,
+          41.259
+        ]
+      ]
+    },
+    {
+      "group": 149,
+      "name": "34 · 东南组团 173",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1492,
+      "model_bounds_ENU_m": [
+        [
+          155.795,
+          -455.205,
+          12.749
+        ],
+        [
+          190.205,
+          -390.795,
+          40.983
+        ]
+      ]
+    },
+    {
+      "group": 150,
+      "name": "34 · 东南组团 140",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1212,
+      "model_bounds_ENU_m": [
+        [
+          102.795,
+          -475.705,
+          13.628
+        ],
+        [
+          177.205,
+          -456.295,
+          38.358
+        ]
+      ]
+    },
+    {
+      "group": 151,
+      "name": "34 · 东南组团 336",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1828,
+      "model_bounds_ENU_m": [
+        [
+          320.63,
+          -442.205,
+          11.402
+        ],
+        [
+          351.37,
+          -377.795,
+          46.542
+        ]
+      ]
+    },
+    {
+      "group": 152,
+      "name": "34 · 东南组团 389",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1828,
+      "model_bounds_ENU_m": [
+        [
+          372.65,
+          -441.205,
+          11.038
+        ],
+        [
+          405.35,
+          -376.795,
+          46.178
+        ]
+      ]
+    },
+    {
+      "group": 153,
+      "name": "34 · 东南组团 413",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1524,
+      "model_bounds_ENU_m": [
+        [
+          397.14,
+          -492.705,
+          11.669
+        ],
+        [
+          428.86,
+          -443.295,
+          46.809
+        ]
+      ]
+    },
+    {
+      "group": 154,
+      "name": "34 · 东南组团 464",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1752,
+      "model_bounds_ENU_m": [
+        [
+          447.65,
+          -496.705,
+          11.305
+        ],
+        [
+          480.35,
+          -435.295,
+          46.445
+        ]
+      ]
+    },
+    {
+      "group": 155,
+      "name": "34 · 东南组团 350",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 1088,
+      "model_bounds_ENU_m": [
+        [
+          323.295,
+          -484.705,
+          12.179
+        ],
+        [
+          376.705,
+          -465.295,
+          40.379
+        ]
+      ]
+    },
+    {
+      "group": 156,
+      "name": "35 · 西南建筑群 1",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 848,
+      "model_bounds_ENU_m": [
+        [
+          -723.049,
+          -256.737,
+          25.411
+        ],
+        [
+          -654.951,
+          -211.263,
+          49.823
+        ]
+      ]
+    },
+    {
+      "group": 157,
+      "name": "35 · 西南建筑群 2",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 728,
+      "model_bounds_ENU_m": [
+        [
+          -768.887,
+          -294.86,
+          29.932
+        ],
+        [
+          -707.113,
+          -259.14,
+          55.751
+        ]
+      ]
+    },
+    {
+      "group": 158,
+      "name": "35 · 西南建筑群 3",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 768,
+      "model_bounds_ENU_m": [
+        [
+          -785.427,
+          -354.029,
+          31.031
+        ],
+        [
+          -718.573,
+          -315.971,
+          57.751
+        ]
+      ]
+    },
+    {
+      "group": 159,
+      "name": "35 · 西南建筑群 4",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 688,
+      "model_bounds_ENU_m": [
+        [
+          -700.614,
+          -339.758,
+          28.45
+        ],
+        [
+          -641.386,
+          -296.242,
+          52.563
+        ]
+      ]
+    },
+    {
+      "group": 160,
+      "name": "35 · 西南建筑群 5",
+      "collection": "06 · 补充建筑群 | Extensions",
+      "basis": "Inferred",
+      "note": "扩建区域占地和朝向为影像估计；体块与屋面为示意，非逐栋核名。",
+      "sources": [
+        "PLAN",
+        "S2"
+      ],
+      "triangles": 848,
+      "model_bounds_ENU_m": [
+        [
+          -648.059,
+          -439.895,
+          25.688
+        ],
+        [
+          -575.941,
+          -392.105,
+          50.712
+        ]
+      ]
+    },
+    {
+      "group": 161,
+      "name": "40 · 行道树与路灯 / planted boulevards",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "参考航拍和园路照片布置树冠和林带，株数、位置与树种均为造景。",
+      "sources": [
+        "AERIAL",
+        "PATH",
+        "PLAN"
+      ],
+      "triangles": 825248,
+      "model_bounds_ENU_m": [
+        [
+          -513.252,
+          -418.269,
+          5.019
+        ],
+        [
+          646.063,
+          288.386,
+          37.825
+        ]
+      ]
+    },
+    {
+      "group": 162,
+      "name": "40a · 校园路名牌 / interpreted wayfinding",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "蓝底白牌与圆盘参考 2019 年照片。路名仅放在底图同名段，牌点、方向、字距及图案为示意。",
+      "sources": [
+        "STREET",
+        "OSM"
+      ],
+      "triangles": 6133,
+      "model_bounds_ENU_m": [
+        [
+          -125.984,
+          -364.233,
+          10.943
+        ],
+        [
+          189.176,
+          -48.145,
+          18.065
+        ]
+      ]
+    },
+    {
+      "group": 163,
+      "name": "41 · 雨棚与车架 / bicycle pockets",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "树种、树位、灯、家具等按画面设计；小水面仅参考分区。",
+      "sources": [
+        "PLAN"
+      ],
+      "triangles": 24496,
+      "model_bounds_ENU_m": [
+        [
+          -393.432,
+          -204.815,
+          17.694
+        ],
+        [
+          -334.003,
+          -178.479,
+          23.459
+        ]
+      ]
+    },
+    {
+      "group": 164,
+      "name": "42 · 昆仑堂前庭 / Kunlun axis",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "参考航拍和园路照片布置树冠和林带，株数、位置与树种均为造景。",
+      "sources": [
+        "AERIAL",
+        "PATH",
+        "PLAN"
+      ],
+      "triangles": 168476,
+      "model_bounds_ENU_m": [
+        [
+          -95.056,
+          -172.806,
+          9.071
+        ],
+        [
+          317.792,
+          -58.601,
+          29.194
+        ]
+      ]
+    },
+    {
+      "group": 165,
+      "name": "43 · 天山堂绿篱 / teaching forecourt",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "参考航拍和园路照片布置树冠和林带，株数、位置与树种均为造景。",
+      "sources": [
+        "AERIAL",
+        "PATH",
+        "PLAN"
+      ],
+      "triangles": 8432,
+      "model_bounds_ENU_m": [
+        [
+          97.202,
+          -74.541,
+          10.371
+        ],
+        [
+          185.337,
+          -40.91,
+          18.106
+        ]
+      ]
+    },
+    {
+      "group": 166,
+      "name": "44 · 秋日路缘 / leaf accents",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "树种、树位、灯、家具等按画面设计；小水面仅参考分区。",
+      "sources": [
+        "PLAN"
+      ],
+      "triangles": 2220,
+      "model_bounds_ENU_m": [
+        [
+          -386.003,
+          -193.981,
+          11.718
+        ],
+        [
+          163.685,
+          -171.257,
+          18.69
+        ]
+      ]
+    },
+    {
+      "group": 167,
+      "name": "45 · 校园乔木 / seasonal campus groves",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "参考航拍和园路照片布置树冠和林带，株数、位置与树种均为造景。",
+      "sources": [
+        "AERIAL",
+        "PATH",
+        "PLAN"
+      ],
+      "triangles": 211332,
+      "model_bounds_ENU_m": [
+        [
+          -778.041,
+          -510.326,
+          3.259
+        ],
+        [
+          681.867,
+          450.268,
+          57.318
+        ]
+      ]
+    },
+    {
+      "group": 168,
+      "name": "46 · 东部林荫 / entrance",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "参考航拍和园路照片布置树冠和林带，株数、位置与树种均为造景。",
+      "sources": [
+        "AERIAL",
+        "PATH",
+        "PLAN"
+      ],
+      "triangles": 112700,
+      "model_bounds_ENU_m": [
+        [
+          423.736,
+          -167.384,
+          6.908
+        ],
+        [
+          752.971,
+          -41.309,
+          24.209
+        ]
+      ]
+    },
+    {
+      "group": 169,
+      "name": "47 · 南区小水面 / interpreted pond",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "树种、树位、灯、家具等按画面设计；小水面仅参考分区。",
+      "sources": [
+        "PLAN"
+      ],
+      "triangles": 1127,
+      "model_bounds_ENU_m": [
+        [
+          -473.848,
+          -426.256,
+          21.061
+        ],
+        [
+          -424.691,
+          -372.132,
+          26.704
+        ]
+      ]
+    },
+    {
+      "group": 170,
+      "name": "46b · 中轴景观 / east lawn and lower-slope groves",
+      "collection": "07 · 植被与细节 | Landscape",
+      "basis": "Art",
+      "note": "参考航拍和园路照片布置树冠和林带，株数、位置与树种均为造景。",
+      "sources": [
+        "AERIAL",
+        "PATH",
+        "PLAN"
+      ],
+      "triangles": 54060,
+      "model_bounds_ENU_m": [
+        [
+          -851.549,
+          -234.879,
+          7.804
+        ],
+        [
+          606.947,
+          350.107,
+          100.204
+        ]
+      ]
+    }
+  ]
+}
