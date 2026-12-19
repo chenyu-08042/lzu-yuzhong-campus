@@ -1,0 +1,5 @@
+*.zip binary
+*.mp4 binary
+*.html binary linguist-generated=true
+*.csv -text
+*.srt -text
