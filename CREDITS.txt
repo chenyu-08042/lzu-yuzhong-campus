@@ -1,0 +1,12 @@
+﻿萃英山下 · 兰州大学榆中校区四季外景 V5
+基于公开资料和委托方提供的视频所作的三维外景重构。建筑背面、道路坡度、闻欣堂南侧球场及校外环境含推定。不能用作实地导航或测绘。
+
+建筑与道路底图：© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright
+Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+Campus expansion cross-check: Contains modified Copernicus Sentinel data 2026.
+校区导览与建筑外观参考：兰州大学榆中校区综合办公室 https://yuzhong.lzu.edu.cn/ · 兰州大学本科招生网 https://zsb.lzu.edu.cn/
+字形参考：Noto Serif CJK SC Bold · SIL OFL 1.1.
+道路与环境交叉参考：视听校园 · 兰州大学萃英在线（2026），青春兰大校园街景（2019）。公开照片仅供外观比对，不随模型分发。
+沿用 V4 的参考资料，包括《兰大生存指南》、迎新图文、校园秋景与雪景图集及《重返兰大》，各图来源及用途见 SOURCES.md。
+V5 另参考兰大榆中校区全景、公开相册及三段带有「兰州大学」标识的视频。对应镜头和判断依据见《视频辨位》。视频发布日期和拍摄日期未独立核实，工程不含实景素材。
+配乐《榆中回声》使用 VS Chamber Orchestra 2 Community Edition 的 CC0 单音录音。Sam Gossner、Simon Dalzell 录音，Elan Hickler / Soundemote 剪辑。https://github.com/sgossner/VSCO-2-CE
