@@ -5,4 +5,5 @@ W、A、S、D 移动，拖动鼠标转头，L 锁定，Esc 释放。V 切换飞�
 按 M 打开地图，按 1 至 4 切换春夏秋冬，按 T 体验穿越航线。按 C 对照 25 个实景机位。
 地图步行可预览全程距离和爬升。右上角可调步速与转向。
 前端代码位于 V5/web/，从仓库根目录运行 python V5/dev.py 预览修改。
-旧版保存在 V4/榆中漫游.html。
+其他 V5 资源见 https://github.com/chenyu-08042/lzu-yuzhong-campus/releases/tag/v5.0.0
+V4 已单独存档，可从 https://github.com/chenyu-08042/lzu-yuzhong-campus/releases/tag/v4.0.0 下载。
