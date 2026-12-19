@@ -4,3 +4,6 @@ __pycache__/
 *.blend[0-9]*
 /Yuzhong-Campus-3D/model/out/*
 !/Yuzhong-Campus-3D/model/out/asset_register.json
+
+# A local V4 checkout is optional. Archived sources live at v4.0.0.
+/V4/

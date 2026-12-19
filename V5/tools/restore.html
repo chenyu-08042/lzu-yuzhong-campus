@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#103f35">
+<title>萃英山下 · 榆中校区 V5</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193d34;--muted:#5c6e64;--deep:#0f4d3d;--line:#d7dfd5;--paper:#f5f5ed;--warm:#965827}
+html{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;line-height:1.68;letter-spacing:.015em}
+main,footer{max-width:1144px;margin:0 auto;padding-inline:32px}
+.hero{position:relative;isolation:isolate;background:linear-gradient(90deg,#0b392f 2%,#0b392feb 24%,#0b392f00 85%);overflow:hidden;color:white}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b382f 0%,#0b382fe6 30%,#0b382f00 84%),var(--photo) right 60% / max(900px,73%) auto no-repeat}
+.hero section{position:relative;max-width:1144px;margin:auto;padding:35px 32px 58px}
+.wordmark{display:flex;gap:12px;align-items:center;line-height:1.15}
+.brand{font:600 22px/1.1 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.14em}
+.brand small{display:block;font:500 11px/1.4 system-ui;opacity:.87;letter-spacing:.115em;margin:6px 0 0}
+.tag{font:500 11px/1.5 system-ui;border:1px solid #fff9;padding:2px 7px;border-radius:4px;letter-spacing:.1em;align-self:center}
+h1{font:600 clamp(29px,3.4vw,48px)/1.28 'Songti SC','Noto Serif CJK SC',serif;margin:32px 0 12px;letter-spacing:.07em}
+.hero p{font-size:14px;max-width:30em;color:#f2f3e9;margin:0}
+.hero aside{font-size:11px;position:absolute;right:35px;bottom:42px;color:#fff;background:#102e29a6;padding:4px 10px;border-radius:5px}
+main{position:relative;margin-top:-27px;z-index:1}
+#panel{border-radius:17px;background:#fffefa;border:1px solid #d4dcd3;box-shadow:0 14px 44px #2342310a;overflow:hidden}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:#f4f6f1}
+button,a{font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation}
+button{border:0;background:transparent;padding:0;cursor:pointer}
+nav button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:70px;font-weight:600;font-size:16px;position:relative;color:var(--muted)}
+nav button+button{border-left:1px solid #d6ded6}
+nav button[aria-pressed=true]{background:#fffefa;color:var(--deep)}
+nav button[aria-pressed=true]::after{content:"";height:3px;background:var(--deep);position:absolute;bottom:-1px;left:16%;right:16%;border-radius:3px}
+nav button small{font-size:12px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c18b45;outline-offset:3px}
+button:not(:disabled):hover,summary:hover{color:#237559}button:disabled{cursor:progress}
+.layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,.88fr);gap:42px;padding:35px 38px 32px}
+.eyebrow{color:var(--warm);font-size:12px;letter-spacing:.11em;font-weight:600}
+h2{margin:8px 0 11px;font-size:22px;line-height:1.5;letter-spacing:.025em;font-weight:650}
+.info p{font-size:14px;margin:0 0 17px;line-height:1.85;color:var(--muted)}
+.name{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.sum{font:12px/1.6 ui-monospace,monospace;word-break:break-all;margin-top:5px;color:#566b61}
+.box{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #99aea1;border-radius:12px;background:#f2f6ed;min-height:224px;padding:22px;text-align:center;min-width:0}
+.hot .box{outline:3px solid #388865;background:#e8f4e7}
+.box svg{color:var(--deep);width:30px;height:30px;margin-bottom:10px}
+#state{margin:0 0 13px;font-size:14px;line-height:1.6;overflow-wrap:anywhere;max-width:100%}
+.bad{color:#a33427!important}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 17px;background:#fffefa;border:1px solid #b9c7bc;border-radius:8px;text-decoration:none;font-size:14px;font-weight:560}
+.main{color:#fff;background:var(--deep);border-color:var(--deep)}
+.main:not(:disabled):hover{color:white;background:#0c5c44}
+.btn:disabled{opacity:.58}
+.caption{font-size:12px;color:var(--muted);margin-top:10px}
+progress{appearance:none;accent-color:var(--deep);width:90%;height:6px;border:none;border-radius:5px;overflow:hidden;margin:0 0 17px}
+progress::-webkit-progress-bar{background:#dce6da}progress::-webkit-progress-value{background:var(--deep)}
+details{border-top:1px solid var(--line);padding:0 38px}
+summary{padding:17px 0;font-size:14px;cursor:pointer;font-weight:550}
+#list{padding-bottom:21px}
+h3{font:500 13px/1.6 system-ui;color:var(--muted);margin:9px 0;padding:0 0 7px;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:1fr 86px 76px;gap:10px;padding:6px 0;font-size:13px;align-items:baseline;overflow-wrap:anywhere}
+.item>span+span{text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.item .ok{font-weight:600;color:#176146}
+footer{font-size:12px;color:var(--muted);padding-block:18px 32px;line-height:1.85}
+footer p{margin:2px 0 6px}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout{gap:24px;padding:27px}.box{padding:14px}.hero aside{display:none}nav button{flex-direction:column;gap:0;line-height:1.6}.hero::before{background:linear-gradient(90deg,#0b382fe8 2%,#0b382f66),var(--photo) center/cover no-repeat}}
+@media(max-width:710px){
+  main,footer{padding-inline:14px}.hero section{padding:25px 21px 51px}.hero p{font-size:13px;max-width:31em}
+  .layout{display:flex;flex-direction:column;padding:22px 19px;gap:18px}.info p{margin-bottom:12px}
+  .name,.info p{font-size:13px}.sum{font-size:11px}.brand{font-size:20px}.wordmark svg{width:34px}
+  nav button{font-size:14px;min-height:64px}nav small{font-size:11px}h2{font-size:20px}.box{min-height:178px}
+  .btn{padding-inline:13px;font-size:13px}.caption{font-size:11px}details{padding:0 20px}
+  .item{grid-template-columns:1fr 68px 59px;gap:5px}.item>span,.item>span+span{font-size:11px}.item>span:first-child{font-size:12px}
+}
+#direct{display:flex;max-width:690px;gap:7px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+#direct a{display:flex;align-items:center;line-height:1.4;min-height:36px;border:1px solid #ffffff61;background:#173f35c2;padding:8px 15px;border-radius:25px;font-size:13px;color:#fff;text-decoration:none;white-space:nowrap}
+#direct a:first-child,#direct a:hover,#direct a:focus-visible{background:#f4e6c8;color:#123429}
+#direct a:focus-visible{outline:2px solid white;outline-offset:2px}
+#direct .directSecond{width:100%;height:0}
+@media(max-width:630px){#direct a{font-size:12px;padding:8px 10px}#direct .directSecond{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<section>
+  <div class="wordmark">
+    <svg width="42" height="48" viewBox="0 0 42 48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+      <path d="M1 44H41M4 44V28l10-4h14l10 4v16M14 24V10h14v14M12 10h18l-9-7zM21 3V0M9 44V27m24 17V27M13 44V33a3 3 0 0 1 6 0v11m4 0V33a3 3 0 0 1 6 0v11M14 21h14"/><circle cx="21" cy="15.5" r="3.35"/><path d="M21 13v2.5l2 1"/>
+    </svg>
+    <div class="brand">萃英山下<small>兰州大学 · 榆中校区</small></div><span class="tag">V5</span>
+  </div>
+  <h1 id="title">萃英山下 · 四季漫游</h1>
+  <p>下载整个文件夹并解压网盘的外层 ZIP 后，即可从这里打开漫游、正片或模型。需要整理成一个工程时，再使用下方的离线还原。</p>
+  <div id="direct" hidden aria-label="下载整个目录后可直接打开">
+    <a href="榆中漫游.html">进入漫游</a>
+    <a href="萃英山下-四季篇章-1080p60.mp4">播放四季正片</a>
+    <a href="02 校景画册与导览/影片漫游.html">从影片接管飞行</a>
+    <a href="01 模型与源码/榆中校区_三维模型与展示工程.zip" download>编辑工程</a>
+    <a href="01 模型与源码/模型图鉴.html">模型图鉴</a>
+    <i class="directSecond"></i>
+    <a href="02 校景画册与导览/四季画册.html">校景画册</a>
+    <a href="02 校景画册与导览/地形与步行剖面.html">步行剖面</a>
+    <a href="02 校景画册与导览/实景补拍手册.html">补拍手册</a>
+    <a href="03 版本对照/V4与V5同机位.html">V4 与 V5 对照</a>
+  </div>
+  <aside id="stamp">榆中校区东门 · 三维重构</aside>
+</section>
+</header>
+<main>
+<section id="panel">
+  <nav id="choices" aria-label="选择还原内容"></nav>
+  <div class="layout">
+    <article class="info">
+      <div class="eyebrow" id="kind"></div>
+      <h2 id="heading"></h2>
+      <p id="story"></p>
+      <div class="name" id="output"></div>
+      <div class="sum">SHA-256　<span id="hash"></span></div>
+    </article>
+    <section class="box">
+      <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 24v-9c0-1 .8-1.8 1.8-1.8h22.4c1 0 1.8.8 1.8 1.8v9c0 1.5-1 2.5-2.5 2.5h-21C4 26.5 3 25.5 3 24Z"/>
+        <path d="M16 2v16m-5-5 5 5 5-5M3 16l5 5h5m16-5-5 5h-5"/>
+      </svg>
+      <p id="state" role="status" aria-live="polite"></p>
+      <progress id="prog" hidden></progress>
+      <div class="row">
+        <input type="file" id="files" multiple hidden>
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+        <button class="btn main" type="button" id="pick">选取文件夹</button>
+        <button class="btn" type="button" id="more">添加文件</button>
+        <a class="btn main" id="save" hidden>保存文件</a>
+      </div>
+      <div id="tip" class="caption">也可分批拖入文件。只在本机处理，不会上传。</div>
+    </section>
+  </div>
+  <details id="details">
+    <summary id="summary">需要的文件</summary>
+    <div id="list"></div>
+  </details>
+</section>
+</main>
+<footer>
+  <p id="help"></p>
+  <p>萃英山下　·　榆中校区三维外景重构　·　© OpenStreetMap contributors　·　Copernicus DEM　·　Contains modified Copernicus Sentinel data 2026</p>
+</footer>
+<script>
+'use strict';
+const plans=/*PLAN*/;
+const covers=['/*AUTUMN*/','/*WINTER*/'];
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=1073741824?(n/1073741824).toFixed(2)+' GiB':(n/1048576).toFixed(1)+' MiB';
+const role=p=>p.name.includes('完整工程')?0:1;
+const texts=[
+  ['完整工程','打包离线校园','从已下载的文件中还原完整 ZIP，含一支 96 秒四季正片、漫游、四季 GLB、图鉴、4K 画册、对照图和建模源码。解压后双击「打开校园.html」。'],
+  ['建模工程','从 Blender 或源码继续修改','包含可编辑的四季场景、生成与渲染程序、对照数据、音符库和漫游。只改 Blender 时，直接解压「01 模型与源码」里的工程包，打开 V5/assets 中的 .blend 文件。']
+];
+let at=0,p=plans[0],busy=false,link='',files=new Map(),fail=new Map(),labels=[];
+function state(text,bad=false){$('state').textContent=text;$('state').classList.toggle('bad',bad)}
+function tally(){
+  let found=0;
+  for(let i=0;i<p.inputs.length;i++){
+    const row=p.inputs[i],status=labels[i],yes=files.has(row.sha);
+    status.textContent=yes?'已校验':(fail.get(row.sha)||'待选取');
+    status.className=yes?'ok':fail.has(row.sha)?'bad':'';
+    if(yes)found++;
+  }
+  $('summary').textContent='文件清单　'+found+' / '+p.inputs.length+' 份已校验';
+  return found;
+}
+function clearLink(){
+  if(link)URL.revokeObjectURL(link);
+  link='';$('save').removeAttribute('href');$('save').hidden=true;
+  $('pick').hidden=!!(!$('folder').webkitdirectory);$('more').hidden=false;
+}
+function finish(){
+  const n=tally(),need=p.inputs.length-n;
+  if(need){
+    $('tip').textContent='可以分批添加文件。只在本机处理，不会上传。';
+    if(fail.size&&p.inputs.some(f=>fail.has(f.sha)))state('有文件大小或内容不符，请按清单重新下载。',true);
+    else state(n?'还缺 '+need+' 份文件，可继续添加。':'请选择包含所需 '+need+' 份文件的目录');
+    return;
+  }
+  const blocks=p.plan.map(t=>typeof t==='string'
+    ?Uint8Array.from(atob(t),c=>c.charCodeAt(0))
+    :files.get(p.inputs[t[0]].sha).slice(t[1],t[2]));
+  const blob=new Blob(blocks,{type:p.type});
+  if(blob.size!==p.size)throw Error('合并后的大小不符，请重新选择 V5 原始文件。');
+  link=URL.createObjectURL(blob);
+  const save=$('save');save.href=link;save.download=p.name;save.hidden=false;
+  save.textContent='保存 ZIP　'+fmt(p.size);
+  $('pick').hidden=$('more').hidden=true;
+  $('tip').textContent='请在下载结束前保持本页和原文件可用。';
+  state('全部 '+n+' 份文件已校验，准备就绪。');
+}
+function choose(i){
+  if(busy)return;
+  clearLink();at=i;p=plans[i];const mode=role(p),txt=texts[mode];
+  document.querySelector('.hero').style.setProperty('--photo','url('+covers[mode]+')');
+  for(const [j,btn] of Array.from($('choices').children).entries())btn.setAttribute('aria-pressed',String(i===j));
+  $('title').textContent=plans.length>1?'四季校园 · 榆中':'在本机还原'+txt[0];
+  $('stamp').textContent=mode?'东门雪景 · 三维重构':'东门秋景 · 三维重构';
+  $('kind').textContent=txt[0]+'　/　'+p.inputs.length+' 份文件　/　'+fmt(p.size);
+  $('heading').textContent=txt[1];$('story').textContent=txt[2];
+  $('output').textContent=p.name;$('hash').textContent=p.sha;
+  $('help').textContent='建议用电脑上的 Chrome 或 Edge 本地打开。下载一部分内容时，各个小包也能单独解压使用。';
+  const list=$('list');list.replaceChildren();labels=[];
+  const groups=new Map();
+  p.inputs.forEach((row,k)=>{
+    if(!groups.has(row.folder))groups.set(row.folder,[]);
+    groups.get(row.folder).push([row,k]);
+  });
+  for(const path of [...groups.keys()].sort()){
+    const h=document.createElement('h3');
+    h.textContent=path==='.'?'V5 主文件夹':path;list.append(h);
+    for(const [row,k] of groups.get(path).sort((a,b)=>a[0].name.localeCompare(b[0].name,'zh-CN'))){
+      const div=document.createElement('div');div.className='item';
+      for(const t of [row.name,fmt(row.size),'']){const span=document.createElement('span');span.textContent=t;div.append(span);}
+      list.append(div);labels[k]=div.lastChild;
+    }
+  }
+  $('details').open=false;finish();
+}
+function lock(value){
+  busy=value;
+  for(const btn of document.querySelectorAll('button'))btn.disabled=value;
+  $('prog').hidden=!value;
+}
+async function add(list){
+  if(busy||!list.length||link)return;
+  lock(true);
+  try{
+    if(!globalThis.crypto?.subtle)throw Error('请将网页下载到本机，用近期版本的 Chrome 或 Edge 打开，以启用本地校验。');
+    const prog=$('prog');prog.max=p.inputs.length;prog.value=tally();
+    // Restrict reads to the listed project files. No requests or uploads.
+    const picked=Array.from(list);
+    for(const row of p.inputs){
+      if(files.has(row.sha))continue;
+      const choices=picked.filter(f=>f.name.normalize('NFC')===row.name.normalize('NFC'));
+      for(const f of choices){
+        if(f.size!==row.size){fail.set(row.sha,'大小不符');continue;}
+        state('正在校验　'+row.name);
+        const h=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
+        const sha=Array.from(new Uint8Array(h),n=>n.toString(16).padStart(2,'0')).join('');
+        if(row.sha!==sha){fail.set(row.sha,'内容不符');continue;}
+        files.set(row.sha,f);fail.delete(row.sha);break;
+      }
+      prog.value=tally();
+    }
+    finish();$('details').open=$('save').hidden;
+  }catch(e){state(e.message||'读取出错，请重新添加文件。',true)}
+  finally{lock(false);$('files').value='';$('folder').value=''}
+}
+for(const [i,one] of plans.entries()){
+  const b=document.createElement('button'),s=document.createElement('small');
+  b.type='button';b.textContent=texts[role(one)][0];s.textContent=fmt(one.size);
+  b.append(s);b.onclick=()=>choose(i);$('choices').append(b);
+}
+$('choices').hidden=$('direct').hidden=plans.length<2;
+$('pick').onclick=()=>$('folder').click();
+$('more').onclick=()=>$('files').click();
+for(const name of ['folder','files'])$(name).onchange=()=>add($(name).files);
+for(const name of ['dragenter','dragover','dragleave','drop'])document.addEventListener(name,e=>{
+  e.preventDefault();
+  document.body.classList.toggle('hot',name==='dragenter'||name==='dragover');
+  if(name==='drop')add(e.dataTransfer.files);
+});
+choose(0);
+</script>
+</body>
+</html>

@@ -1,51 +1,70 @@
-# 萃英山下 · 兰州大学榆中校区 V4
+# 萃英山下 · 兰州大学榆中校区 V5
 
-[四季 Blender 工程](V4/assets/萃英山下-四季.blend) · [单文件漫游](V4/榆中漫游.html) · [修改指南](V4/README.md) · [模型和影片下载](https://github.com/chenyu-08042/lzu-yuzhong-campus/releases/tag/v4.0.0)
+[下载离线漫游](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0/V5/榆中漫游.html)　·　[下载 Blender 工程](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0/V5/assets/萃英山下-四季.blend)　·　[同机位对照](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-pairs.html)　·　[V5 资源下载](https://github.com/chenyu-08042/lzu-yuzhong-campus/releases/tag/v5.0.0)
 
-![同一机位下的安亭大道、东草坪、中心花径与中轴四季景色](V4/previews/四季同机位-速览.jpg)
+![从东门、天山堂、秦岭堂、贺兰堂到山城远景，九处浏览器内实机画面](V5/previews/九处实机检查.jpg)
 
-从东门经过「坚守·奋斗」群雕，穿过至公楼与中心草坪，再沿安亭大道飞向萃英山。校园外景包含 218 组固定部件、16 类植物、24 个漫游地点和一条约 2.73 公里的连续航线。树种各有变色、落叶与覆雪节奏。
+从东门进入校园，绕过校徽花坛，走到至公楼。沿安亭大道往西，可以从路缘走上秦岭堂的两段台阶，在门廊下看对街的天山堂。继续向山脚、山腰和山顶走，回头就能看到校园里一层层升高的台地。
 
-## 从这里开始修改
+## 打开项目
+
+- **直接漫游**　下载 `V5/榆中漫游.html` 后在浏览器中打开。网页内嵌场景和地图，可断网使用。GitHub 文件页若显示文件过大，请点 **Download raw file**。克隆仓库后也可用[双击打开](榆中校区3D漫游/双击打开.html)。
+- **修改模型**　用 Blender 4.3.2 打开 [萃英山下-四季.blend](V5/assets/萃英山下-四季.blend)。自定义属性中可切换四季、简化视口植被。贴图已打包，内含 80 个固定机位和连续穿越相机。
+- **选中对象**　可选用 [Blender 榆中侧栏](V5/tools/cuiying_v5.py)。切换四季、搜索楼名和镜号，或按植被表序号直接选中一株树的布点。安装方法见[操作说明](V5/README.md#在-blender-里定位)。
+- **修改源码**　先浅克隆主分支。主分支保留 V5 与共用建模输入。配套模型、正片和画册放在资源标签中。V4 可以从原有发布页单独取回。
 
 ```bash
 git clone --depth 1 https://github.com/chenyu-08042/lzu-yuzhong-campus.git
-cd lzu-yuzhong-campus
-python V4/dev.py
+cd lzu-yuzhong-campus/V5
+python dev.py --check
+python dev.py
 ```
 
-打开 <http://127.0.0.1:4173/>，保存 [V4/web](V4/web) 里的改动后刷新。只需 Python 3.9 或更新版本。macOS 或 Linux 上也可用 `python3`，Windows 可用 `py -3`。完成后执行 `python V4/dev.py --export` 更新离线网页。
+在浏览器打开终端打印的本机地址。改动 `web/` 里的界面或操作脚本后刷新，确认满意再运行 `python dev.py --export` 输出新的单文件网页。这个流程只需要 Python 3.9 及以上版本。
 
-| 想改什么 | 从哪里开始 |
+| 想改什么 | 从哪里入手 |
 | --- | --- |
-| 直接移动物体、调材质和镜头 | 用 Blender 4.3.2 或兼容版本打开 [萃英山下-四季.blend](V4/assets/萃英山下-四季.blend)，先另存副本。第 1、2300、5040、6900 帧分别是夏、秋、冬、春 |
-| 走路快慢、飞行速度和转向 | [app.js](V4/web/app.js) 的 `DEFAULTS`、[movement.js](V4/web/movement.js) 的 `step` 与 [input.js](V4/web/input.js) |
-| 页面布局和按键提示 | [index.html](V4/web/index.html)、[style.css](V4/web/style.css) |
-| 修改能同步输出到网页和模型的建筑、雕塑、树木及山体 | [模型源码](V4/model) 与 [部件索引](V4/data/场景部件.csv)，按 [构建指南](V4/BUILD.md) 重新生成 |
-| 改穿越镜头或配乐 | [相机路径](V4/film/tour.py)、[航线逐帧数据](V4/data/航线.csv)、[乐谱](V4/film/notation.py) |
+| 鼠标、步速、摇杆、点击步行 | [输入](V5/web/input.js)、[移动和碰撞](V5/web/movement.js)、[漫游主程序](V5/web/app.js) |
+| 步行路线与剖面 | [路线生成](V5/web/itineraries.cjs)、[沿线步行操作](V5/web/itinerary.js)、[剖面图](V5/gallery/terrain.js) |
+| 楼门、花坛与地形 | [建模源码](V5/model)、[部件索引](V5/data/场景部件.csv)、[高程设计](V5/地形设计.md) |
+| 树木和季相 | [植物生成](V5/model/flora.py)、[16 类植物名录](V5/data/植物名录.csv)、[布点](V5/data/植被布点.csv) |
+| 飞行路线、速度与季节 | [镜头](V5/film/tour.py)、[变速](V5/film/rhythm.py)、[章节与提示](V5/film/story.json)、[逐帧相机表](V5/data/航线.csv) |
+| 重新生成网页、GLB 与 Blender | [构建说明](V5/BUILD.md)和[验证步骤](V5/核验记录.md) |
 
-Blender 内的手工编辑保存在工程文件里。网页和 GLB 从建模代码分别生成，手工编辑不会自动回写到代码中。`python V4/build.py blend` 会重新生成同名工程，运行前请保存好自己的版本。
+Blender 里的手工修改请另存副本。要同时改变漫游、碰撞和导出模型，请修改对应的生成程序后重建。`Yuzhong-Campus-3D/model` 提供历版共用的基础数据，需与 `V5` 保持同级。
 
-## 直接游玩
+## 走一条有起伏的路线
 
-双击 `V4/榆中漫游.html` 就能离线游玩，原来的 [双击打开.html](榆中校区3D漫游/双击打开.html) 也会进入 V4。在 GitHub 文件页选 **Download raw file**，把网页保存到本机后再打开。
+![安亭大道，秋季漫游中的树种标记与萃英山](V5/previews/漫游界面.jpg)
 
-- **WASD** 行走，**Shift** 加速。拖动鼠标转头，按 **L** 锁定，**Esc** 释放。
-- **V** 切换飞行，**E / Q** 升降。**T** 体验自动穿越，**W** 随时接手。
-- **M** 查找地标，**1 / 2 / 3 / 4** 切换春夏秋冬，**I** 查看树种。
+按 M 打开地图，选择东门。切到「步行」，搜索西区坡道，先看路线的距离、净高差、累计爬升和下降。途中按 WASD 即可接管，拖动画面转头。V 切换飞行，E 升、Q 降。按 1 至 4 选择春、夏、秋、冬，I 查看附近的树种。按 T 体验 96 秒四季航线，C 打开 25 个实景对应机位。
 
-[桌面界面](V4/previews/漫游界面.jpg) · [手机界面](V4/previews/手机漫游.jpg) · [地图](V4/previews/校园导览.jpg) · [操作说明](V4/使用说明.txt)
+要细看台阶，在漫游里按 **J** 或点地图右上方的「沿线走」，选「秦岭堂 · 走台阶」。拖动高程曲线选起点，空格启停，B 原地转身。按 Esc 退出路线，或用摇杆、移动键直接接管。从剖面网页里的「从这里进入漫游」也可以跳到相同的三维位置。楼前和场地另有 14 张平面详图，右下角可导出选定站位的 PNG。
+
+[秦岭堂平台与侧坡](V5/previews/入口剖面.jpg)　·　[沿线步行](V5/previews/沿线步行.jpg)　·　[手机界面](V5/previews/手机漫游.jpg)　·　[校园导览与爬升](V5/previews/校园导览.jpg)　·　[完整操作说明](V5/使用说明.txt)　·　[42 条步行与道路剖面](V5/previews/地形与步行剖面.html)　·　[数值表](V5/previews/步行剖面表.csv)
+
+想现场找角度时可下载[九处实景补拍手册](V5/previews/实景补拍手册.html)。先看闻欣堂南侧前三个机位。选择手机照片后可在本机拖动对照、标记已拍、导出记录，页面不会发送照片。
+
+## V5 更新了什么
+
+[东门与花坛](V5/东门依据.md)　·　[闻欣堂附近的场地](V5/闻欣堂依据.md)　·　[教学楼门厅与台阶](V5/教学楼依据.md)　·　[山脚与校外](V5/校外依据.md)　·　[实景机位辨认](V5/视频辨位.md)
+
+新版本为道路设置局部纵坡和横坡，建筑、运动场接入不同高度的台地。漫游中的步行高度、自动寻路和小地图使用同一份地表。校门、三座教学楼和周边场地可以在 36 组同机位画面中与 V4 比较。
+
+![校徽花坛、校名墙与门内视角，左侧 V4，右侧 V5](V5/previews/东门版本对照.jpg)
+
+这是校园外景的艺术重构。模型中的闻欣堂南侧暂按 24 片羽毛球场排列，真实用途、数量和部分入口尺寸有待现场确认。影像拍摄日期以可核实的信息为准。未公开个人参考视频及其截图。实际通行与设施情况请以学校和现场信息为准。
 
 ## 按需下载
 
-[春](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-spring.zip) · [夏](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-summer.zip) · [秋](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-autumn.zip) · [冬](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-winter.zip) 各含一份标准 GLB。还可下载 [独立组件](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-components.zip)、[三维模型图鉴](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-catalog.html)、[静态网站](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-static.zip)、[1080p30 影片](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-1080p30.mp4) 和 [影片漫游页](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v4.0.0-assets/yuzhong-cinema.html)。
+| 资源 | 内容 |
+| --- | --- |
+| 四季 GLB | [春](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-spring.zip) · [夏](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-summer.zip) · [秋](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-autumn.zip) · [冬](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-winter.zip)，任选一季解压导入 |
+| 可拆分模型 | [模型图鉴](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-catalog.html) · [57 份组件](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-components.zip) · [装配和导出说明](V5/组件说明.txt) |
+| 影片和接手飞行 | [1080p60 影片](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-1080p60.mp4) · [影片漫游](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-cinema.html)。两个文件均下载后，在页面里选择影片，按 W 接管，C 返回 |
+| 画册 | [四季同机位](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0/V5/previews/四季同机位-速览.jpg) · [40 幅校景浏览页](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-album.html) |
+| 部署和重建 | [静态网页](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-static.zip) · [音源与对照输入](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-rebuild.zip) |
 
-可选附件单独保存在 [v4.0.0-assets 标签](https://github.com/chenyu-08042/lzu-yuzhong-campus/tree/v4.0.0-assets)，[SHA-256 校验值](V4/downloads.sha256)随源码提供。主分支保留开发文件和可直接使用的工程。上方浅克隆命令会跳过旧历史和独立附件。V3 可在 [原提交](https://github.com/chenyu-08042/lzu-yuzhong-campus/tree/6acf7cdf446777574cc61fe4e0a225dabfb73c3f) 中查看。
+[资源校验值](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/SHA256SUMS.txt)　·　[V4 发布页](https://github.com/chenyu-08042/lzu-yuzhong-campus/releases/tag/v4.0.0)　·　[原始 V3](https://github.com/chenyu-08042/lzu-yuzhong-campus/tree/6acf7cdf446777574cc61fe4e0a225dabfb73c3f)
 
-## 资料边界
-
-这是基于公开导览图、校景照片、OpenStreetMap、Copernicus DEM 和 Sentinel-2 的艺术重构。没有取得新的高分辨率卫星正射影像。建筑背面、群雕人物、部分道路和树位含推定，不适用于实地导航、测绘或现实飞行。
-
-[资料与取舍](V4/SOURCES.md) · [署名和许可](V4/CREDITS.txt) · [核验记录](V4/核验记录.md)
-
-地图底图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。Contains modified Copernicus Sentinel data 2026.
+[参考资料](V5/SOURCES.md)　·　[署名与许可](V5/CREDITS.txt)　·　© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)　·　Copernicus DEM　·　Contains modified Copernicus Sentinel data 2026.

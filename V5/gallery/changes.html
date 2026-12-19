@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>萃英山下 · V4 与 V5 同机位对照</title>
+<style>/*@CSS@*/</style>
+</head>
+<body>
+<!--@ICONS@-->
+<div id="paper">
+<header>
+  <div class="brand"><svg aria-hidden="true"><use href="#i-tower"/></svg>
+    <div><h1>萃英山下</h1><p>兰州大学榆中校区</p></div></div>
+  <div class="edition">V4 <span>/</span> V5 <b>同机位对照</b></div>
+  <button id="method" aria-haspopup="dialog" title="操作和来源"><svg><use href="#i-help"/></svg><span>对照说明</span></button>
+</header>
+<div class="layout">
+<main>
+  <div id="head" class="row">
+    <span id="serial" aria-hidden="true">01</span>
+    <div id="title" aria-live="polite" aria-atomic="true"><h2 id="subject"></h2><p id="sub"></p></div>
+    <div class="turn">
+      <button id="prev" aria-label="上一组" title="上一组  ←"><svg class="back"><use href="#i-right"/></svg></button>
+      <span id="count"></span>
+      <button id="next" aria-label="下一组" title="下一组  →"><svg><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div id="mat">
+    <div id="image" tabindex="0" aria-label="同机位图像，拖动中线或用下方的比较方式切换">
+      <div id="layer4" class="layer"><img id="four" draggable="false" alt=""><span class="label">V4</span></div>
+      <div id="layer5" class="layer"><img id="five" draggable="false" alt=""><span class="label">V5</span></div>
+      <div id="rule" role="slider" aria-label="V4 所占宽度" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+        <span><svg viewBox="0 0 28 24"><path d="m9 8-4 4 4 4m10-8 4 4-4 4M14 4v16"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="row" id="bar">
+    <div id="modes" aria-label="比较方式" role="group">
+      <button data-mode="split" title="拖动中线  S">滑动</button>
+      <button data-mode="side" title="并排查看  D">并排</button>
+      <button data-mode="old" title="只看 V4  4">V4</button>
+      <button data-mode="new" title="只看 V5  5">V5</button>
+    </div>
+    <div class="zoom">
+      <button id="minus" aria-label="缩小" title="缩小  −"><svg><use href="#i-minus"/></svg></button>
+      <button id="scale" title="恢复原尺寸  0"></button>
+      <button id="plus" aria-label="放大" title="放大  +"><svg><use href="#i-plus"/></svg></button>
+      <button id="expand" title="专注查看  F" aria-label="专注查看"><svg><use href="#i-expand"/></svg></button>
+    </div>
+  </div>
+  <div id="description"><p id="caption"></p><p id="details"></p></div>
+</main>
+<aside aria-label="机位目录">
+  <div id="filters">
+    <label for="area">机位目录</label>
+    <select id="area" aria-label="按区域筛选"><option value="">全部区域</option></select>
+  </div>
+  <div id="stops"></div>
+</aside>
+</div>
+<footer><span>萃英山下　·　三维外景重构</span><span>© OpenStreetMap contributors　/　Copernicus DEM　/　Contains modified Copernicus Sentinel data 2026</span></footer>
+</div>
+<dialog id="info" aria-labelledby="note">
+  <div class="row"><h2 id="note">如何比较两版校景</h2><button id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <p>每组都用相同的相机坐标、目标点、视角、季节、光照和渲染程序，分别读取 V4 和 V5 的三维场景。两侧都是模型渲染。调整了地基和坡度后，同一个相机到路面的距离会发生变化。</p>
+  <p>坐标单位为米，东、北、上均指模型局部坐标。镜头编号沿用视频文件尾号和从 00 开始的分镜号。建筑背面、细部尺寸、场地用途和校外街景包含推定，不能用于实地导航。</p>
+  <p>左右键换组，S 滑动，D 并排，4 和 5 切换版本。拖动分隔线或聚焦它后按方向键调整比例。滚轮、双指或双击放大，拖动平移，按 0 复位。F 进入专注查看，Esc 退出。</p>
+  <p>单页内嵌 1920 × 1080 的 WebP 图。配套文件夹「V4-V5」内有原尺寸 JPEG、相机表、渲染记录和校验值。</p>
+  <div class="credits"><!--@CREDIT@--></div>
+</dialog>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>实景补拍手册 · 萃英山下 V5</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true"><path d="M1 10V2h8m14 0h8v8m0 6v8h-8m-14 0H1v-8M6 18l6-9 4 6 3-4 6 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+<h1>实景补拍手册</h1><span>榆中校区　/　V5</span></div>
+<div class="progress">已拍 <strong id="count">0</strong> / 9 <progress aria-label="补拍进度" value="0" max="9"></progress></div></header>
+<main>
+<nav aria-label="选取机位"><button id="prev" aria-label="上一处"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<label><select id="stations" aria-label="机位列表"></select><svg viewBox="0 0 24 24"><path d="m5 8 7 7 7-7"/></svg></label>
+<button id="next" aria-label="下一处"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></nav>
+<div class="grid">
+<section>
+<div class="pair" id="pair">
+<img id="view" alt="V5 手持高度模型渲染">
+<div id="photo" hidden><div id="letter"><img id="real" alt="本次选择的本机照片"></div><small id="legend">本机照片</small></div>
+<small id="tag">V5 模型示意</small>
+<div id="rule" hidden><i>↔</i></div>
+<input type="range" min="0" max="100" value="50" id="wipe" aria-label="实拍与模型分界" hidden>
+</div>
+<div class="caption">
+<div id="compass"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#bec7bf"/><path d="M18 5l6 23-6-5-6 5Z" fill="#ac4824"/><circle cx="18" cy="18" r="1.6" fill="#fff"/></svg><strong id="bearing"></strong></div>
+<label class="pick" for="source" tabindex="0" role="button"><span id="picker">选照片对照</span></label>
+<input type="file" accept="image/*" id="source" hidden>
+<button hidden id="remove">移除</button></div>
+<p id="notice" role="status"></p>
+</section>
+<section class="instructions" aria-live="polite">
+<div class="hint"><span id="priority"></span><span>横拍　·　1×　·　视线高度</span></div>
+<h2 id="place"></h2>
+<p id="stand"></p>
+<h3>画面里留什么</h3><p id="what"></p>
+<h3>要核对什么</h3><p id="why"></p>
+</section>
+<section class="location">
+<div class="heading"><h3>站位与朝向</h3><span>上北下南　·　扇形表示取景范围</span></div>
+<figure><img id="plan" alt="站位与朝向示意图"><svg id="map" aria-hidden="true"></svg><div class="north">↑ 北</div><div id="scale"></div></figure>
+</section>
+<section class="record">
+<div class="heading"><h3><label for="notes">现场记录</label></h3><label class="tick"><input type="checkbox" id="done">这处已拍</label></div>
+<textarea id="notes" maxlength="1800" rows="4" placeholder="日期、站位、现场和模型的差别……"></textarea>
+<div class="row"><button id="save">导出全部笔记</button><button id="resume">读入笔记</button><input type="file" accept=".txt,text/plain" hidden id="report"></div>
+<p role="status" id="hint">照片只供本页对照，不上传也不写入笔记。关闭前请导出文字和进度，照片请另存。</p>
+</section>
+</div>
+<div class="contact" id="thumbs" aria-label="九处机位"></div>
+</main>
+<footer><b>萃英山下　V5</b>　所有示意图均来自三维模型。方位按模型正北估算，仅供找角度。请遵守现场规定，留在人行区域，避开可识别的人脸、车牌和证件。<br>© OpenStreetMap contributors　·　Copernicus DEM　·　Contains modified Copernicus Sentinel data 2026</footer>
+<script>/*CODE*/</script>
+</body>
+</html>

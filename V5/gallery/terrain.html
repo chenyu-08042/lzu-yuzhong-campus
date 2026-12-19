@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>萃英山下 · 地形与步行剖面</title>
+<style>/*@CSS@*/</style></head>
+<body><!--@ICONS@-->
+<div id="page">
+<header>
+ <div class="brand"><svg aria-hidden="true"><use href="#i-tower"/></svg><div><h1>萃英山下</h1><p>地形与步行剖面</p></div></div>
+ <nav id="groups" aria-label="路线类别"></nav>
+ <button id="explain" aria-label="数据说明" aria-haspopup="dialog"><svg><use href="#i-help"/></svg><span>数据说明</span></button>
+</header>
+<div id="head" class="row">
+ <div><label for="choose" id="kind"></label><select id="choose" aria-label="选择路线"></select></div>
+ <div class="pair"><button id="prev" title="上一条路线" aria-label="上一条路线"><svg class="back"><use href="#i-right"/></svg></button><span id="index"></span><button id="next" title="下一条路线" aria-label="下一条路线"><svg><use href="#i-right"/></svg></button></div>
+</div>
+<main>
+<section class="plot" aria-label="地形图和高程变化">
+ <div id="frame">
+  <canvas id="map" aria-label="北向上。点击路线选择点，拖动地图可平移"></canvas>
+  <div id="layers"><button id="shade" aria-pressed="true">地形</button><button id="guide" aria-pressed="false">导览</button><button id="plan" aria-pressed="false" hidden>详图</button></div>
+  <div id="north">N<i></i></div>
+  <div id="zooms"><button id="in" aria-label="放大"><svg><use href="#i-plus"/></svg></button><button id="out" aria-label="缩小"><svg><use href="#i-minus"/></svg></button><button id="locate" title="定位选中的点" aria-label="定位选中的点"><svg><use href="#i-locate"/></svg></button><button id="reset" aria-label="查看整段" title="查看整段"><svg><use href="#i-expand"/></svg></button></div>
+  <div id="scale"><span></span><b></b></div>
+  <button id="planPrint" title="下载带路线和比例尺的平面图" hidden><svg><use href="#i-down"/></svg><span>下载详图</span></button>
+  <div id="palette"><span>−26</span><i></i><span>225 m</span></div>
+ </div>
+ <div class="row legend">
+  <h2>沿途高度 <small>相对东门 / m</small></h2>
+  <div><span class="key">V5</span><label title="同一坐标在 V4 的可行走高度"><input id="compare" type="checkbox" checked><i></i>V4</label></div>
+ </div>
+ <div id="graph">
+   <canvas id="section" aria-hidden="true"></canvas>
+   <input type="range" min="0" max="1000" step="1" id="cursor" aria-label="沿路线移动">
+ </div>
+ <div id="stations"></div>
+ <p id="missing"></p>
+</section>
+<aside>
+ <section id="summary">
+   <h2>路线概览</h2><div class="metrics">
+     <span>水平里程<strong id="len"></strong></span><span>净升降<strong id="gain"></strong></span>
+   </div>
+   <p id="note"></p>
+ </section>
+ <section id="position">
+   <div class="row"><h2>当前位置</h2><button id="animate" title="沿线查看" aria-label="沿线查看"><svg><use href="#i-play"/></svg>沿线查看</button></div>
+   <dl><div><dt>距起点</dt><dd id="dist"></dd></div>
+    <div><dt>V5 高度</dt><dd id="elev"></dd></div>
+    <div id="v4"><dt>V4 高度</dt><dd id="before"></dd></div>
+    <div><dt id="range">局部纵坡</dt><dd id="grade"></dd></div>
+   </dl>
+   <div id="enu"></div>
+   <a id="stand" target="_blank" rel="noopener" href="../榆中漫游.html"><svg aria-hidden="true"><use href="#i-walk"/></svg>从这里进入漫游<svg aria-hidden="true"><use href="#i-right"/></svg></a>
+   <p class="standHelp" id="standPath"></p>
+ </section>
+ <section id="cross" hidden>
+  <div class="row"><h2>路面横断面</h2><span id="width"></span></div>
+  <canvas id="cut" aria-label="当前位置横向路面起伏"></canvas>
+  <p id="crossNote"></p>
+ </section>
+ <section id="entries" hidden><h2>同一处入口</h2><div id="twins"></div></section>
+ <button id="visual" title="放大站位图" aria-haspopup="dialog"><img id="plate" alt=""><span id="place"></span></button>
+ <button id="save"><svg><use href="#i-down"/></svg>下载该路线采样表</button>
+</aside>
+</main>
+<footer><span>兰州大学榆中校区 V5　/　模型设计高度，不能用于实地导航或测量</span><span>© OpenStreetMap contributors　/　Copernicus DEM　/　Contains modified Copernicus Sentinel data 2026</span></footer>
+</div>
+<dialog id="render"><div class="row"><h2 id="placeTitle">站位图</h2><button id="back" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><img id="still" alt=""></dialog>
+<dialog id="methods" aria-labelledby="methodTitle">
+ <div class="row"><h2 id="methodTitle">怎样读这张图</h2><button aria-label="关闭" id="close"><svg><use href="#i-close"/></svg></button></div>
+ <p>拖动高度图或点地图上的路线，查看相应位置的两版高度。方向键微调。地形底图画的是 V5 的地表，实线取自漫游实际踩到的路面、平台和踏步。立交或桥梁处两者高度会不同。底图 40 米以下等高距 2 米，以上为 10 米。</p>
+ <p>部分路线提供「详图」。将建筑水平剖开后，从上方看门前台阶、侧坡和道路。深线表示剖到的构件，斜线表示楼体范围内未建的室内空间，树冠按模型中的位置与大小示意。入口的彩色实线是选定路线，虚线是到同一平台的另一条路。右下角可下载带比例尺和选中位置的详图。</p>
+ <p>东门校名墙前的漫游站位为相对高度零点，对应模型 U = <span id="datum"></span> m。V4 曲线取同一平面坐标和同一个高度基准。旧版遇到障碍物、离墙过近或超出范围时留空。两版都沿用了原有的山地趋势，局部高差主要来自道路、台地、入口和新步道的调整。</p>
+ <p>跨区路线由 V5 自动寻路连接站位，里程按平面折线累计。主干道按建模中心线采样，横断面沿前进方向从左到右显示。局部纵坡为当前位置附近的高度差除以水平距离，端点取单侧区间。踏步边缘在步行网格上会有平滑过渡。</p>
+ <p>建筑后方、校外街路和山路均包含推定。原始 Copernicus DEM 网格为约 30 米。模型中的精细高度不代表校园实测值，不能用于无障碍通行判断、测绘或登山。建筑和路网参考 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>，按 ODbL 1.0 使用。</p>
+</dialog>
+<script>/*@SCRIPT@*/</script></body></html>

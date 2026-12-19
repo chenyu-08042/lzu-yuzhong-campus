@@ -1,0 +1,109 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#15372f;--line:#d5dacf;--accent:#a64120;--paper:#f6f5ee}
+body{margin:0 auto;color:var(--ink);background:var(--paper);font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;width:min(1240px,94vw);padding-bottom:32px}
+button,select,.pick,textarea{color:inherit;background:none;border:1px solid #bbc7bc;border-radius:7px;min-height:44px;font:inherit}
+button,select,.pick,input,label[for=source],.tick{cursor:pointer;touch-action:manipulation}
+button,.pick{padding:6px 15px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+button:hover,select:hover,.pick:hover{background:#e5ede2}
+:focus-visible{outline:3px solid #d06726;outline-offset:2px}
+header,nav,.row,.caption,.hint,.heading,.progress,.brand,.tick,#compass{display:flex;align-items:center;gap:12px}
+header,.hint,.heading{justify-content:space-between}
+header{padding:24px 0 17px;border-bottom:1px solid var(--line)}
+header h1{font:700 24px/1.2 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.05em;margin:0}
+.brand span,.progress,.heading span,.hint span,.caption,#notice,#hint,footer{font-size:13px;color:#50685e}
+.brand span{letter-spacing:.08em;margin-left:5px}
+.progress{gap:6px;font-variant-numeric:tabular-nums}
+progress{accent-color:#256952;width:92px;height:7px;margin-left:8px}
+nav{justify-content:flex-start;margin:23px 0 16px;gap:7px}
+nav button{width:46px;padding:0}
+nav label{position:relative;min-width:0}
+nav svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+nav label svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}
+select{appearance:none;background:white;padding:5px 40px 5px 15px;font-size:16px;font-weight:650;width:320px;max-width:100%}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px clamp(28px,3.2vw,52px)}
+.grid>section{min-width:0}
+.pair{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#c8d7c4;border-radius:9px;--ratio:50%}
+.pair img,#photo,#letter,#wipe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#photo{clip-path:inset(0 calc(100% - var(--ratio)) 0 0);background:#25332c}
+#rule{position:absolute;left:var(--ratio);top:0;bottom:0;display:flex;align-items:center;width:2px;background:#fff;box-shadow:0 0 8px #0006}
+#rule i{font:24px system-ui;color:#143e32;background:#fff;width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:50%;transform:translateX(-50%)}
+#wipe{opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.pair:has(#wipe:focus-visible){outline:3px solid #d06726;outline-offset:2px}
+.pair small{position:absolute;top:12px;background:#0e291fe8;color:white;padding:5px 11px;border-radius:4px;font-size:12px;letter-spacing:.06em}
+#tag{right:12px}
+#legend{left:12px;background:#863c1fe8}
+.caption{gap:8px;margin-top:11px}
+#compass{gap:7px;margin-right:auto;color:var(--ink);font-size:16px}
+#notice{margin:7px 0 0}
+#notice:empty{display:none}
+.hint span:first-child{color:var(--accent);font-weight:650;letter-spacing:.06em}
+.instructions{align-self:center;padding-bottom:5px}
+h2{font:700 clamp(25px,2.1vw,30px)/1.4 "Noto Serif CJK SC","Songti SC",serif;margin:12px 0 9px}
+h3{font-size:16px;letter-spacing:.04em;margin:0;font-weight:700}
+.instructions h3{margin:19px 0 4px;font-size:14px;color:#28715c}
+p{margin:0;text-wrap:pretty}
+.instructions p{line-height:1.78}
+.location,.record{border-top:1px solid var(--line);padding-top:13px}
+.heading{margin-bottom:9px;min-height:34px;gap:6px}
+figure{position:relative;overflow:hidden;margin:0;max-width:100%;width:var(--width);background:#d6dfd0;border-radius:7px}
+figure>img{display:block;width:100%;height:auto}
+#map{position:absolute;inset:0;height:100%;width:100%}
+.north,#scale{position:absolute;background:#fffef0f0;color:var(--ink);font-size:12px;padding:2px 8px;font-weight:bold;border-radius:4px;line-height:20px}
+.north{right:7px;top:7px}
+#scale{left:7px;bottom:7px;padding:0;text-align:center;white-space:nowrap;border-bottom:3px solid #183931;border-radius:3px 3px 0 0}
+.tick{font-size:14px;gap:6px}
+.tick input{width:20px;height:20px;accent-color:#266b50;margin:0}
+textarea{width:100%;display:block;resize:vertical;background:#fffefa;padding:11px 13px;margin-bottom:15px}
+.row{gap:9px}
+#save{background:var(--ink);color:#fff}
+#hint{margin-top:11px}
+.contact{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:32px;padding-top:20px}
+.contact button{position:relative;display:block;border:2px solid transparent;padding:3px;min-width:0}
+.contact button[aria-current=true]{border-color:#427965}
+.contact img{border-radius:3px;display:block;width:100%;height:auto}
+.contact span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;font-size:13px}
+.contact .ok:before{position:absolute;right:6px;top:6px;content:'✓';font-size:14px;background:#075b42;border-radius:50%;width:21px;height:21px;line-height:21px;color:white}
+footer{margin-top:24px;margin-bottom:12px;border-top:1px solid var(--line);padding:15px 0;line-height:1.85}
+@media(max-width:1030px){
+.grid{grid-template-columns:1.2fr 1fr;gap:15px 26px}
+.instructions p{font-size:15px}
+.instructions h3{margin-top:12px}
+.contact{grid-template-columns:repeat(5,1fr)}
+}
+@media(max-width:800px){
+body{width:min(92vw,630px)}
+.brand{gap:7px}
+.brand span,progress{display:none}
+.brand svg{width:26px}
+header{padding:17px 0 13px}
+header h1{font-size:19px}
+nav{margin:14px 0}
+nav label{flex:1}
+select{width:100%;padding:4px 27px 4px 9px;font-size:15px}
+nav label svg{right:7px;width:16px}
+.grid{grid-template-columns:100%;gap:16px}
+.instructions{padding-bottom:0}
+.instructions h2{font-size:24px;margin:7px 0}
+.hint,.heading{gap:3px}
+.heading span,.hint span,.caption,#notice,#hint,footer{font-size:12px}
+.instructions p{line-height:1.7}
+.instructions h3{margin:11px 0 3px}
+.contact{grid-template-columns:repeat(3,1fr);gap:5px}
+.location,.record{padding-top:8px}
+.caption .pick,.caption button{padding:5px 10px;font-size:13px}
+#compass{font-size:14px;gap:4px}
+#compass svg{width:26px;height:26px}
+.pair small{font-size:10px;top:7px}
+#tag{right:7px}
+#legend{left:7px}
+}
+@media(max-width:375px){
+nav{gap:4px}
+nav button{width:40px}
+select{font-size:13px}
+.caption{gap:5px}
+.heading span,.hint span{font-size:11px}
+#compass{font-size:13px}
+.row button{padding-inline:10px}
+}

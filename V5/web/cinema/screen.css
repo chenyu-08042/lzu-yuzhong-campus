@@ -1,0 +1,156 @@
+#cinema{
+  --gutter:clamp(22px,3.1vw,74px);--safe-l:max(var(--gutter),env(safe-area-inset-left));
+  --safe-r:max(var(--gutter),env(safe-area-inset-right));--warm:#fffdf4;--gold:#ffdc95;
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;
+  color:var(--warm);background:#070c0b;outline:0;border:0;margin:0;padding:0;font-family:var(--sans);
+  overscroll-behavior:contain;touch-action:manipulation;opacity:1;transition:opacity .31s ease;
+}
+#cinema::backdrop{background:none}
+/* Restore the paused video surface as the dialog fades back over the campus.
+   Leave the cover and reduced-motion mode instant. */
+@media (prefers-reduced-motion:no-preference){
+  @starting-style{#cinema[open]:not(.cin-cover){opacity:.001}}
+}
+#cinema.cin-leaving{opacity:0;pointer-events:none}
+#cinema button{outline-offset:1px;line-height:1.3;gap:8px;letter-spacing:.034em;font-size:15px;color:inherit;border-radius:99px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+#cinema button:focus-visible{outline-color:var(--gold)}
+#cinMovie,#cinHero,#cinHero img,#cinPlayer,#cinPanel{position:absolute;inset:0;width:100%;height:100%}
+#cinMovie{background:#020605;display:block;object-fit:contain}
+#cinMovie::cue{color:transparent;background:transparent}
+#cinema.cin-cover #cinPlayer,#cinema:not(.cin-cover) #cinHero,#cinema:not(.cin-cover) #cinExtras{display:none}
+#cinHero{overflow:hidden;isolation:isolate;background:#243d32}
+#cinHero img{object-fit:cover;object-position:50% 49%;z-index:-2}
+#cinHero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#03170fe0 0,#05181089 17%,transparent 51%),
+    linear-gradient(70deg,#071c16bb 3%,#102e214f 32%,transparent 62%)}
+#cinHeroCopy{position:absolute;left:max(6.3vw,env(safe-area-inset-left));bottom:max(8.9vh,env(safe-area-inset-bottom));z-index:1}
+#cinSchool,#cinDesc,#cinBegin,#cinExtras,#cinPlayer header,#cinBelt nav,#cinPanel header{display:flex;align-items:center}
+#cinSchool{font:600 clamp(14px,1.24vw,23px)/1.4 var(--serif);letter-spacing:.235em;gap:16px;text-shadow:0 1px 5px #0008}
+#cinSchool i{height:1px;background:var(--gold);width:2.3em}
+#cinHero h1{margin:clamp(15px,2.5vh,32px) 0 clamp(13px,2.4vh,32px);line-height:0}
+#cinHero h1 svg{width:clamp(293px,30vw,652px);filter:drop-shadow(0 1px 10px #07131085);max-width:85vw}
+#cinDesc{gap:15px;margin:0;font-size:clamp(13px,1.09vw,18px);letter-spacing:.12em;font-weight:450;text-shadow:0 2px 4px #0007}
+#cinDesc i{background:var(--gold);width:3px;height:3px;border-radius:50%}
+#cinBegin{gap:14px;margin-top:clamp(27px,5vh,59px)}
+#cinBegin button,#cinPlayer header .cin-main,#cinBack{height:50px;padding:0 27px;font-weight:600}
+#cinema button.cin-main{color:#13392e;background:var(--warm);box-shadow:0 3px 18px #04120f21}
+#cinStart .ico,#cinPlay .ico{stroke-width:1.5}
+#cinFree,#cinema .cin-dim{background:#172b2588;backdrop-filter:blur(16px);border:1px solid #ffffff7a}
+#cinHeroTip{font-size:13px;letter-spacing:.045em;margin:17px 0 0;color:#f8faf4d9}
+#cinExtras{position:absolute;right:var(--safe-r);bottom:max(4vh,env(safe-area-inset-bottom));gap:4px}
+#cinExtras button{padding:10px 15px;font-size:14px;font-weight:500;text-shadow:0 1px 4px #0009}
+#cinPlayer{pointer-events:none;display:flex;justify-content:space-between;flex-direction:column;
+  background:linear-gradient(180deg,#04100ea6,transparent 22%,transparent 73%,#030f0de0);
+  transition:opacity .28s ease}
+#cinema.cin-idle:not(.cin-cover) #cinPlayer{opacity:0}
+#cinema.cin-idle:not(.cin-cover){cursor:none}
+#cinPlayer header,#cinBelt{pointer-events:auto}
+#cinema.cin-idle #cinPlayer header,#cinema.cin-idle #cinBelt{pointer-events:none}
+#cinPlayer header{gap:14px;min-width:0;padding:max(22px,env(safe-area-inset-top)) var(--safe-r) 12px var(--safe-l)}
+#cinHome .ico{width:32px;height:40px}
+#cinHome strong{font:700 21px/1.25 var(--serif);letter-spacing:.14em}
+#cinSection{font-size:15px;letter-spacing:.08em;border-left:1px solid #fff9;padding-left:17px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cin-space{flex:auto}
+#cinPlayer header .cin-main,#cinPlayer #cinBack{height:44px;padding:0 20px;font-size:14px}
+#cinBelt{padding:0 var(--safe-r) max(18px,env(safe-area-inset-bottom)) var(--safe-l)}
+#cinRail{height:30px;position:relative;cursor:pointer}
+#cinLine{position:absolute;left:0;right:0;top:50%;height:4px;border-radius:4px;background:#fff5;transform:translateY(-50%)}
+#cinLine div{height:100%;width:var(--pos,0%);background:var(--gold);border-radius:4px}
+#cinLine i{position:absolute;border-radius:1px;background:#fffe;min-width:2px;top:-1px;height:6px}
+#cinLine i.cin-turn{height:12px;top:-4px;width:3px;border-radius:2px}
+#cinLine::after{content:"";width:13px;height:13px;position:absolute;top:50%;left:var(--pos,0%);border-radius:50%;transform:translate(-50%,-50%);background:white;box-shadow:0 1px 5px #0005}
+#cinRail #cinTime{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;touch-action:none}
+#cinRail:has(:focus-visible){outline:2px solid var(--gold);outline-offset:4px;border-radius:5px}
+#cinPreview{position:absolute;bottom:100%;background:#0c211df2;padding:7px 12px;border-radius:8px;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:13px}
+#cinBelt nav{gap:9px}
+#cinBelt button{min-width:43px;height:43px}
+#cinBelt .ico{width:23px;height:23px}
+#cinBelt #cinPlay{margin-left:-10px}
+#cinTimes{font-variant-numeric:tabular-nums;font-size:14px;margin-left:6px;white-space:pre}
+#cinBelt #cinList{padding:0 12px}
+#cinBelt #cinSpeed{font-size:16px;font-weight:600;letter-spacing:.03em;min-width:54px}
+#cinBelt #cinSub[aria-pressed=true]{background:#ffe3a52a;color:var(--gold)}
+#cinCaption{position:absolute;bottom:max(121px,14vh);left:50%;transform:translateX(-50%);background:#081a15a6;backdrop-filter:blur(6px);
+  font:500 clamp(16px,1.75vw,34px)/1.5 var(--serif);letter-spacing:.13em;border-radius:.35em;white-space:nowrap;padding:.17em .6em .19em}
+#cinema.cin-idle #cinCaption{bottom:9vh}
+#cinStatus{position:absolute;top:max(12vh,50px);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;color:var(--warm);
+  font-size:14px;padding:12px 18px;border-radius:12px;text-align:center;background:#09251ced;box-shadow:0 6px 30px #0002}
+#cinPanel{display:flex;justify-content:flex-end;background:#050e0a6b;backdrop-filter:blur(5px)}
+#cinPanel aside{width:min(414px,100%);height:100%;display:flex;flex-direction:column;background:#f8f8f2;color:var(--ink);
+  box-shadow:-2px 2px 90px #001e1659;padding:max(22px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left))}
+#cinPanel header{justify-content:space-between;margin:0 6px 15px 12px}
+#cinPanel h2{font:700 24px/1.4 var(--serif);letter-spacing:.12em;margin:0}
+#cinClose{height:39px;width:39px;background:#1739300e}
+#cinActs{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));padding:0 6px 12px;gap:6px}
+#cinActs button{min-width:0;gap:4px;flex-direction:column;border-radius:4px;background:#143f3410;padding:9px 0 8px;color:#394f45;border-top:3px solid var(--act)}
+#cinActs button:focus-visible,#cinItems button:focus-visible{outline:2px solid #245544;outline-offset:-2px}
+#cinActs button[aria-current=true]{background:var(--act);color:#fff}
+#cinActs strong{font-size:15px;font-weight:600;letter-spacing:.09em}
+#cinActs small{font-size:11px;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cinItems{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;min-height:60px;touch-action:pan-y}
+#cinItems button{display:flex;gap:16px;width:100%;padding:10px;border-radius:14px;justify-content:flex-start;text-align:left}
+#cinItems button[aria-current=true]{background:#e3eae0}
+#cinItems b{font-weight:600;font-size:15px}
+#cinItems span{display:grid;gap:7px}
+#cinItems small{font-size:12px;color:#577065;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+#cinItems img{width:35%;height:auto;aspect-ratio:16/9;border-radius:8px;object-fit:cover}
+#cinPanel footer{padding:18px 15px 6px;color:#67736b;font-size:13px}
+#movieToggle{position:relative}
+#movieToggle .ico{width:22px;height:22px}
+@media(hover:hover){
+  #cinema button:hover:not(#cinHome):not(.cin-main){background:#ffffff24}
+  #cinema button.cin-main:hover{background:#ffedc4}
+  #cinema #cinPanel button:hover:not(#cinHome):not(.cin-main){background:#dbe5d7}
+  #movieToggle:hover::before{content:"回到影片 · C";position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:var(--glaze);padding:5px 10px;border-radius:8px}
+}
+@media(max-width:780px){
+  #cinema{--gutter:16px}
+  #cinExtras{top:max(14px,env(safe-area-inset-top));bottom:auto}
+  #cinExtras button{padding:8px 13px;font-size:13px;background:#12251f86;backdrop-filter:blur(10px)}
+  #cinHeroCopy{left:max(7vw,env(safe-area-inset-left));bottom:max(9vh,env(safe-area-inset-bottom))}
+  #cinHero::after{background:linear-gradient(0deg,#031b14f0,#0822189e 26%,transparent 60%)}
+  #cinHero h1 svg{width:min(64vw,335px)}
+  #cinSchool{letter-spacing:.15em;gap:10px}
+  #cinBegin{margin-top:30px;gap:11px}
+  #cinBegin button{height:47px;padding:0 20px;font-size:14px}
+  #cinHeroTip{font-size:12px;letter-spacing:.01em}
+  #cinPlayer header{gap:8px;padding-top:max(12px,env(safe-area-inset-top))}
+  #cinHome .ico{width:26px;height:34px}#cinHome strong{font-size:17px}
+  #cinSection{display:none}
+  #cinPlayer header .cin-main,#cinPlayer #cinBack{height:39px;padding:0 15px;font-size:13px}
+  #cinBelt nav{gap:4px}#cinBelt button{min-width:37px;height:40px}
+  #cinBelt #cinSpeed{min-width:45px;font-size:14px}
+  #cinBelt .ico{width:20px;height:20px}
+  #cinBelt #cinList{padding:0}
+  #cinBelt #cinList span{display:none}
+  #cinTimes{font-size:12px;margin-left:1px}
+  #cinBelt{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #cinCaption{bottom:105px;font-size:16px}
+}
+@media(max-width:550px){
+  #cinPlayer #cinBack{width:39px;padding:0}#cinBack span{display:none}
+  #cinHome strong{letter-spacing:.07em}
+  #cinCaption,#cinema.cin-idle #cinCaption{bottom:min(36vh,calc(50% - 36vw - 22px))}
+  #cinBelt nav{gap:1px}
+}
+@media(max-width:370px){
+  #cinema{--gutter:12px}#cinBegin button{padding:0 14px}
+  #cinBelt button{min-width:31px}#cinBelt #cinSpeed{min-width:37px}
+  #cinBelt #cinPlay{margin-left:-5px} #cinTimes{font-size:11px}
+  #cinHeroTip{font-size:11px}#cinHome strong{font-size:15px}
+}
+@media(max-height:520px) and (min-width:500px){
+  #cinHeroCopy{left:max(5vw,env(safe-area-inset-left));bottom:max(7vh,env(safe-area-inset-bottom))}
+  #cinHero h1{margin:10px 0 8px}#cinHero h1 svg{width:228px}
+  #cinBegin{margin-top:16px}#cinBegin button{height:40px;font-size:14px;padding:0 18px}
+  #cinExtras{bottom:max(5vh,env(safe-area-inset-bottom));top:auto}
+  #cinHeroTip{font-size:12px;margin-top:9px}
+  #cinPlayer header{padding-top:max(9px,env(safe-area-inset-top))}
+  #cinBelt{padding-bottom:max(5px,env(safe-area-inset-bottom))}
+  #cinCaption{bottom:86px;font-size:16px}
+  #cinPanel aside{padding-top:12px;padding-bottom:10px}
+  #cinActs{padding:0 6px 5px}#cinActs small{display:none}#cinActs button{padding:5px 0}
+  #cinPanel header{margin-bottom:6px}#cinPanel footer{display:none}
+}
+@media(hover:hover){#cinema #cinPanel #cinActs button:hover{background:var(--act);color:white}}
+@media(prefers-reduced-motion:reduce){#cinema,#cinPlayer{transition:none!important}}

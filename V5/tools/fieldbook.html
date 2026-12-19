@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萃英山下 · 实景分镜与位置核对</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e2c;--note:#5d706a;--rule:#d5dcd6;--jade:#08604c;--sand:#f6f5ee;--red:#a34426}
+body{background:var(--sand);color:var(--ink);margin:0;font:15px/1.62 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}button:hover{color:var(--jade)}
+button:focus-visible,input:focus-visible{outline:3px solid #e7a55a;outline-offset:2px}
+.page{max-width:1620px;margin:auto;padding:26px 3.2vw 16px}
+header,nav,.line,.row{display:flex;align-items:center;gap:14px}
+header{justify-content:space-between;border-bottom:1px solid var(--rule);margin-bottom:23px;padding-bottom:17px}
+header strong{font:700 24px/1.4 "Noto Serif CJK SC","Songti SC",SimSun,serif;letter-spacing:.075em}
+small,.sub,.position,footer,figcaption{color:var(--note);font-size:13px}
+.num,.kicker,time{font:500 13px/1.5 ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+.kicker{letter-spacing:.09em;font-size:12px;color:var(--jade);font-weight:bold}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,21.3%);gap:clamp(18px,2.4vw,46px)}
+article{min-width:0}
+h1{font-size:clamp(22px,2.1vw,34px);line-height:1.4;margin:4px 0 12px;letter-spacing:.025em}
+h2{font-size:16px;margin:0 0 .35em}
+nav{gap:7px;flex-wrap:wrap;justify-content:space-between;margin:0 0 12px}
+.buttons{display:inline-flex;padding:3px;border-radius:7px;background:#e5eae4;gap:1px}
+.buttons{flex-wrap:wrap;max-width:100%}
+#camera{font-size:12px;color:#195e68;line-height:1.75;font-variant-numeric:tabular-nums}
+.buttons button{border-radius:5px;font-size:13px;line-height:30px;padding:0 13px;white-space:nowrap}
+button[aria-pressed=true]{color:white;background:var(--jade)}
+#flag{background:#dcf0e1;color:var(--jade);font-size:13px;padding:3px 9px;border-radius:3px;font-weight:600}
+#flag.omit{color:var(--red);background:#f4e4d7}
+figure{margin:0}
+#stage{width:100%;aspect-ratio:16/9;position:relative;isolation:isolate;overflow:hidden;border-radius:6px;background:#1d292c;cursor:zoom-in}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center;user-select:none;pointer-events:none}
+#bar{position:absolute;background:#fff;box-shadow:0 0 4px #121a1b55;width:2.5px;top:0;bottom:0;left:50%;pointer-events:none}
+#bar:after{content:"↔";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.16em .42em;border-radius:50%;background:white;font-size:19px}
+#stage.wipe{cursor:ew-resize;touch-action:pan-y}
+#stage.zoom{cursor:zoom-out}
+#mark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#meter{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;margin:0 0 12px;font-size:13px}
+#meter span{font-variant-numeric:tabular-nums}
+#meter button,#meter select{min-width:0;max-width:100%;padding:5px 9px;font:inherit;color:#144a49;border:1px solid #b8cdca;border-radius:5px;background:#fff}
+#meter button[aria-pressed=true]{color:white;background:var(--jade)}
+#stats{font-size:13px;line-height:1.65;color:#314e49;margin-bottom:8px}
+#meter em{font-style:normal;font-size:12px}
+#meter .dot{color:#b04520}#meter .cross{color:#086697}
+figcaption{margin:7px 0 17px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.line{justify-content:space-between}
+.lower{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(250px,1fr);gap:24px;border-top:1px solid var(--rule);padding-top:18px}
+p{margin:.45em 0 .75em}.position{margin:0 0 6px}
+.map{position:relative;border-radius:6px;overflow:hidden;background:#e1e8db}
+canvas{width:100%;display:block}
+#key{position:absolute;top:8px;left:8px;background:#fffffcdd;border-radius:4px;padding:4px 8px;font-size:11px}
+#legend{font-size:12px;line-height:1.7;display:flex;gap:2px 13px;flex-wrap:wrap;margin:5px 0}
+#legend b{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;color:white;background:#b74927;font-size:11px;margin-right:5px}
+aside{min-width:0;display:flex;flex-direction:column}
+.arr{font-size:20px;width:38px;height:34px;border:1px solid var(--rule);border-radius:6px;background:#fff9}
+#filter{display:flex;justify-content:space-between;margin:15px 0 10px}
+#filter button{padding:0 3px;flex:1}
+#q{background:#fff9;border:1px solid var(--rule);border-radius:5px;padding:7px 11px;font-size:14px;margin:0 0 10px;display:block;width:100%}
+#list{overflow:auto;height:clamp(472px,calc(100vh - 278px),1180px);scrollbar-width:thin;padding:0 3px 0 0}
+.card{display:flex;gap:9px;width:100%;align-items:center;text-align:left;padding:10px 6px;border-top:1px solid var(--rule);line-height:1.5}
+.card:focus-visible{outline-offset:-2px}.card.now{background:#ddebe0;box-shadow:inset 3px 0 0 var(--jade)}
+.card img{width:31%;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.card span{font-size:14px;font-weight:600;min-width:0}
+.card small{display:block;font-size:11px;font-weight:normal;font-variant-numeric:tabular-nums;margin-top:3px}
+.card.omit small{color:var(--red)}
+footer{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:16px 0 10px;margin-top:19px;border-top:1px solid var(--rule)}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ .page{padding:15px 4vw}main{grid-template-columns:1fr;gap:25px}header{margin-bottom:14px}#list{max-height:340px;display:grid;grid-template-columns:1fr 1fr;align-content:start}.card img{width:34%}
+}
+@media(max-width:590px){
+ header{gap:5px;align-items:flex-start;flex-direction:column}header strong{font-size:20px}.lower{grid-template-columns:1fr;gap:10px}nav{gap:10px}.buttons button{padding:0 8px}figcaption{font-size:12px;gap:5px;margin-bottom:10px}.card{padding:8px 5px}#list{display:block}.card img{width:27%}.row{gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header><strong>萃英山下　<span style="font-weight:400">实景分镜</span></strong><div class="sub">兰州大学 · 榆中校区　/　V5 位置核对</div></header>
+<main>
+<article>
+<div class="kicker" id="clip"></div><h1 id="title"></h1>
+<nav>
+<div class="row"><span id="flag"></span><time id="timing"></time></div>
+<div class="buttons" id="mode" aria-label="画面版本">
+<button data-mode="clean">处理后</button><button data-mode="raw">原帧</button><button data-mode="wipe">处理对照</button><button data-mode="match" hidden>V5 模型</button><button data-mode="pair" hidden>实景与模型</button></div>
+</nav>
+<figure>
+<div id="stage" tabindex="0" role="img" aria-label="单击放大或还原画面">
+<img id="main" class="shot" alt=""><img id="top" class="shot" alt="" hidden><div id="bar" hidden></div>
+<canvas id="mark" width="1280" height="720" hidden aria-hidden="true"></canvas>
+<figcaption><span id="detail"></span><span id="tip"></span></figcaption>
+</figure>
+<div id="meter" hidden>
+ <button id="measure" aria-pressed="false">显示对应点</button>
+ <select id="focusPoint" aria-label="选择需要检查的位置" hidden></select>
+ <em id="pointKey" hidden><b class="dot">●</b> 原帧　<b class="cross">＋</b> 模型投影　·　连线长度表示偏差</em>
+</div>
+<div class="lower"><section>
+<h2>辨位依据</h2><p id="desc"></p>
+<p class="position" id="position"></p>
+<div id="stats" hidden></div>
+<div class="sub" id="proc"></div>
+</section>
+<section id="locator">
+<div class="map"><canvas id="map" width="1120" height="632" aria-label="模型位置图"></canvas><div id="key">北 ↑　模型平面图</div></div>
+<div id="legend"></div><div id="camera"></div></section></div>
+</article>
+<aside>
+<div class="line"><div class="row"><button id="prev" class="arr" aria-label="上一个镜头">←</button><button class="arr" id="next" aria-label="下一个镜头">→</button></div><span class="num" id="index"></span></div>
+<div class="buttons" id="filter"><button data-filter="all">全部</button><button data-filter="yes">榆中</button><button data-filter="no">已排除</button></div>
+<input type="search" id="q" placeholder="按楼名、片号或特征筛选" aria-label="筛选镜头">
+<div id="list"></div>
+</aside>
+</main>
+<footer><span>仅供个人建模核对　·　实景来自用户提供的兰州大学视频，拍摄日期未核实。模型定位为估算，单位为米。</span><span>方向键切换镜头　·　空格切换原帧</span></footer>
+</div>
+<script>
+'use strict';
+const D=@@DATA@@,bounds=@@BOUNDS@@;
+const $=id=>document.getElementById(id),at=(key,text)=>{$(key).textContent=text};
+const stage=$('stage'), bg=new Image(),frames=[$('main'),$('top')];
+let list=D,filter='all',mode='clean',zoom=false,cur=D.find(s=>s.id===location.hash.slice(1))||D.find(s=>s.id==='099746-07')||D[0];
+function locator(){
+  $('locator').hidden=!cur.use;
+  if(!cur.use||!bg.naturalWidth)return;
+  const c=$('map'),p=c.getContext('2d'),w=c.width,h=c.height;
+  const [x0,y0,x1,y1]=bounds,ppx=bg.width/(x1-x0),ppy=bg.height/(y1-y0);
+  const left=-565,right=1035,north=416,mag=w/(right-left);
+  p.drawImage(bg,(left-x0)*ppx,(y1-north)*ppy,(right-left)*ppx,h/mag*ppy,0,0,w,h);
+  p.fillStyle='#f5f5eb12';p.fillRect(0,0,w,h);
+  at('camera','');
+  if(cur.pose){
+    const [x,y,z,a,b,k,fov]=cur.pose;
+    const u=(x-left)*mag,v=(north-y)*mag,d=Math.atan2(y-b,a-x);
+    const dir=(90+d*180/Math.PI+360)%360;
+    const half=fov*Math.PI/360;
+    const r=Math.min(382,Math.max(76,mag*Math.hypot(a-x,b-y)*1.22));
+    p.save();p.translate(u,v);p.rotate(d);
+    p.beginPath();p.moveTo(0,0);p.arc(0,0,r,-half,half);p.closePath();
+    p.lineWidth=2.4;p.strokeStyle='#06627db3';p.fillStyle='#07668f41';p.fill();p.stroke();
+    p.beginPath();p.moveTo(0,0);p.lineTo(r,0);
+    p.setLineDash([8,6]);p.stroke();p.setLineDash([]);
+    p.lineWidth=4;p.strokeStyle='white';p.fillStyle='#05576d';
+    p.beginPath();p.moveTo(24,0);p.lineTo(-12,14);p.lineTo(-8,0);p.lineTo(-12,-14);
+    p.closePath();p.fill();p.stroke();p.restore();
+    const angle=Math.atan2(z-k,Math.hypot(a-x,b-y))*180/Math.PI;
+    at('camera','蓝色箭头为估算机位　E '+x.toFixed(1)+' · N '+y.toFixed(1)+' · U '+z.toFixed(1)+' 米　朝向 '+Math.round(dir)+'°　'+(angle>=0?'下俯 ':'仰角 ')+Math.abs(angle).toFixed(1)+'°　水平视角 '+fov.toFixed(1)+'°');
+  }
+  p.lineWidth=5;p.strokeStyle='#f8f8ec';p.textAlign='center';p.textBaseline='middle';
+  $('legend').replaceChildren();
+  const used=cur.pose?[[ (cur.pose[0]-left)*mag,(north-cur.pose[1])*mag ]]:[];
+  cur.pins.forEach(([n,x,y],j)=>{
+    const u=(x-left)*mag,v=(north-y)*mag;
+    let a=Math.max(26,Math.min(w-26,u)),b=Math.max(26,Math.min(h-26,v));
+    // Keep the camera and markers distinct, including along the south edge.
+    for(let i=1;i<=160&&used.some(t=>Math.hypot(a-t[0],b-t[1])<52);i++){
+      const radius=54*Math.ceil(i/12),az=i*Math.PI/6;
+      a=Math.max(26,Math.min(w-26,u+radius*Math.cos(az)));
+      b=Math.max(26,Math.min(h-26,v-radius*Math.sin(az)));
+    }
+    used.push([a,b]);
+    p.beginPath();p.moveTo(a,b);p.lineTo(u,v);p.strokeStyle='#ae4825';p.stroke();
+    p.fillStyle='#ae4825';p.strokeStyle='#fffffc';p.beginPath();p.arc(a,b,22,0,Math.PI*2);p.fill();p.stroke();
+    p.fillStyle='white';p.font='bold 26px system-ui';p.fillText(j+1,a,b-1);
+    const label=document.createElement('span'),i=document.createElement('b');i.textContent=j+1;
+    label.append(i,document.createTextNode(n));$('legend').append(label);
+  });
+}
+function wipe(e){
+  const t=e?(e.clientX-stage.getBoundingClientRect().left)/stage.clientWidth:.5;
+  const pct=100*Math.max(0,Math.min(1,t));
+  $('top').style.clipPath='inset(0 '+(100-pct)+'% 0 0)';$('bar').style.left=pct+'%';
+}
+let marks=false;
+function markPoints(){
+  const active=marks&&cur.checks?.length,c=$('mark');
+  c.hidden=$('pointKey').hidden=$('focusPoint').hidden=!active;
+  $('measure').setAttribute('aria-pressed',String(!!active));
+  $('measure').textContent=active?'隐藏对应点':'显示对应点';
+  if(!active)return;
+  const ctx=c.getContext('2d'),single=$('focusPoint').value;
+  ctx.clearRect(0,0,c.width,c.height);
+  let size=single===''?4:8;
+  ctx.lineCap='round';
+  cur.checks.forEach(([name,group,u,v,a,b,e],i)=>{
+    if(single!==''&&Number(single)!==i)return;
+    ctx.lineWidth=4.5;ctx.strokeStyle='#142a35bb';
+    ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(a,b);ctx.stroke();
+    ctx.lineWidth=2.2;ctx.strokeStyle='#fffce6';ctx.stroke();
+    ctx.beginPath();ctx.arc(u,v,size,0,Math.PI*2);ctx.fillStyle='#ff6126';ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(a-size*1.55,b);ctx.lineTo(a+size*1.55,b);
+    ctx.moveTo(a,b-size*1.55);ctx.lineTo(a,b+size*1.55);
+    ctx.lineWidth=5;ctx.strokeStyle='#002646';ctx.stroke();
+    ctx.lineWidth=2.9;ctx.strokeStyle='#62eeff';ctx.stroke();
+    if(single!==''){
+      ctx.font='bold 19px system-ui';const s=e.toFixed(1)+' px',w=ctx.measureText(s).width+18;
+      const x=Math.min(1276-w,Math.max(4,(u+a)/2-w/2)),y=Math.max(v,b)<633?Math.max(v,b)+22:Math.max(4,Math.min(v,b)-60);
+      ctx.fillStyle='#152b31ed';ctx.fillRect(x,y,w,32);ctx.fillStyle='white';ctx.fillText(s,x+9,y+23);
+    }
+  });
+}
+function metering(){
+  const s=cur.checks;
+  $('meter').hidden=$('stats').hidden=!s;
+  if(s){
+    const sel=$('focusPoint');sel.replaceChildren(new Option('全部 '+s.length+' 个对应点',''));
+    s.forEach(([name,group,u,v,a,b,e],i)=>sel.add(new Option(name+' · '+e.toFixed(1)+' px',String(i))));
+    at('stats','固定机位 '+cur.camera+'　·　'+s.length+' 个对应点　·　中位偏差 '+cur.median.toFixed(1)+' 像素，90% 不超过 '+cur.p90.toFixed(1)+' 像素。按 1280 × 720 参考画面计算。部分点已用于拟合，不能换算为实地误差。');
+  }
+  markPoints();
+}
+$('measure').onclick=()=>{marks=!marks;if(marks&&mode!=='pair')showMode('pair');markPoints()};
+$('focusPoint').onchange=markPoints;
+function unzoom(){
+  zoom=false;stage.classList.remove('zoom');[...frames,$('mark')].forEach(el=>el.style.transform='none');
+}
+function origin(e){
+  const r=stage.getBoundingClientRect(),s=(e.clientX-r.left)/r.width,t=(e.clientY-r.top)/r.height;
+  [...frames,$('mark')].forEach(el=>{el.style.transformOrigin=(s*100)+'% '+(t*100)+'%';el.style.transform='scale(2.15)'});
+}
+function showMode(next){
+  if(['match','pair'].includes(next)&&!cur.match)next='clean';
+  mode=next;unzoom();
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+  for(const b of document.querySelectorAll('[data-mode="match"],[data-mode="pair"]'))b.hidden=!cur.match;
+  const split=mode==='wipe'||mode==='pair';
+  stage.classList.toggle('wipe',split);
+  $('main').src=mode==='match'||mode==='pair'?cur.match:mode==='raw'?cur.raw:cur.clean;
+  $('main').alt=cur.name+' · '+(mode==='match'||mode==='pair'?'V5 模型':'实景视频');
+  $('top').hidden=$('bar').hidden=!split;
+  if(split){$('top').src=mode==='pair'?cur.clean:cur.raw;wipe();}
+  at('detail',mode==='match'?'V5 模型渲染，复现近似机位':mode==='pair'?'左侧为实景，右侧为 V5 近似机位 · '+cur.id:split?'左侧为原帧，右侧为处理后画面':(mode==='raw'?'原始视频帧':'邻帧配准与亮度调整')+'　·　第 '+cur.frame+' 帧　·　'+cur.t+' 秒');
+  at('tip',split?'拖动分界线查看细节':'点画面放大，再点还原');
+}
+function pick(item,center=true){
+  cur=item;
+  at('clip',cur.code+'　/　'+cur.group);
+  at('title',cur.name);at('timing',cur.duration+' 秒');
+  $('flag').classList.toggle('omit',!cur.use);
+  at('flag',cur.use?'榆中校区':'城关 · 排除');
+  at('desc',cur.desc);
+  at('position',cur.use?'位置　'+cur.points:'不用于榆中校区建模。');
+  at('proc',(cur.count?'合成时参考了 '+cur.count+' 个相邻帧，配准残差中位数最大为 '+cur.err.toFixed(3)+' 像素。':'相邻帧未通过配准，仅调整局部亮度。')+'保留原水印，不用生成式补画。此页画面经 WebP 压缩。');
+  const idx=list.indexOf(cur);
+  at('index',(idx<0?'—':String(idx+1).padStart(2,'0'))+' / '+list.length);
+  for(const b of $('list').children)b.classList.toggle('now',b.dataset.id===cur.id);
+  const hit=$('list').querySelector('.now');
+  if(hit&&center)$('list').scrollTop=hit.offsetTop-$('list').firstElementChild.offsetTop-$('list').clientHeight*.43;
+  showMode(mode);locator();metering();
+  if(location.hash.slice(1)!==cur.id)try{history.replaceState(null,'','#'+cur.id)}catch{}
+}
+function reload(){
+  const text=$('q').value.trim().toLowerCase();
+  list=D.filter(s=>(filter==='all'||s.use===(filter==='yes'))&&[s.code,s.name,s.desc,s.points,s.group].join(' ').toLowerCase().includes(text));
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)));
+  const node=$('list');node.replaceChildren();
+  for(const item of list){
+    const b=document.createElement('button');b.className='card'+(item.use?'':' omit');b.dataset.id=item.id;
+    const img=document.createElement('img'),txt=document.createElement('span'),meta=document.createElement('small');
+    img.alt='';img.src=item.thumb;txt.textContent=item.name;
+    meta.textContent=item.code+' · '+item.t+' s'+(item.use?'':' · 城关');txt.append(meta);
+    b.append(img,txt);node.append(b);b.onclick=()=>pick(item,false);
+  }
+  if(!list.length){node.textContent='没有匹配的镜头';at('index','0 / 0');return;}
+  pick(list.includes(cur)?cur:list[0]);
+}
+function step(n){if(list.length)pick(list[(list.indexOf(cur)+n+list.length)%list.length]);}
+$('q').oninput=reload;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>showMode(b.dataset.mode));
+document.querySelectorAll('[data-filter]').forEach(b=>{
+ const f=b.dataset.filter;b.textContent+=' '+D.filter(d=>f==='all'||d.use===(f==='yes')).length;
+ b.onclick=()=>{filter=f;reload()};
+});
+stage.addEventListener('pointermove',e=>{if(mode==='wipe'||mode==='pair')wipe(e);else if(zoom)origin(e)});
+stage.addEventListener('pointerdown',e=>{if(mode==='wipe'||mode==='pair'){stage.setPointerCapture(e.pointerId);wipe(e)}});
+stage.onclick=e=>{if(mode==='wipe'||mode==='pair')return;if(zoom)unzoom();else{zoom=true;stage.classList.add('zoom');origin(e)}};
+window.addEventListener('keydown',e=>{
+ if(e.target===$('q')||e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();showMode(mode==='raw'?'clean':'raw');}
+});
+bg.onload=locator;bg.src='@@MAP@@';reload();
+</script>
+</body>
+</html>
