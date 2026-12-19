@@ -1,0 +1,25 @@
+# Native builds, render checkpoints, test runs and local packaging.
+/work/
+__pycache__/
+*.blend[0-9]*
+*.blend@
+.DS_Store
+node_modules/
+.venv/
+*.partial.mp4
+*.working
+
+# Commit only the editable project, portable tour and small illustrations.
+/*.zip
+/*.html
+!/榆中漫游.html
+/SHA256SUMS.txt
+/assets/*
+!/assets/萃英山下-四季.blend
+/previews/*
+!/previews/漫游界面.jpg
+!/previews/手机漫游.jpg
+!/previews/校园导览.jpg
+!/previews/四季同机位-速览.jpg
+!/previews/三维模型图鉴.jpg
+!/previews/影片漫游界面.jpg

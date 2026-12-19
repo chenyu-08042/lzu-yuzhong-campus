@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!--BASE-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f352f">
+<title>萃英山下 · 兰州大学榆中校区</title>
+<style>
+:root{--edge:clamp(32px,5.8vw,104px);--ink:#173b34;--leaf:#125b4a;--paper:#f8f7f1;--line:#d6d9ce;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;font:inherit;touch-action:manipulation}
+button{background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #db8e2e;outline-offset:5px}
+svg,img{display:block}
+figure,h1,h2,p{margin:0}
+.hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(405px,36.2vw,654px);padding:44px var(--edge) 46px;background:#0b302c;color:#fffdf5}
+.hero:before{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#0b302c 0%,#0b302c 23.1%,#0b302cbf 36%,#0b302c00 62%),linear-gradient(0deg,#0625226e,transparent 26%);z-index:-1}
+#panorama{position:absolute;right:0;top:0;width:77%;height:100%;object-fit:cover;object-position:50% 22%;z-index:-2}
+.kicker{display:flex;align-items:center;gap:.95em;color:#e0e7d8;font-size:clamp(14px,1.04vw,18px);letter-spacing:.21em;font-weight:500}
+.kicker:before{content:"";display:block;width:2.3em;height:1.5px;background:#d3b478}
+.kicker span{border-left:1px solid #f9f5e56b;padding-left:1em}
+h1{width:clamp(284px,25vw,425px);margin:clamp(18px,1.8vw,34px) 0 16px}
+h1 svg{width:100%}
+.brief{line-height:1.95;color:#eef0e6;font-size:clamp(15px,1.14vw,21px);letter-spacing:.05em;text-shadow:0 1px 10px #10362e}
+.go{display:flex;align-items:center;gap:14px;margin-top:clamp(23px,2.05vw,39px)}
+.go a{border:1px solid #f5f5eab8;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 1.35em;min-height:51px;border-radius:6px;font-weight:600;background:#0d302994}
+.go a:first-child{background:#fbf1d6;color:#143e34;border-color:#fbf1d6}
+.go a:hover,.go a:focus-visible{background:#fff;color:#123b33}
+.go svg{width:19px;height:19px}
+.weather{position:absolute;right:clamp(20px,3.35vw,72px);bottom:26px;display:flex;align-items:center;gap:4px;padding:4px 5px;background:#102d29d9;border:1px solid #f5f1dd61;border-radius:30px;font-size:15px}
+.weather[hidden]{display:none}.weather button{line-height:38px;border-radius:50%;width:38px}
+.weather button:hover{background:#ffffff24}
+.weather button[aria-pressed=true]{color:#15392e;background:#fff5dc;font-weight:700}
+small{display:block;color:#c4d4ce;margin-top:15px;font-size:13px;letter-spacing:.04em}
+main,footer{max-width:1950px;margin:auto;padding:0 var(--edge)}
+.feature{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.3vw,42px);margin:clamp(30px,3vw,54px) 0}
+.tile{display:block;color:var(--ink)}
+.tile figure{border-radius:6px;overflow:hidden;background:#e3e9de}
+.tile img{width:100%;aspect-ratio:2.47;object-fit:cover;transition:transform .48s ease}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.033)}
+.tile h2{margin:15px 0 5px;display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,1.55vw,28px);letter-spacing:.035em}
+.tile h2 svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none}
+.tile p,.help{color:#526560;font-size:clamp(14px,1.04vw,18px);line-height:1.9}
+.library{border-top:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px 6vw}
+.library h2{margin:0 0 10px;font-size:20px}
+.linkset{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:15px;line-height:1.6;margin-top:14px}
+.linkset a,footer a{color:#0c6049;border-bottom:1px solid #8aaa9c}
+.linkset a:hover,footer a:hover{border-bottom-color:currentColor;color:#ad5119}
+footer{padding-bottom:30px}
+.legal{border-top:1px solid var(--line);padding-top:21px;color:#596b65;font-size:13px;line-height:1.9}
+.legal a{white-space:nowrap}
+@media(min-width:1960px){.hero{padding-left:calc(50vw - 870px)}}
+@media(max-width:1050px){.hero:before{background:linear-gradient(90deg,#0b302c 23.1%,#0b302cbc 43%,transparent 77%)}.tile img{aspect-ratio:1.83}.go a{padding:0 1.05em}.library{gap:25px}.tile p{line-height:1.65}}
+@media(min-width:751px) and (max-width:1050px){.weather button{width:34px;line-height:34px}.weather{bottom:18px}}
+@media(max-width:750px){
+:root{--edge:clamp(20px,5.4vw,32px)}
+.hero{padding-top:53vw;padding-bottom:27px}
+.hero:before{background:linear-gradient(0deg,#0b302c 0%,#0b302c00 100%);inset:30vw 0 auto;height:27vw}
+#panorama{width:100%;height:57vw;object-position:center}
+.weather{top:12px;right:14px;bottom:auto;gap:0;padding:3px 4px;font-size:14px}
+.weather button{width:34px;line-height:34px}
+h1{width:min(69vw,312px);margin:18px 0 12px}
+.hero > div{width:100%}.kicker{font-size:13px}.brief{line-height:1.72;font-size:15px;letter-spacing:0}
+.go{margin-top:19px;gap:12px}.go a{font-size:15px;padding:0 .5em;flex:1;min-height:47px;gap:8px}
+small{font-size:12px;letter-spacing:0;margin-top:12px}
+.feature{grid-template-columns:1fr;gap:22px;margin:24px 0}
+.tile{display:grid;grid-template-columns:35% 1fr;gap:16px;align-items:center}
+.tile img{aspect-ratio:1.37}
+.tile h2{margin:0 0 4px;font-size:19px}.tile p{font-size:13px;line-height:1.55}.tile h2 svg{width:19px;height:19px}
+.library{grid-template-columns:1fr;padding:24px 0}.linkset{font-size:14px}
+}
+@media(max-width:360px){.brief{font-size:14px}.go a{gap:5px;font-size:14px}.go svg{width:17px}.tile h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.tile img{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<img id="panorama" alt="夏日的校园中轴与萃英山" src="previews/4K/04-中轴鸟瞰-夏.jpg" fetchpriority="high">
+<div>
+<p class="kicker">兰州大学<span>榆中校区</span></p>
+<h1 aria-label="萃英山下"><!--TITLE--></h1>
+<p class="brief">从至公楼前的草坪出发，穿过安亭大道，<br>看一场落在萃英山上的雪。</p>
+<nav class="go" aria-label="游览方式">
+<a href="榆中漫游.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.5 3.5 3 10.4l8.1 2.5L13.6 21z"/></svg>自由漫游</a>
+<a href="影片漫游.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8a1 1 0 0 1 1.52-.85l13.2 8.16a1.03 1.03 0 0 1 0 1.78l-13.2 8.16A1 1 0 0 1 6 20.2z"/></svg>影片漫游</a>
+</nav>
+<small>点地面自动行走。看片时按 W 接手飞行。</small>
+</div>
+<nav class="weather" aria-label="切换封面季节" hidden>
+<button aria-pressed="false" aria-label="春天">春</button><button aria-pressed="true" aria-label="夏天">夏</button><button aria-pressed="false" aria-label="秋天">秋</button><button aria-pressed="false" aria-label="冬天">冬</button>
+</nav>
+</header>
+<main>
+<section class="feature" aria-label="校园图册">
+<a class="tile" href="模型图鉴.html"><figure><img src="previews/4K/05-坚守·奋斗-夏.jpg" alt="坚守·奋斗群雕"></figure><div><h2>三维模型图鉴<!--ARROW--></h2><p>拆开群雕，旋转查看人物，导出单株植物或整组建筑。</p></div></a>
+<a class="tile" href="previews/四季画册.html"><figure><img src="previews/4K/01-安亭大道-秋.jpg" alt="金秋的安亭大道"></figure><div><h2>四季画册<!--ARROW--></h2><p>拖动分界线，看同一条林荫道从满树金黄走向初雪。</p></div></a>
+<a class="tile" href="previews/穿越航线.jpg"><figure><img src="previews/4K/06-萃英山-冬.jpg" alt="雪映萃英山"></figure><div><h2>穿越航线<!--ARROW--></h2><p>沿 2.73 公里的虚拟航线，找到 12 处取景点和飞行高度。</p></div></a>
+</section>
+<section class="library" aria-label="本地文件">
+<div><h2>影片与声音</h2>
+<p class="help">全片约 1 分 57 秒。影片漫游中按 S 开关地标字幕，按 C 返回影片。如果浏览器未自动加载，请点「选择影片」，从 V4 的 assets 目录打开 MP4。</p>
+<div class="linkset">
+<a href="assets/萃英山下-四季穿越-1080p30.mp4">1080p 正片</a><a href="assets/榆中回声.flac">配乐《榆中回声》</a><a href="data/地标字幕.srt" download>地标字幕</a><a href="previews/正片时间轴.jpg">正片时间轴</a>
+</div></div>
+<div><h2>模型与原图</h2>
+<p class="help">在 V4 的 assets 目录中可以找到带有四季动画的 Blender 工程和单季 GLB 模型。24 张 4K 校景原图保存在 V4 的 previews/4K 目录。</p>
+<div class="linkset">
+<a href="assets/萃英山下-四季.blend" download>Blender 工程</a>
+<a href="assets/榆中校区-春.glb" download>春 GLB</a><a href="assets/榆中校区-夏.glb" download>夏 GLB</a><a href="assets/榆中校区-秋.glb" download>秋 GLB</a><a href="assets/榆中校区-冬.glb" download>冬 GLB</a><a href="使用说明.txt">操作说明</a>
+</div></div>
+</section>
+</main>
+<footer><div class="legal">校园外景为三维艺术重构，建筑、雕塑和花木含推定。<a href="SOURCES.md">资料与取舍</a>　<a href="CREDITS.txt">署名与许可</a><br>© OpenStreetMap contributors　·　Copernicus DEM　·　Contains modified Copernicus Sentinel data 2026</div></footer>
+<script>
+const seasonBar=document.querySelector('.weather'),cover=document.getElementById('panorama');
+let requested=0;
+for(const btn of seasonBar.children){
+  btn.onclick=async()=>{
+    const n=++requested,season=btn.textContent,im=new Image();
+    im.src='previews/4K/04-中轴鸟瞰-'+season+'.jpg';
+    try{await im.decode()}catch{if(!im.naturalWidth)return}
+    if(n!==requested)return;
+    cover.src=im.src;cover.alt=season+'季的校园中轴与萃英山';
+    for(const b of seasonBar.children)b.setAttribute('aria-pressed',String(b===btn));
+  };
+}
+seasonBar.hidden=false;
+</script>
+</body>
+</html>

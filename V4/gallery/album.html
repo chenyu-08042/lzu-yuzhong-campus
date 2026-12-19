@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f5ef">
+<title>萃英山下 · 四季画册</title>
+<style>/*@CSS@*/</style>
+</head>
+<body>
+<!--@ICONS@-->
+<div id="page">
+<header>
+  <div class="logo"><svg class="icon"><use href="#i-tower"/></svg><div><h1>萃英山下</h1><p>兰州大学 · 榆中校区</p></div></div>
+  <nav aria-label="画册类型"><button id="pairs" aria-pressed="true">四季对照</button><button id="single" aria-pressed="false">地标特写</button></nav>
+  <span class="edition">校景画册<span>V.04</span></span>
+</header>
+<main>
+  <div class="plate">
+    <div id="stage">
+      <div id="viewer">
+        <div class="pair"><img id="right" alt="" draggable="false"><div id="shade"><img id="left" alt="" draggable="false"></div></div>
+        <input id="divider" type="range" min="0" max="1000" step="1" value="500" aria-label="拖动分界线比较两个季节">
+        <div id="split"><span><svg viewBox="0 0 30 20" class="icon"><path d="M10 5 5 10l5 5m10-10 5 5-5 5"/></svg></span></div>
+        <div id="leftTag" class="tag"></div><div id="rightTag" class="tag"></div>
+        <button id="expand" title="放大画面 · F" aria-label="放大画面"><svg class="icon"><use href="#i-expand"/></svg></button>
+      </div>
+      <div id="wideNav"><button id="wideBack" aria-label="上一处"><svg class="icon back"><use href="#i-right"/></svg></button><b id="wideTitle"></b><button id="out" aria-label="缩小"><svg class="icon"><use href="#i-minus"/></svg></button><button id="reset" aria-label="适合画面" title="适合画面">1×</button><button id="in" aria-label="放大"><svg class="icon"><use href="#i-plus"/></svg></button><button id="wideNext" aria-label="下一处"><svg class="icon"><use href="#i-right"/></svg></button></div>
+    </div>
+    <div id="control">
+      <div id="pickers" aria-label="更换左右季节">
+        <div class="picker" id="sideA" role="group" aria-label="左图"><span>左图</span></div>
+        <div class="picker" id="sideB" role="group" aria-label="右图"><span>右图</span></div>
+        <button id="flip" title="交换左右 · S" aria-label="交换左右季节"><svg class="icon" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg></button>
+      </div>
+      <p id="compareHelp">拖动画面中的分界线，比较不同季节。点两侧的季节可自由配对。</p>
+      <div id="facts" hidden>
+        <div><small>镜头方向</small><b id="heading"></b></div><div><small>水平视角</small><b id="fov"></b></div>
+        <div><small>原始画幅</small><b>3840 × 2160</b></div><div><small>季节</small><b id="month"></b></div>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <div class="number"><span id="count"></span><div><button id="prev" title="上一处 · ←" aria-label="上一处"><svg class="icon back"><use href="#i-right"/></svg></button><button id="next" title="下一处 · →" aria-label="下一处"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+    <div aria-live="polite" aria-atomic="true" class="location"><h2 id="name"></h2><p id="note"></p></div>
+    <div id="stops" role="group" aria-label="选择机位"></div>
+  </aside>
+</main>
+<footer><span>虚拟相机拍摄 · 校园外景艺术重构</span><span>底图 © OpenStreetMap contributors　地形 Copernicus DEM　<button id="about">资料与说明</button></span></footer>
+</div>
+<dialog id="info">
+  <form method="dialog"><button class="close" title="关闭" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></form>
+  <h2>四季画册</h2>
+  <p>12 个机位，24 张由三维场景直接渲染的校景。前四个机位固定镜头和视角，只有季节、光照和天气改变。后八个机位围绕校园里的建筑、雕塑和山景展开。</p>
+  <p>可按左右方向键翻页，按 S 交换左右，按 F 放大画面。分界线聚焦时，方向键可细调比较位置。大图模式可使用滚轮或双指缩放，拖动画面平移。</p>
+  <p>画册内置适合屏幕阅读的图像，原始 4K 文件收录在画册压缩包内。树木位置、群雕人物、部分立面与山间小径依公开资料推定。请勿用于实地导航或测绘。</p>
+  <details><summary>地理数据与字形</summary><p id="credit"><!--@CREDIT@--></p></details>
+</dialog>
+<script>const VIEWS=/*@DATA@*/;
+/*@SCRIPT@*/</script>
+</body>
+</html>

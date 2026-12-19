@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#193e34">
+<link rel="icon" href="data:,">
+<title>模型图鉴 · 萃英山下</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<!--ICONS-->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4.5-4.4L12 15l4.5-4.4M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7Zm-9.2 5 9.2 5 9.2-5M12 12v10"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-bird" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4v6H7zm4 0h6m-3 3h3m-3 3h3" /></symbol>
+  <symbol id="i-mesh" viewBox="0 0 24 24"><path d="M3 18 6 5l12-2 3 13-10 5Zm0 0 9-7 9 5M6 5l6 6 6-8M11 21l1-10"/></symbol>
+  <symbol id="i-tone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M5 8C1 9.5 1 14 6 15.6c5 1.7 12 .3 14.5-2.4C24 9.5 18 7 12 7H9m3-3L8 7l4 3M12 14v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.6"/></symbol>
+</svg>
+<header class="mast">
+  <button id="drawer" title="打开目录" aria-label="打开目录">{{library}}</button>
+  <div class="identity">{{tower}}<span><strong>萃英山下</strong><small>兰州大学 · 榆中校区</small></span></div>
+  <span class="bar"></span><span class="masthead">模型图鉴</span>
+  <div class="space"></div>
+  <button id="about" title="使用说明与资料" aria-label="使用说明与资料">{{help}}<span>使用说明</span></button>
+  <button id="full" title="全屏" aria-label="全屏">{{expand}}</button>
+</header>
+<div class="board">
+  <button id="curtain" hidden aria-label="收起目录" tabindex="-1"></button>
+  <aside id="catalogue" aria-label="组件目录">
+    <header>
+      <nav class="sections" aria-label="分类">
+        <button id="fixed" aria-pressed="true">场地与地标</button>
+        <button id="plants" aria-pressed="false">四季植物</button>
+      </nav>
+      <label class="search">{{search}}<input type="search" id="find" placeholder="搜索名称或编号" autocomplete="off" aria-label="搜索名称或编号"></label>
+    </header>
+    <div id="records"></div>
+    <footer><span id="count"></span><span>GLB 2.0</span></footer>
+  </aside>
+  <main id="stage">
+    <header class="headline">
+      <div class="title">
+        <div class="caption"><span id="section"></span><span id="index"></span></div>
+        <div class="line"><h1 id="title"></h1><button id="info" title="尺寸、材料与依据" aria-label="尺寸、材料与依据">{{info}}</button></div>
+      </div>
+      <div class="action">
+        <nav id="seasons" hidden aria-label="植物季节">
+          <button data-season="3" title="春">{{spring}}春</button><button data-season="0" title="夏">{{summer}}夏</button>
+          <button data-season="1" title="秋">{{autumn}}秋</button><button data-season="2" title="冬">{{winter}}冬</button>
+        </nav>
+        <button id="together" hidden title="返回整组 · Esc" aria-label="返回整组">{{right}}</button>
+        <label for="part" id="picker" title="选一个部件单独查看"><select id="part" aria-label="当前显示的部件"></select>{{down}}</label>
+        <button id="download" class="primary" aria-label="导出 GLB" title="导出当前模型">{{download}}<span>导出 GLB</span></button>
+      </div>
+    </header>
+    <div class="workbench" id="workbench">
+      <canvas id="model" tabindex="0" aria-label="三维模型，拖动旋转，右键平移，滚轮缩放"></canvas>
+      <div class="message" id="progress" role="status">正在准备模型…</div>
+      <div id="alert" role="alert" hidden></div>
+      <div id="scale" aria-hidden="true"><span></span><i></i></div>
+      <div id="stats"></div>
+      <label id="focusPicker" hidden title="切换观察位置，仅影响取景">{{locate}}<select id="focusView" aria-label="切换观察位置"></select>{{down}}</label>
+      <div id="zoom"><button id="minus" title="缩小" aria-label="缩小">{{minus}}</button><button id="ratio" title="恢复默认视角">1×</button><button id="plus" title="放大" aria-label="放大">{{plus}}</button></div>
+      <div id="tip" hidden></div>
+    </div>
+    <footer class="options">
+      <div class="instructions"><span class="mouse">点选部件　拖动旋转　右键平移　滚轮缩放</span><span class="finger">单指旋转　双指平移和缩放</span></div>
+      <nav class="tools" aria-label="观察方式">
+        <button id="reset" title="恢复视角 · R" aria-label="恢复视角">{{replay}}<span>复位</span></button>
+        <button id="turn" title="自动旋转 · 空格" aria-label="自动旋转" aria-pressed="false">{{turn}}<span>旋转</span></button>
+        <button id="above" title="俯视" aria-label="俯视">{{bird}}<span>俯视</span></button><i></i>
+        <button id="lamp" title="变换光照 · L" aria-label="变换光照">{{summer}}<span>光照</span></button>
+        <button id="clay" title="查看素模 · B" aria-label="查看素模" aria-pressed="false">{{cube}}<span>素模</span></button>
+        <button id="wire" title="显示线框 · W" aria-label="显示线框" aria-pressed="false">{{mesh}}<span>线框</span></button>
+        <button id="dark" title="切换背景" aria-label="切换背景" aria-pressed="false">{{tone}}</button>
+        <button id="snapshot" title="保存当前视角图片 · P" aria-label="保存当前视角图片">{{camera}}</button>
+      </nav>
+    </footer>
+  </main>
+</div>
+<dialog id="details" aria-label="模型资料">
+  <header><h2></h2><button class="close" aria-label="关闭">{{close}}</button></header>
+  <div class="copy" id="summary"></div>
+  <footer><button id="entire">{{download}}<span>下载整组</span></button><button class="primary" id="piece">{{download}}<span>导出所选部件</span></button></footer>
+</dialog>
+<dialog id="help" aria-label="图鉴使用说明">
+  <header><h2>模型图鉴</h2><button class="close" aria-label="关闭">{{close}}</button></header>
+  <div class="copy">
+    <p>在目录中搜索“至公楼”“群雕”或“银杏”，旋转模型查看立面、衣褶和枝叶。场地与地标采用夏季表面颜色。植物可以切换季节，灰色按键代表该季没有布置这个原型。</p>
+    <h3>查看细节</h3>
+    <p>拖动旋转，右键或按住 Shift 拖动平移，滚轮缩放。手机用一根手指旋转，两根手指平移和缩放。点一个部件将其单独显示，按 Esc 或点返回箭头即可查看整组。双击画面或按 R 恢复当前机位。按空格自动旋转，L 改变光照，B 看素模，W 看线框，P 保存当前视角图片。</p>
+    <p>方向键旋转模型，加减键缩放，按数字 1 至 4 切换春、夏、秋、冬。田径场、路牌等分散的部件附有近景选单，切换「全组视角」可以看到它们的相对位置。总览中的细小路牌、灯柱和园林小品会用点标出位置。改变取景不会裁剪导出的几何。点标题旁的圆形信息图标，查看实际导出范围、几何尺寸和推定依据。标尺按画面中心所在的平面估算。</p>
+    <h3>保存三维资产</h3>
+    <p>“导出 GLB”保存当前选择。选择“全部部件”时保留整组，选择单个部件时只导出该网格、材质和贴图。单株植物原点在根部，单个建筑部件按包围盒底面中心归零。原位置记在场景的 extras 字段里。样本库的位置只用于展示。</p>
+    <p>灯光、背景、素模与线框仅用于观察，导出保留模型本身的材质。请在支持顶点色和透明遮罩的程序中查看。对外发布时请保留相应署名。</p>
+    <h3>资料范围</h3>
+    <p>建筑背面、树位、人物和山路含推定。模型尺寸供三维创作参考，不能用于实测、导航或施工。</p>
+    <div class="credits"><!--CREDITS--></div>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<!--FILES-->
+<script>
+const RESOURCE=/*TABLE*/;
+/*CODE*/
+</script>
+</body></html>

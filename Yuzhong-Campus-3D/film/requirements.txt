@@ -1,4 +1,0 @@
-# Python 3.12 reference builds; system executables and fonts listed in README.md
-numpy==2.3.5
-Pillow==13.0.0
-scipy==1.17.0

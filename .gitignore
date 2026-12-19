@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+.venv/
+*.blend[0-9]*
+/Yuzhong-Campus-3D/model/out/*
+!/Yuzhong-Campus-3D/model/out/asset_register.json

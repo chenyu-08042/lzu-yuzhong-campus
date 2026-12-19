@@ -1,0 +1,11 @@
+numpy==2.3.5
+scipy==1.17.0
+shapely==2.2.0
+Pillow==13.0.0
+fonttools==4.69.1
+mapbox-earcut==2.1.0
+fast-simplification==0.2.0
+scikit-image==0.26.0
+ziglang==0.13.0
+soundfile==0.14.0
+pyloudnorm==0.2.0

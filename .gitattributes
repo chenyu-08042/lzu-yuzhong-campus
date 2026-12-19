@@ -1,0 +1,27 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.csv -text whitespace=cr-at-eol
+*.blend binary
+*.glb binary
+*.npz binary
+*.webp binary
+*.jpg binary
+V4/榆中漫游.html binary linguist-generated=true
+V4/data/*.csv linguist-generated=true
+
+# These fragments carry their original spacing in the published HTML.
+V4/web/*.js whitespace=-blank-at-eof
+V4/web/*.css whitespace=-blank-at-eof
+# SRT cues, including the last one, are separated by blank lines.
+V4/data/*.srt whitespace=-blank-at-eof
+
+# The exact bytes of these source files form part of the film checkpoint signature.
+V4/film/*.hpp whitespace=-blank-at-eof
+V4/film/main.cpp whitespace=-blank-at-eol
