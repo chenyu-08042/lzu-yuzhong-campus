@@ -12,13 +12,14 @@ class Route{
     }
     return true;
   }
-  to(start,goal){
+  to(start,goal,refine=false){
     const target=this.nav.safe(goal[0],goal[1],.652);
     if(len(target[0]-goal[0],target[1]-goal[1])>3.15)return [];
     if(this.clear(start,target))return [target];
     // Local A* search. Only return a route after checking every shortcut against the same body radius.
-    const scale=.66;
-    const x0=Math.min(start[0],target[0])-22,y0=Math.min(start[1],target[1])-22;
+    const scale=refine?1/this.nav.r:.66;
+    const base=(a,b)=>refine?Math.floor((Math.min(a,b)-22)/scale)*scale:Math.min(a,b)-22;
+    const x0=base(start[0],target[0]),y0=base(start[1],target[1]);
     const w=Math.ceil((Math.max(start[0],target[0])-x0+22)/scale);
     const h=Math.ceil((Math.max(start[1],target[1])-y0+22)/scale);
     const dist=new Float32Array(w*h).fill(Infinity),from=new Int32Array(w*h).fill(-1),closed=new Uint8Array(w*h);
@@ -43,7 +44,7 @@ class Route{
       queue[i]=p;return item;
     };
     push(first,0);dist[first]=0;
-    for(let iter=0;queue.length&&iter<15800;iter++){
+    for(let iter=0;queue.length&&iter<(refine?50000:15800);iter++){
       const i=pop();if(closed[i])continue;closed[i]=1;
       const a=i===first?start:pt(i),x=i%w,y=(i/w)|0;
       if(len(a[0]-target[0],a[1]-target[1])<1.16&&this.clear(a,target)){
@@ -240,6 +241,10 @@ class Pilot{
     if(!goal)return false;
     this.walkName='';this.steering=false;
     this.way=this.route.to([this.x,this.y],goal);
+    // The coarse path grid may skip a narrow opening between tree crowns.
+    // Retry a local click at the exact spacing of the collision grid.
+    if(!this.way.length&&len(this.x-goal[0],this.y-goal[1])<90)
+      this.way=this.route.to([this.x,this.y],goal,true);
     this.still=0;
     return this.way.length>0;
   }
@@ -359,7 +364,11 @@ class Pilot{
     }
     return !!(turn||tilt||moving||this.vx||this.vy||this.vz||this.way.length);
   }
-  advance(dt){
+  advance(dt,fixedView=false){
+    // Preserve the fixed camera height until the user starts moving.
+    // The ground sampler can differ slightly from the rounded camera data.
+    if(fixedView&&!this.way.length&&!this.keys.size&&!this.pointer[0]&&!this.pointer[1]
+       &&!this.lift&&!this.vx&&!this.vy&&!this.vz)return false;
     let active=false;
     const n=Math.max(1,Math.ceil(dt*100));
     for(let j=0;j<n;j++)if(this.step(dt/n))active=true;

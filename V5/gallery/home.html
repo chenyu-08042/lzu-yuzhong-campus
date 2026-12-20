@@ -102,15 +102,23 @@ small{font-size:12px;letter-spacing:0;margin-top:12px}
 <section id="match" aria-labelledby="matchTitle" hidden>
   <div class="choose">
     <span class="eyebrow">实景机位　/　V5</span>
-    <h2 id="matchTitle">从视频里的位置出发</h2>
-    <p>从三段参考视频中辨认出 25 个榆中镜头，按楼名和山脊估算机位。预览图均为三维重构。</p>
+    <h2 id="matchTitle">从实景机位出发</h2>
+    <p>对照楼名、路口和山脊估算站位。图中所见均由校园模型渲染。</p>
+    <div class="sources" role="group" aria-label="选择机位来源">
+      <button id="walkShots" aria-pressed="true">雪后走访 <b>32</b></button>
+      <button id="filmShots" aria-pressed="false">视频对位 <b>25</b></button>
+    </div>
     <div class="controls">
       <button id="prevShot" aria-label="上一机位"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-      <select id="shot" aria-label="选择视频对应的模型机位"></select>
+      <select id="shot" aria-label="选择实景对应的模型机位"></select>
       <button id="nextShot" aria-label="下一机位"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
     <p id="shotInfo"></p>
+    <p id="shotNote"></p>
+    <div class="actions">
     <a id="goShot" href="榆中漫游.html">从这里漫游<svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+    <a id="juyuan" href="榆中漫游.html#trail=juyuan,0">从菊园走到闻欣堂</a>
+    </div>
   </div>
   <figure class="focus">
     <img id="shotPreview" alt="">
@@ -122,16 +130,16 @@ small{font-size:12px;letter-spacing:0;margin-top:12px}
     <button id="locate" aria-label="在小地图上放大查看机位和朝向" aria-expanded="false">放大地图</button>
   </figure>
 </section>
-<section class="feature" aria-label="展品与航线">
+<section class="feature" aria-label="三维模型与路线">
 <a class="tile" href="模型图鉴.html"><figure><img src="<!--ART7-->" alt="坚守·奋斗群雕"></figure><div><h2>三维模型图鉴<!--ARROW--></h2><p>拆开群雕，旋转查看人物，导出单株植物或整组建筑。</p></div></a>
-<a class="tile" href="previews/穿越航线.jpg"><figure><img src="<!--ART8-->" alt="雪映萃英山"></figure><div><h2>穿越航线<!--ARROW--></h2><p>在校园地图上对照 12 个镜头，沿着 3.25 公里的航线看起伏。</p></div></a>
-<a class="tile" href="previews/正片时间轴.jpg"><figure><img src="<!--ART9-->" alt="南区拱廊"></figure><div><h2>正片时间轴<!--ARROW--></h2><p>从东门俯冲到双廊穿行，每两秒一帧，回看整段四季航程。</p></div></a>
+<a class="tile" href="previews/闻欣堂比例图.html"><figure><img src="<!--ART8-->" alt="闻欣堂与两侧场地"></figure><div><h2>闻欣堂比例图<!--ARROW--></h2><p>从西侧的简易羽网看到东侧的匹克球场，量一量门廊到球场的距离。</p></div></a>
+<a class="tile" href="榆中漫游.html#trail=winter,0"><figure><img src="<!--ART9-->" alt="南区拱廊"></figure><div><h2>从羽网走到砖拱<!--ARROW--></h2><p>沿雪后的教学区走过贺兰堂和天山堂，穿过草坪，抵达秦岭堂。</p></div></a>
 </section>
 <section class="library" aria-label="本地文件">
 <div><h2>影片与声音</h2>
 <p class="help">全片 1 分 36 秒，可从四季中的任一季开始。影片漫游中按 S 开关地标字幕，按 C 返回影片。如果浏览器未自动加载，请点「选择影片」，从 V5 的 assets 目录打开 MP4。</p>
 <div class="linkset">
-<a href="assets/萃英山下-四季篇章-1080p60.mp4">四季正片 · 60 帧</a><a href="assets/榆中回声.flac">配乐《榆中回声》</a><a href="data/地标字幕.srt" download>地标字幕</a><a href="data/航线.csv" download>逐帧航线</a>
+<a href="assets/萃英山下-四季篇章-1080p60.mp4">四季正片 · 60 帧</a><a href="previews/穿越航线.jpg">穿越航线 · 3.31 公里</a><a href="previews/正片时间轴.jpg">正片时间轴</a><a href="assets/榆中回声.flac">配乐《榆中回声》</a><a href="data/地标字幕.srt" download>地标字幕</a><a href="data/航线.csv" download>逐帧航线</a>
 </div></div>
 <div><h2>模型与原图</h2>
 <p class="help">Blender 工程可预览四季动画。四份 GLB 分别保留单季模型与镜头轨迹，40 幅原图在 previews/4K 内。</p>

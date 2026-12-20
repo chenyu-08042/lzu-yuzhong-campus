@@ -1,6 +1,6 @@
 """North approach to Qinling Hall. All dimensions in metres.
 
-The entrance is proportioned to the recent guide photograph. The east court
+The north front follows the on-site winter walk and entrance studies. The east court
 and upper wings use the plan and the aerial view, with inferred hidden returns.
 The brickwork contains real voids and internal reveals. No reference image is
 embedded in the model.
@@ -15,10 +15,11 @@ from teaching_detail import (axis, shell, regular, curtain, door_bank,
                              school_window, notice, led_sign, planting, rank,
                              foyer, grille, drain, reveal, rental_lane)
 
-TAN = 'dfd6c7'
-GREY = '9c9d99'
-BRONZE = '504d49'
-RUST = 'aa5d4b'
+from qin_detail import RUST, threshold, reed_beds, south_bikes, ant_sign, street_lights
+
+TAN = 'e0d3ba'
+GREY = 'b4ae9e'
+BRONZE = '393d3e'
 PEAK = 22.24
 LEDGE = 8.54
 EAST = -19.5
@@ -40,7 +41,7 @@ def pierced(F,x1,x2,d,b,t,nx,ny,seed):
     width = x2-x1
     q = .5*(x1+x2)
     dx,dy = width/nx,(t-b)/ny
-    rx,rz = .213*dx,.321*dy
+    rx,rz = .194*dx,.318*dy
     back = d-.145
     r = Random(seed)
     F.plate(q,d-.36,b,width,t-b,'462521',BRICK)
@@ -57,7 +58,7 @@ def pierced(F,x1,x2,d,b,t,nx,ny,seed):
         for i in range(nx-j%2):
             a = x1+(i+.5+.5*(j%2))*dx
             l,u = a-rx,a+rx
-            F.plate(.5*(edge+l),d,lower,l-edge,2.*rz,tone(RUST,r.uniform(.88,1.07)),BRICK)
+            F.plate(.5*(edge+l),d,lower,l-edge,2.*rz,tone(RUST,r.uniform(.919,1.065)),BRICK)
             fascia(F,l,d,l,back,upper,upper,lower,lower,'713b32',BRICK)
             fascia(F,u,back,u,d,upper,upper,lower,lower,'804739',BRICK)
             skin(F,l,u,back,d,lower,lower,'9d5846',BRICK)
@@ -67,79 +68,83 @@ def pierced(F,x1,x2,d,b,t,nx,ny,seed):
 
 
 def gateway(F):
-    # The two largest piers are taller than the top beam. The screen is
-    # deliberately recessed inside the piers; shadows reach across the holes.
+    # At pedestrian height the 2+4+2 row of upper windows must be visible
+    # immediately above the header. The two piers are slightly taller.
+    # Recess the perforated field so shadows reach across the openings.
     for s in (-1.,1.):
-        F.block(s*8.121,1.914,-.074,2.326,3.865,17.801,'ad604d',BRICK)
-        F.block(s*8.121,1.914,17.727,2.366,3.917,.113,'914c3f',BRICK)
+        F.block(s*8.121,1.914,-.074,2.326,3.865,16.951,RUST,BRICK)
+        F.block(s*8.121,1.914,16.877,2.366,3.917,.113,'914c3f',BRICK)
         F.block(s*8.121,3.859,.015,2.325,.047,.314,'954e42',BRICK)
         l,u = sorted([s*4.977,s*6.964])
         pierced(F,l,u,2.46,.083,13.36,7,93,int(548+s))
         F.block(s*5.875,.995,.0,2.158,2.01,13.391,'74392e',BRICK)
-    F.block(0.,1.772,16.551,13.987,3.573,.554,'ab5b49',BRICK)
-    F.block(0.,1.785,17.105,13.95,3.57,.105,'c38b75',BRICK)
-    F.block(0.,1.024,13.315,13.985,2.126,3.247,'713a2e',BRICK)
-    pierced(F,-6.966,6.966,2.46,13.36,16.571,50,22,56)
+    F.block(0.,1.855,15.881,13.987,3.723,.782,'aa5042',BRICK)
+    F.block(0.,1.886,16.663,13.95,3.76,.101,'bf7058',BRICK)
+    F.block(0.,3.649,15.836,13.908,.119,.069,'893f35',BRICK)
+    F.block(0.,1.024,13.315,13.985,2.126,2.579,'713a2e',BRICK)
+    pierced(F,-6.966,6.966,2.46,13.36,15.901,50,18,56)
     # Successive, physically separated portals. The aperture remains clear to
     # the aluminium door bank and recessed lobby at the back of the forecourt.
     for s in (-1.,1.):
-        F.block(s*4.633,1.679,-.034,.741,3.396,13.452,'ab5b48',BRICK)
-        F.block(s*3.782,1.369,-.023,1.018,2.817,12.385,'a95543',BRICK)
+        F.block(s*4.633,1.679,-.034,.741,3.396,13.452,'ab4d3e',BRICK)
+        F.block(s*3.782,1.369,-.023,1.018,2.817,12.385,'a95242',BRICK)
         F.block(s*3.254,1.082,.014,.141,2.208,11.492,'834439',BRICK)
         F.block(s*3.766,2.808,.0,1.033,.085,.189,'81443a',BRICK)
         F.block(s*4.627,3.398,.0,.73,.087,.189,'81443a',BRICK)
-        sconce(F,s*3.812,2.862,3.193)
-    F.block(0.,1.674,12.296,8.561,3.432,1.122,'a35744',BRICK)
-    F.block(0.,1.359,11.555,6.562,2.782,.781,'ad5e49',BRICK)
+        sconce(F,s*3.85,2.862,3.054)
+    F.block(0.,1.674,12.296,8.561,3.432,1.122,'a34c3f',BRICK)
+    F.block(0.,1.359,11.555,6.562,2.782,.781,'a75343',BRICK)
     F.block(0.,1.069,11.422,6.573,2.187,.149,'6f392d',BRICK)
     # Panel joints at a 3-course cadence reinforce the solid pier silhouette.
     for h in (.743,3.721,6.717,9.682,12.655,15.651):
         for s in (-1.,1.):
-            F.plate(s*8.12,3.852,h,2.316,.014,'844131',BRICK)
+            F.plate(s*8.12,3.852,h,2.316,.012,'844131',BRICK)
 
 
 def gate_glazing(F):
     for i,(low,high) in enumerate(((4.641,8.231),(9.151,11.434))):
         curtain(F,0.,2.147,low,6.48,high-low,8,1 if i else 2,
-                '5f8494',762+i,bar=.047)
+                '7096a7',762+i,bar=.047)
         for k in range(-4,5):
             F.block(k*.81,2.191,low,.061,.124,high-low,BRONZE,METAL)
         if i:
-            for k in (-3,-2,2,3):
+            for k in (-3,-1,1,3):
                 F.plate((k-.5*(1 if k>0 else -1))*.81,2.224,10.702,.77,.052,BRONZE,METAL)
         else:
             F.block(0.,2.192,6.328,6.561,.122,.053,BRONZE,METAL)
     for k in range(8):
         F.block((k-3.5)*.81,2.186,8.231,.792,.168,.92,
-                tone('77766e',.95+.017*(k%5)),CLAD)
+                tone('888882',.95+.017*(k%5)),CLAD)
     for i in range(-23,24):
         F.plate(i*.138,2.267,9.151,.023,.686,'d1d7c8',METAL)
     F.block(0.,2.262,9.808,6.46,.052,.042,'c6cbbf',METAL)
     # Thin glazed cantilever. The tie rods meet two bolted anchor plates on
     # the grey band. The canopy reaches past the suspended sign.
     for j in range(-4,5):
-        F.block(.858*j,3.591,4.818,.067,2.936,.127,'526269',METAL)
+        F.block(.971*j,3.792,4.818,.067,3.194,.117,'526269',METAL)
         if j<4:
-            skin(F,j*.858+.033,(j+1)*.858-.033,2.285,4.938,
-                 4.919,4.919,tone('739198',1.-.019*(j%3)),GLASS)
-    for d in (2.222,3.126,4.027,5.064):
-        F.block(0.,d,4.802,7.061,.103,.167,'46585d',METAL)
-    F.block(0.,5.129,4.911,7.112,.065,.088,'a4adae',METAL)
+            skin(F,j*.971+.033,(j+1)*.971-.033,2.252,5.274,
+                 4.927,4.927,tone('739198',1.-.019*(j%3)),GLASS)
+    for d in (2.31,3.184,4.212,5.314):
+        F.block(0.,d,4.802,7.882,.103,.167,'49595d',METAL)
+    F.block(0.,5.378,4.873,7.926,.075,.102,'b7bebc',METAL)
+    # The outer brackets sit on top of the canopy edge. The two tie rods
+    # meet the grey spandrel between the eight upper and lower lights.
     for s in (-1.,1.):
-        x = s*1.181
+        x = s*1.225
         F.block(x,2.296,8.435,.167,.14,.341,'555655',METAL)
-        F.beam((x,2.349,8.564),(x,4.835,4.961),.044,'879392',8)
+        F.beam((x,2.349,8.564),(x,5.263,4.961),.029,'879392',8)
         F.beam((x,2.367,8.552),(x,2.527,8.323),.062,'696d69',7)
-        F.block(x,4.841,4.941,.141,.19,.131,'647574',METAL)
+        F.block(x,5.261,4.941,.141,.19,.131,'647574',METAL)
         F.beam((s*2.895,2.781,4.371),(s*2.895,2.781,4.866),.038,'697172',6)
     F.block(0.,1.097,3.486,6.528,2.256,1.174,'5a392f',BRICK)
-    door_bank(F,0.,.203,.0,6.383,3.623,3,metal='797973')
+    door_bank(F,0.,.203,.0,6.383,3.623,3,metal='494e4d')
 
 
 def lights(F,x,d,h,w,height,div,seed,recess=.177,rail=True):
     """Deep bronze reveals, short white guards, and narrow dark ventilation lights."""
     r = Random(seed)
-    c = r.choice(['516e80','47667c','5b788c','537283','476477','506d83'])
+    c = r.choice(['567891','517693','65849b','598299','4d7086','5b7993'])
     F.plate(x,d,h,w,height,'2c3439',GLASS)
     F.plate(x,d+.018,h+.082,w-.108,height-.15,c,GLASS)
     if not seed%17:
@@ -153,9 +158,17 @@ def lights(F,x,d,h,w,height,div,seed,recess=.177,rail=True):
             F.plate(x+w*(j/k-.5),d+.066,h+.072,.013,.19*height-.072,'c3d1d5',METAL)
     for j in range(1,div):
         F.plate(x+w*(j/div-.5),d+.077,h,.055,height,BRONZE,METAL)
-    F.plate(x,d+.079,h+.68*height,w,.062,BRONZE,METAL)
-    if div==1 and seed%5:
-        F.plate(x-.038,d+.074,h+.211*height,.04,.477*height,'49545a',METAL)
+    if div>1 or seed%4==0:
+        F.plate(x,d+.079,h+.724*height,w,.046,BRONZE,METAL)
+    # The narrow classroom panes are single lights without a central stile.
+    # Deep projecting lintels over a few open upper sashes catch the sky.
+    if div==1 and seed%13==0:
+        p = F.xyz
+        a,b = x-w*.465,x+w*.465
+        u,v = h+.73*height,h+height-.061
+        F.m.quad(p(a,d+.214,u),p(b,d+.214,u),p(b,d+.078,v),p(a,d+.078,v),'364c52',GLASS)
+        F.plate(x,d+.216,u,w*.956,.055,'56595a',METAL)
+    F.plate(x,d+.084,h+height-.063,w,.063,'343535',METAL)
     reveal(F,x,d+.042,h,w,height,recess,TAN,sill=False)
 
 
@@ -192,21 +205,23 @@ def facade(F,width):
     # The wide end window, the 2+4+2 openings above the portal and the row of
     # repeated tall slots follow the north photograph, including the plain end.
     small = [(x,.858,1) for x in (-7.76,-6.008,-2.586,-.862,.862,2.586,6.008,7.76)]
-    east = [(-14.973,3.927,5),(-9.834,1.848,3)]
+    east = [(-14.973,3.927,4),(-9.834,1.848,2)]
     west = [(9.837,1.902,3)]
     # The near drone frame shows one wider classroom light, then 23 narrow slots.
     n = 23 if width<65. else 27
-    west.extend((12.108+(width-14.871)*j/(n-1),1.044,1) for j in range(n))
+    west.extend((12.108+(width-14.871)*j/(n-1),.958,1) for j in range(n))
     top = east+small+west
     second = east+[(-7.765,.862,1)]+west
     w = width-EAST
     x = .5*(EAST+width)
-    wall_row(F,EAST,width,16.975,PEAK,17.115,19.952,top,TAN,975)
-    wall_row(F,EAST,width,12.935,15.995,13.182,15.995,second,'dcd4c7',2271)
+    wall_row(F,EAST,width,16.975,PEAK,17.481,20.431,top,'ebdcc1',975)
+    wall_row(F,EAST,width,12.935,15.995,13.12,15.995,second,'e3d3b6',2271)
     wall_row(F,EAST,-9.34,LEDGE,12.101,9.026,11.883,[(-9.989,1.375,2)],'dcd4c7',2245)
-    wall_row(F,9.34,width,LEDGE,12.101,9.172,11.578,west,'88857e',5341)
+    wall_row(F,9.34,width,LEDGE,12.101,9.188,11.739,west,'8e887f',5341)
     for h,b in [(15.995,.98),(12.101,.834)]:
-        F.block(x,.125,h,w,.289,b,GREY,BRICK)
+        F.block(x,.125,h,w,.289,b,GREY if h>14 else 'b8ae9f',BRICK)
+        F.block(x,.257,h-.032,w,.114,.062,'8c847b',CLAD)
+        F.plate(x,.274,h+b-.042,w,.041,'d6ccba',BRICK)
     F.block(x,.227,PEAK-.062,w+.861,.884,.203,'443d39',METAL)
     F.block(x,.211,PEAK+.141,w+.971,.943,.067,'807669',METAL)
     F.block(-15.369,.141,12.086,6.293,.539,.121,'534b42',METAL)
@@ -246,24 +261,29 @@ def arcade(F,width):
     guard(F,[(15.914,6.058,.0),(15.914,-.118,.0)])
     guard(F,[(15.887,-4.429,0.),(16.12,-4.429,0.),(20.826,-4.429,-1.8)])
     # Posts are modelled as solids, with the rest open under the upper wing.
-    n = 6 if width<65. else 7
+    n = 7 if width<65. else 8
     pitch = (width-2.941-12.667)/n
     for i in range(n+1):
         x = 12.667+i*pitch
         footing = 0. if i==0 else z(*F.xyz(x,.56)[:2])+.114-F.z
-        F.block(x,.274,-2.5,1.476,1.754,10.873,RUST,BRICK)
-        F.block(x,.289,footing,1.507,1.792,.269,'854839',BRICK)
-        F.block(x,-2.038,7.891,1.455,5.788,.681,'a75b48',BRICK)
-        if i%3==0:
-            sconce(F,x,1.218,footing+3.469)
-        if i%4==0:
-            drain(F,x+.706,1.211,footing+.027,8.806)
-        solid.append(axis(F,x-.757,-.607,x+.757,1.151))
+        # Re-entrant piers have a sunlit 19 cm return on each edge. Keep
+        # their tails clear of the landing and the side stair handrail.
+        F.block(x,.369,-2.5,1.477,1.245,10.873,'914133',BRICK)
+        F.block(x,.894,-2.5,1.844,.646,10.831,RUST,BRICK)
+        F.block(x,.889,footing-.113,1.871,.693,.283,'814337',BRICK)
+        F.block(x,-2.038,7.891,1.455,5.788,.681,'a04d3d',BRICK)
+        F.block(x,-1.875,7.781,.315,4.911,.146,'834437',BRICK)
+        sconce(F,x,1.278,footing+3.246)
+        if i==n:
+            drain(F,x+.847,1.309,footing+.027,8.806)
+        solid.append(axis(F,x-.933,-.254,x+.933,1.232))
         if i==n:
             break
         u = x+.5*pitch
-        F.block(u,-4.235,3.197,pitch,.874,.641,'9a4f41',BRICK)
-        curtain(F,u,-4.581,3.846,pitch-.168,4.552,5,3,'405c63',91+i)
+        F.block(u,-4.235,3.197,pitch,.874,.741,'984639',BRICK)
+        curtain(F,u,-4.581,3.966,pitch-.168,4.432,5,2,'345960',91+i)
+        for k in range(1,5):
+            F.block(x+.084+(pitch-.168)*k/5,-4.512,3.901,.066,.145,4.414,'485550',METAL)
         if i in (2,5,8):
             door_bank(F,u,-4.572,-1.794,pitch-.917,3.675,3,False)
             curtain(F,u,-4.552,2.014,pitch-.474,1.172,6,1,'435f66',703+i)
@@ -274,8 +294,9 @@ def arcade(F,width):
         F.block(x,-4.331,-1.971,.458,.645,10.539,'a15a47',BRICK)
         F.block(u,-1.742,8.382,1.421,.51,.168,'6c655c',METAL)
         F.block(u,-1.742,8.36,1.321,.398,.061,'f7ecbf',LIGHT)
-    F.block((width+9.19)*.5,.236,8.026,width-9.19,1.893,1.027,'b2634d',BRICK)
-    F.block((width+9.19)*.5,1.179,8.023,width-9.19,.132,.082,'f4ead8',METAL)
+    F.block((width+9.19)*.5,.236,8.026,width-9.19,2.034,1.027,'a34b3e',BRICK)
+    F.block((width+9.19)*.5,1.244,8.035,width-9.19,.153,.094,'b97059',CLAD)
+    F.block((width+9.19)*.5,1.25,9.025,width-9.19,.231,.083,'d9b9a4',METAL)
     return solid
 
 
@@ -416,8 +437,8 @@ def entrance_trees(m,F,a):
     side = 1. if a==QIN else -1.
     tree = Random(1683 if a==QIN else 1834)
     for i,u in enumerate((21.58,29.99,42.68,50.89)):
-        X,Y,h = F.xyz(u*side,4.45 if i<2 else 4.802,-1.177)
-        m.plants.append(['locust' if i%3 else 'ginkgo',X,Y,h,tree.uniform(6.97,8.71),
+        X,Y,h = F.xyz(u*side,4.45 if i<2 else 4.802,-1.246)
+        m.plants.append(['locust' if i%3 else 'ginkgo',X,Y,h,tree.uniform(8.85,11.378),
                          tree.uniform(.868,1.112),'教学前庭·'+a.name])
     if a==LONG:
         x,y = -66.43,-193.51
@@ -657,21 +678,30 @@ def qin_details(m,a=QIN):
     m.group('15c · '+a.name+' / 镂空砖屏与外廊')
     F = a.face(m)
     side = 1 if a==QIN else -1
-    relief_letters(F,a.name,.0,2.622,14.87,1.464,2.941,'fff2dc','784839',.121)
+    relief_letters(F,a.name,.0,2.622,14.614,1.21,2.958,'f7f9fc','757b80',.112)
     led_sign(F,0.,2.78,3.645,6.815,.755)
+    threshold(F,a==QIN)
     foyer(F,6.515,5.23,3.487,name=a.name)
     for s in (-1.,1.):
         planting(m,F,s*12.38,7.364,-2.475,7.014,2.178,-.442,a.name)
         guard(F,[(s*9.226,6.043,.0),(s*15.84,6.043,.0)])
-    planting(m,F,side*27.26,4.44,-3.,18.23,3.921,-1.124,a.name)
-    planting(m,F,side*47.91,4.84,-3.,13.35,4.311,-1.101,a.name,False)
+    reed_beds(m,F,side,a.name)
     planting(m,F,-side*24.63,1.803,-2.853,13.62,2.969,-1.07,a.name)
-    for x,d,n in ([(19.733,9.255,7),(37.996,8.942,11),(-27.191,10.102,11)]
+    for x,d,n in ([(21.06,9.61,7),(37.996,8.942,9),(-22.76,10.102,9)]
                   if a==QIN else [(19.733,9.255,4),(-27.191,10.102,5)]):
-        rank(F,x*side,d,n,spacing=.791,seed=int(abs(83.47*x)))
-    bicycle_marker(F,-side*21.66,10.124)
+        if a==QIN:
+            south_bikes(F,x*side,d,n,seed=int(abs(83.47*x)))
+        else:
+            rank(F,x*side,d,n,spacing=.791,seed=int(abs(83.47*x)))
+    bicycle_marker(F,-side*(27.16 if a==QIN else 21.66),10.124)
     entrance_trees(m,F,a)
     if a==QIN:
+        ant_sign(F,16.921,10.831)
+        street_lights(F)
+        # Flank the arch steps; leave the flat lane at x=99.3 and the axis open.
+        for j,u in enumerate((57.16,94.21)):
+            south_bikes(F,F.x-u,5.92,6,seed=17+5*j)
+        bicycle_marker(F,F.x-54.03,6.583)
         rental_lane(m)
     # Recessed boards in the open bays.
     for x in (22.695,31.923,46.229):

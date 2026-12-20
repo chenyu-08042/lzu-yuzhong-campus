@@ -3,6 +3,27 @@ const fs=require('fs'), path=require('path'), validator=require('gltf-validator'
 const manifest=JSON.parse(fs.readFileSync('work/finishes/index.json'));
 assert(manifest.staticTriangles>1_850_000&&manifest.groups.length>=229);
 assert.equal(manifest.groups.reduce((n,r)=>n+r.triangles,0),manifest.staticTriangles);
+const places=JSON.parse(fs.readFileSync('work/guide.json')).places;
+function verifyCameras(doc){
+  const fixed=new Map(doc.nodes.filter(n=>n.camera!==undefined).map(n=>[n.camera,n]));
+  assert.equal(fixed.size,manifest.cameras.length+1);
+  for (const [i,d] of manifest.cameras.entries()){
+    const n=fixed.get(i),cam=doc.cameras[i],f=cam.perspective;
+    assert(n.name===d.name&&cam.name===d.name);
+    if(i<54||d.place!==undefined)assert.deepEqual(d.p,places[d.place??i].pose);
+    const [X,Y,Z]=d.p;
+    assert(Math.hypot(...n.translation.map((t,k)=>t-[X,Z,-Y][k]))<1e-5,d.name);
+    // glTF is Y up. Compare matrices, because q and -q are the same orientation.
+    const [x,y,z,w]=n.rotation;
+    const r=[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],
+             [2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],
+             [2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]];
+    const ref=[d.r[0],d.r[2],d.r[1].map(t=>-t)];
+    assert(Math.hypot(...r.flat().map((v,k)=>v-ref.flat()[k]))<1e-5,d.name);
+    assert(Math.abs((d.aspect||16/9)-f.aspectRatio)<1e-6);
+    assert(Math.abs(2*Math.atan(Math.tan(d.fov*Math.PI/360)/f.aspectRatio)-f.yfov)<1e-6);
+  }
+}
 async function check(file){
   const name=path.basename(file),buf=fs.readFileSync(file);
   assert.equal(buf.toString('ascii',0,4),'glTF');assert.equal(buf.readUInt32LE(4),2);
@@ -14,13 +35,15 @@ async function check(file){
   assert.equal(a.images[0].uri,undefined);
   assert.equal(a.buffers[0].uri,undefined);
   assert.equal(a.cameras.length,manifest.cameras.length+1);assert.equal(a.animations.length,1);
+  verifyCameras(a);
   const matches=a.nodes.filter(n=>n.camera!==undefined&&n.extras?.take);
-  assert.equal(matches.length,25);
-  assert.equal(new Set(matches.map(e=>e.extras.take)).size,25);
+  assert.equal(matches.length,57);
+  assert.equal(new Set(matches.map(e=>e.extras.take)).size,57);
+  assert.equal(matches.filter(n=>n.extras.seconds!==undefined).length,25);
+  assert.equal(matches.filter(n=>n.extras.source==='field'&&n.extras.note).length,32);
   for (const cam of matches) {
     const d=manifest.cameras.find(v=>v.take===cam.extras.take);
     assert(d && cam.name===d.name && d.seconds===cam.extras.seconds && d.phase===cam.extras.phase);
-    assert(Math.abs(2*Math.atan(Math.tan(d.fov*Math.PI/360)*9/16)-a.cameras[cam.camera].perspective.yfov)<1e-6);
   }
   assert.equal(a.accessors[a.animations[0].samplers[0].input].count,5760);
   const gpu=(a.extensionsRequired||[]).includes('EXT_mesh_gpu_instancing');

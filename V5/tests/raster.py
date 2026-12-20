@@ -1,4 +1,4 @@
-"""Check all 54 places, 25 matched views, 32 approaches, and deep links from the single-file build.
+"""Check all 56 places, 57 matched views, 35 approaches, and deep links from the single-file build.
 
 python tests/raster.py         # original HTML, in a browser with WebGL disabled
 python tests/raster.py gpu     # force SwiftShader through the WebGL2 path in a test-only copy
@@ -67,13 +67,22 @@ def open_page(browser,fragment=''):
     print('Renderer',device,'at',fragment,flush=True)
     return page,errors
 def links(browser):
-    for value in ['season=0','season=1','season=2','season=3','view=099746-07','view=???']:
+    for value in ['season=0','season=1','season=2','season=3','view=099746-07','view=FIELD-10','view=FIELD-32','trail=juyuan,0','trail=winter,129.18','view=???']:
         page,errors=open_page(browser,value)
         phase,season,key,hash=page.evaluate('[campus.phase,campus.season,campus.map.shot?.take||null,location.hash]')
         assert hash=='#'+value,hash
         if 'season' in value:assert phase==season==int(value[-1]) and key is None
         elif '???' in value:assert key is None and phase==0
-        else:assert key==value[5:]
+        elif value.startswith('trail='):
+            assert key is None and phase==season==2
+            assert page.evaluate('campus.street.active && campus.p.mode==="walk"')
+            assert page.locator('#trailList').input_value()==value[6:].split(',')[0]
+        else:
+            assert key==value[5:]
+            if key.startswith('FIELD'):
+                assert phase==season==2 and page.evaluate('campus.p.mode==="walk"')
+                page.locator('#viewExit').click()
+                assert page.evaluate('campus.p.mode==="walk"&&!campus.map.shot')
         page.close()
         assert not errors,errors
         print('Verified',value,phase,key,flush=True)
@@ -81,12 +90,12 @@ def run(browser):
     page,errors=open_page(browser)
     lengths=page.evaluate('''()=>{campus.shooting=true;
       return [GUIDE.places.length,GUIDE.views.length,GUIDE.places.flatMap(a=>a.walks).length]}''')
-    assert lengths==[54,25,32],lengths
+    assert lengths==[56,57,35],lengths
     important=[5,1,26,16,4,24,25,35,38,39,29,50]
-    jobs=[('place',i,0,b) for i in (important if QUICK else range(54)) for b in (False,True)]
+    jobs=[('place',i,0,b) for i in (important if QUICK else range(56)) for b in (False,True)]
     if not QUICK:
-        jobs.extend(('match',i,0,False) for i in range(25))
-        jobs.extend(('walk',i,j,j==1) for i in range(32) for j in (0,1,2))
+        jobs.extend(('match',i,0,False) for i in range(57))
+        jobs.extend(('walk',i,j,j==1) for i in range(35) for j in (0,1,2))
     findings=[]
     for n,(tag,i,j,moving) in enumerate(jobs):
         save=not moving or i in important

@@ -1,5 +1,5 @@
 # Native builds, render checkpoints, test runs and local packaging.
-/work/
+/work
 __pycache__/
 *.blend[0-9]*
 *.blend@
@@ -7,6 +7,8 @@ __pycache__/
 node_modules/
 .venv/
 *.partial.mp4
+*.zip.partial
+*.building.flac
 *.working
 
 # Commit only the editable project, portable tour and small illustrations.
@@ -28,8 +30,10 @@ node_modules/
 !/previews/地形与步行剖面.html
 !/previews/步行剖面表.csv
 !/previews/实景补拍手册.html
+!/previews/闻欣堂比例图.html
 !/previews/Blender榆中侧栏.png
 !/previews/九处实机检查.jpg
+!/previews/雪后走访.jpg
 !/previews/东门版本对照.jpg
 /baseline/
 /components/

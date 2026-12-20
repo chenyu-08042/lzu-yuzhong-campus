@@ -82,26 +82,44 @@ def build_ground():
     with np.load(W/'campus.npz') as a:
         g=a['groups'];count=int((g==0).sum())
         assert np.all(g[:count]==0) and np.all(g[count:]!=0)
+    nav=W/'nav'
+    if not nav.is_file() or any(p.stat().st_mtime > nav.stat().st_mtime
+                                for p in (ROOT/'web/nav.cpp',ROOT/'film/base.hpp')):
+        build_cpp('web/nav.cpp','nav')
     run('work/nav',count);python('web/motion.py')
 @target('roots','scene',[])
 def check_roots():
     """Check the placement of woody trunks, shrubs and flower beds against the built geometry."""
     build_cpp('tests/roots.cpp','roots')
     run('work/roots')
-@target('guide','ground',['work/guide.json','work/views.txt','work/pack/walk.pack'])
+@target('clearance','web scene',[])
+def check_clearance():
+    """Ray-test the 47 named walks against native architectural and planting meshes."""
+    build_cpp('tests/clearance.cpp','clearance')
+    run('node','tests/clearance.cjs')
+    run('work/clearance')
+@target('corridors','web scene',[])
+def check_corridors():
+    """Cross-check the unique line segments of all 2,695 map routes at 10 cm intervals."""
+    build_cpp('tests/clearance.cpp','clearance')
+    run('node','tests/clearance.cjs','--matrix')
+    run('work/clearance','--matrix')
+@target('guide','ground',['work/guide.json','work/views.txt','work/pack/walk.pack','work/walk-views/poses.json','work/walk-views/poses.txt'])
 def build_guide():
     """Snap visitor positions to the walkable surface."""
     python('web/package.py','nav')
     python('web/guide.py','poses')
+    python('film/walk_views.py')
 @target('pack','bake guide',['work/pack/campus.pack','work/pack/grove.pack','work/pack/horizon.jpg','work/pack/leaves.pack','work/pack/guide.webp'])
 def build_pack():
     """Build the browser geometry, vegetation, textures and illustrated guide."""
     python('web/package.py','scene','floraKit','textures')
     python('web/guide.py','map')
-@target('thumbs','native scene guide',['work/places/p00.ppm','work/places/p53.ppm'])
+@target('thumbs','native scene guide',['work/places/p00.ppm','work/places/p55.ppm','work/walk-views/FIELD-32.ppm'])
 def build_thumbs():
     """Render map thumbnails and initial loading screen from the model."""
     run('work/render','work/world.bin','600','338','4','work/views.txt','2','3')
+    run('work/render','work/world.bin','448','336','4','work/walk-views/poses.txt','2','3')
     if (ROOT/'web/cover.webp').is_file() and not os.getenv('RENDER_COVER'):return
     (W/'still').mkdir(exist_ok=True)
     lines=[line for line in (ROOT/'film/angles.txt').read_text().splitlines() if '52.ppm ' in line]
@@ -201,6 +219,10 @@ def build_plan():
 def build_profiles():
     """Plot the routes, height fields, crossfalls and elevation profiles of the two tour builds."""
     python('film/profiles.py')
+@target('court','',['previews/闻欣堂比例图.html','data/闻欣堂放样.json'])
+def build_court():
+    """Publish the interactive scale drawing from the hall, footpaths and road axes."""
+    python('model/court_plan.py')
 @target('field','native profiles',['previews/实景补拍手册.html'])
 def build_field():
     """Render a self-contained field guide with pedestrian photos, compass and north-up plans."""
@@ -222,7 +244,11 @@ def build_trees():
     """Render the same eight plant prototypes in each season with Blender Cycles."""
     blender('-t',os.getenv('SPECIMEN_THREADS','1'),'--factory-startup','--python-exit-code','7','--python','model/specimens.py')
     python('film/trees.py')
-@target('launcher','reference stills pack',['打开校园.html','work/打开校园.html'])
+@target('walkshots','native guide',['work/walk-views/proof/FIELD-01.webp','work/walk-views/proof/FIELD-32.webp'])
+def build_walkshots():
+    """Render the 32 winter walk camera matches at their original 4:3 aspect ratio."""
+    python('film/walk_views.py','render')
+@target('launcher','reference walkshots stills pack',['打开校园.html','work/打开校园.html'])
 def build_launcher():
     """Create the two relative variants of the offline landing page for a full release."""
     python('film/launch.py')

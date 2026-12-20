@@ -95,7 +95,7 @@ function pair(a,b){
      Math.abs(slope.climb-slope.descent-slope.rise)>.000001||slope.levels.length!==65||
      slope.climb<0||slope.descent<0||!slope.levels.every(Number.isFinite))err(label,'map profile');
   total+=facts.distance;campus++;
-  if(full||['闻欣堂南羽毛球场','夏官营街市','昆仑堂','天山堂','西区坡道','东门','山脊步道'].includes(b.name)){
+  if(full||['闻欣堂东匹克球场','闻欣堂西羽毛球架','菊园3–4号公寓','夏官营街市','昆仑堂','天山堂','西区坡道','东门','山脊步道'].includes(b.name)){
     run(way,label,[.082,.126,.060,.044,.033],true);
     if(verbose)console.log(label,facts.distance,facts.gain,facts.clearance);
   }

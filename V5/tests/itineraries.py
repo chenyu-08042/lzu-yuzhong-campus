@@ -26,7 +26,7 @@ def run(browser,phone):
     p.set_content(doc,wait_until='load',timeout=160000)
     p.wait_for_function('campus.ready||campus.failedState')
     assert q('campus.ready && campus.street.active && campus.street.station===5.25'),errors
-    assert p.locator('#trailList option').count()==42
+    assert p.locator('#trailList option').count()==47
     p.wait_for_timeout(720)
     pic('start')
     assert q("campus.street.trail.record.name.includes('秦岭堂')")
@@ -50,15 +50,58 @@ def run(browser,phone):
     pic('porch')
     assert q('campus.p.z')>z+1.4
     print(device,'Qin stairs rise',q('campus.p.z')-z,flush=True)
-    for id in ['walk-25-2','west','ridge','axis','shuzhi','anting','longji','disheng','walk-26-1']:
+    for id in ['walk-25-2','west','ridge','axis','juyuan','winter','shuzhi','anting','longji','disheng','walk-26-1']:
         sel=p.locator('#trailList');sel.select_option(id)
         assert q('campus.street.trail.record.id')==id
         q("""()=>{const el=document.getElementById('trailSlide');el.value=5027;el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}""")
         assert abs(q('campus.street.station/campus.street.trail.length')-.5027)<1e-6
         stop()
         if id in ['west','ridge','walk-25-2','anting']:pic(id)
+    # On the two routes from the winter survey, turn toward the selected
+    # landmark without taking a step off the actual playable surface.
+    for route,n in [('juyuan',4),('winter',7)]:
+        p.locator('#trailList').select_option(route)
+        assert p.locator('#trailStops button').count()==n
+        for j in range(n):
+            click('trailStops button:nth-child(%d)'%(j+1))
+            assert q("""()=>{
+              const t=campus.street,p=campus.p;
+              const [x,y]=t.trail.point(t.station);
+              return document.querySelectorAll('#trailStops [aria-current]').length===1 &&
+                !t.running&&!t.turn&&!p.way.length&&p.mode==='walk' &&
+                Math.hypot(p.x-x,p.y-y)<.00001&&p.nav.radius(x,y)>.46&&
+                Math.abs(p.z-p.nav.floor(x,y)-1.685)<.0001&&
+                Number.isFinite(p.pitch+p.yaw)
+            }"""),(route,j)
+            if not phone or j in (0,1,n-1):pic(route+'-stop-'+str(j))
+            if route=='winter' and j==1:
+                assert q('campus.p.fov===96 && campus.street.stopLens.before===campus.opt.fov')
+                if phone:
+                    assert p.locator('#heightWrap').is_hidden()
+                    badge=p.locator('.location').bounding_box()
+                    assert badge and badge['x']+badge['width']<size['width']*.38,badge
+                click('trailPlay')
+                p.wait_for_function('campus.street.running&&!campus.street.turn')
+                if phone:assert p.locator('#heightWrap').is_visible()
+                assert q('campus.p.fov===campus.opt.fov&&!campus.street.stopLens')
+                click('trailPlay')
+                click('trailStops button:nth-child(2)')
+                q('campus.p.fov=70')
+            if route=='winter' and j==2:
+                assert q('campus.p.fov===70&&!campus.street.stopLens')
+                k('r')
+        click('trailPlay')
+        p.wait_for_function('campus.street.running&&!campus.street.turn')
+        p.wait_for_function('campus.p.distanceLeft()>.5')
+        assert not p.locator('#trailStops [aria-current]').count()
+        click('trailPlay')
+        assert not q('campus.street.running')
     for w,h in ([(320,620),(844,390),(584,360),(390,844)] if phone else [(768,640),(955,660),(1440,884)]):
         p.set_viewport_size(dict(width=w,height=h));p.wait_for_timeout(200);stop()
+        assert q("""()=>Array.from(document.querySelectorAll('#trailStops button')).every(b=>{
+           const r=b.getBoundingClientRect();
+           return r.width>29&&b.scrollWidth<=b.clientWidth+1&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b;
+        })"""),(w,h)
         a=p.locator('#trailPanel').bounding_box()
         assert a['x']>0 and a['x']+a['width']<=w and a['y']+a['height']<h
         if phone:
@@ -92,7 +135,13 @@ def run(browser,phone):
         assert q('campus.p.pointer[1]===0')
     else:
         p.emulate_media(reduced_motion='no-preference')
-        k('j');p.locator('#trailList').select_option('anting')
+        k('j');p.locator('#trailList').select_option('winter')
+        click('trailStops button:nth-child(2)')
+        k('Space')
+        p.wait_for_function('campus.street.turn&&campus.p.fov>campus.opt.fov&&campus.p.fov<96')
+        p.wait_for_function('campus.street.running&&!campus.street.turn')
+        assert q('Math.abs(campus.p.fov-campus.opt.fov)<1e-5')
+        p.locator('#trailList').select_option('anting')
         p.evaluate("""()=>{const c=campus.street;c.set(100);c.play();c.flip();c.toggle();
           if(!c.turn||c.turn.resume||c.running||campus.p.way.length)throw Error('pause while turning');}""")
         p.wait_for_function('!campus.street.turn')

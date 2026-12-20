@@ -149,17 +149,17 @@ class GLB:
                     children.append(node)
                 self.node(name,g['cat'],children=children,extras=extras)
 
-    def camera(self,name,e,r,fov,**more):
-        desc=dict(yfov=2.*math.atan(math.tan(math.radians(fov)*.5)*9/16),znear=.095,zfar=11600.,aspectRatio=16/9)
+    def camera(self,name,e,r,fov,aspect=16/9,**more):
+        desc=dict(yfov=2.*math.atan(math.tan(math.radians(fov)*.5)/aspect),znear=.095,zfar=11600.,aspectRatio=aspect)
         camid=self.add('cameras',dict(name=name,type='perspective',perspective=desc))
         return self.node(name,'16 · 校景机位',camera=camid,translation=e.tolist(),rotation=r.tolist(),**more)
     def cameras(self):
         for spot in self.meta['cameras']:
             name=spot['name'];position=axis(np.array(spot['p']))
             rotation=Rotation.from_matrix(AX@spot['r']).as_quat()
-            fields=('take','seconds','phase','bearing','down','roll')
-            more={'extras':{k:spot[k] for k in fields}} if 'take' in spot else {}
-            self.camera(name,position,rotation,spot['fov'],**more)
+            fields=('take','seconds','phase','bearing','down','roll','source','note')
+            more={'extras':{k:spot[k] for k in fields if k in spot}} if 'take' in spot else {}
+            self.camera(name,position,rotation,spot['fov'],aspect=spot.get('aspect',16/9),**more)
         with np.load(SURF/'camera.npz') as a:
             loc=axis(a['p']).astype('<f4')
             rot=spin_continuous(AX@a['r']).astype('<f4')

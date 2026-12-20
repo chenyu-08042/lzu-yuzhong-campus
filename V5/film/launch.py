@@ -7,9 +7,10 @@ from pathlib import Path
 from PIL import Image
 import io,base64,sys,json
 from observations import ROOT,WORK,records
+import walk_views
 SOURCE=ROOT/'gallery'
 POSTERS=['04-中轴鸟瞰-'+s for s in '春夏秋冬']
-COVERS=['01-东门广场-夏','10-天山堂台阶-夏','03-安亭大道-秋','07-坚守·奋斗-春','26-萃英山-冬','20-南区拱廊-夏']
+COVERS=['01-东门广场-夏','10-天山堂台阶-夏','03-安亭大道-秋','07-坚守·奋斗-春','16-闻欣堂两侧-秋','20-南区拱廊-夏']
 def pack(im,width,quality=85):
     im.thumbnail((width,width),Image.Resampling.LANCZOS)
     buf=io.BytesIO()
@@ -34,7 +35,16 @@ def publish(draft=False):
     guide=json.loads((WORK/'guide.json').read_text())
     left,bottom,right,top=guide['bounds']
     shots=[]
-    for i,obs in enumerate(records(),len(guide['places'])+2):
+    for i,obs in enumerate(walk_views.records(),walk_views.FIRST):
+        take=obs['take']
+        path=WORK/'walk-views'/'proof'/(take+'.webp')
+        with Image.open(path) as im:assert im.size==(1152,864)
+        image='data:image/webp;base64,'+base64.b64encode(path.read_bytes()).decode('ascii')
+        shots.append(dict(id=take,slot=i,place=obs['name'],note=obs['note'],
+            bearing=round(obs['bearing'],1),down=round(obs['down'],1),lens=round(obs['fov'],1),
+            xyz=[round(v,1) for v in obs['p']],src=image))
+    # Video slots 56–80 remain stable across tour, Blender and GLB.
+    for i,obs in enumerate(records(),56):
         take=obs['take']
         with Image.open(WORK/'reference'/(take+'.jpg')) as im:
             assert im.size==(1280,720)
@@ -43,6 +53,7 @@ def publish(draft=False):
         shots.append(dict(id=take,slot=i,place=obs['name'],sec=obs['seconds'],bearing=round(obs['bearing'],1),
                           down=round(obs['down'],1),lens=round(obs['fov'],1),
                           xyz=[round(v,1) for v in [x,y,z]],src=image))
+    assert len(shots)==len({v['slot'] for v in shots})==57
     with Image.open(WORK/'pack/guide.webp') as im:
         # Tight map of the built campus, keeping all cameras inside the frame.
         bounds=[-612,-620,1082,310]

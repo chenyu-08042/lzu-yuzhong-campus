@@ -118,6 +118,51 @@ def sample(fps=FPS):
     # A small widening on each run into open space conveys acceleration. Keep
     # the stone sign and the geometry of the two tight archways unobstructed.
     a[:,6]+=2.6*np.maximum(0.,RAIL(t,1)-1.)*ease((q-8.25)/1.2)
+    # Frame the west net, the portico and the four blue courts on the same
+    # side of Longji. Counterpan over the empty former pitch without moving
+    # the rail. C2 envelopes leave both the climb and the Helan dive intact.
+    arc=ease((t-31.74)/2.69)*(1.-ease((t-36.50)/2.49))
+    focus=ease((t-34.12)/2.16)*(1.-ease((t-36.54)/1.64))
+    a[:,3]-=arc*(14.75+6.66*focus)
+    a[:,4]+=arc*(.65+3.53*focus)
+    a[:,6]-=arc*(6.52+3.38*focus)
+    # Set the apex of the run a little lower beside Helan Hall. The vertical
+    # lettering, skylights and doorway can then be read together as we bank.
+    dip=ease((t-37.43)/3.74)*(1.-ease((t-41.38)/2.73))
+    landing=ease((t-39.35)/1.18)*(1.-ease((t-40.63)/1.56))
+    a[:,1]+=1.11*dip
+    a[:,2]-=4.02*dip
+    a[:,3]+=4.68*landing
+    a[:,4]-=1.33*dip
+    a[:,6]+=6.82*dip
+    # Gain separation above the poplar crown and keep the eagle in shot.
+    crown=ease((t-29.25)/.96)*(1.-ease((t-30.68)/1.12))
+    a[:,2]+=.54*crown
+    a[:,4]-=1.33*crown
+    # The snow clears in reverse flight. Dip over the skylight and bank
+    # across the tower, then climb above the avenue for the final reveal.
+    ret=np.array([
+        [78,-101.6,-121,40,-358.2,4.7,2.9,84.1],
+        [79,-105.7,-122.1,61.2,-360.1,-2.5,-1.1,80.2],
+        [80,-91.9,-118.8,89.2,-364.1,-8.1,-5.5,74.4],
+        [81,-48,-105,109,-368,-11,-4,72],
+        [82.25,25,-79,108,-370,-10,1,69],
+        [84,131,-64,80,-368,-10.5,8,72],
+        [85,197,-73,58,-365,-10,6,76],
+        [86,264,-89,41.5,-362,-8,4,80],
+        [86.95,329,-106,48,-359,-8,2,82],
+        [87.75,381,-126,55.5,-362,-7,-2,82],
+        [88.55,431,-139,74,-371,-13,-6,77],
+        [89.6,498,-151,104,-369,-18,-4,73],
+        [91,588,-150,145,-365,-20,2,71],
+        [92.6,685,-132,182,-362,-17,2,70],
+        [94,740,-115,200,-360.4,-15.55,0.8,68],
+        [95,763,-106,207,-360,-15,0,67],
+        [96,770,-104,209,-360,-15,0,66.5]
+    ],float)
+    tail=t>=78.
+    run=CubicSpline(ret[:,0],ret[:,1:],axis=0,bc_type=('natural',(1,np.zeros(7))))(t[tail])
+    a[tail]+=ease((t[tail]-78.)/2.1)[:,None]*(run-a[tail])
     # East lawn after clearing the tower, the aisle of trees, then the summit.
     season=ease((q-22.26)/7.32)+ease((q-74.56)/8.41)+ease((q-99.36)/10.93)
     yaw,pitch=np.radians(a[:,3:5]).T

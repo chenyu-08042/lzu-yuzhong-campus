@@ -92,7 +92,9 @@ def surface_colors(p,n,c,ao,m):
         g=1.+.19*(a-.49)+.11*(b-.5)+.13*(u-.5)-.019*np.cos(x*.937-y*.04+a*.274)
         c*=g[:,None]
         weather=[c*[.943,.961,.943],c*[1.169,.96,1.02],np.broadcast_to([.648,.521,.307],c.shape).copy(),c*[1.054,1.03,.966]]
-        snow=ramp(.074,.89,snow*(1.+(a-.5)*1.38+(u-.5)*.67))*(.786+.18*b+.052*u)
+        snow=ramp(.074,.89,snow*(1.+(a-.5)*1.38+(u-.5)*.67))
+        tufts=.33*(a-.5)+.17*(b-.5)+.405*(u-.46)
+        snow*=.207+.748*ramp(-.167,.108,tufts+.092)
         winter=np.array([.924,.947,.98])*(.953+.087*b+.066*(u-.5))[:,None]
     elif m==RIDGE:
         f=field((x+.35*y)*.063,y*.081+z*.043)
@@ -134,12 +136,17 @@ def surface_colors(p,n,c,ao,m):
         road=c[:,0]<.52
         w=crumble(x*.139+.025*y,y*.26)
         c[road]*=[.897,.889,.88]
-        snow*=np.where(road,.084+.125*w,.38)
+        from winter_road import cover
+        snow*=np.where(road,cover(x,y,w,crumble,ramp),.38)
     elif m==TILE:snow*=.887+.091*crumble(x*.221,y*.151)
-    elif m==SPORT:snow*=.71
+    elif m==SPORT:
+        swept=(x>-103.)&(x<-77.)&(y>77.)&(y<127.)
+        snow*=np.where(swept,.045+.115*crumble(x*.139+.025*y,y*.26),.71)
     elif m==PATH:
         c[c[:,0]>.76]*=[.974,.979,.983]
-        snow*=.49+.346*crumble(x*.46,y*.46)
+        patch=ramp(.295,.736,.59*crumble(x*.46,y*.46)+.41*crumble(2.77*x+.39*y,3.06*y))
+        west=(x>-176.)&(x<-145.)&(y>78.)&(y<132.)
+        snow*=np.where(west,.523+.45*patch,.115+.738*patch)
     elif m in (BRICK,CLAD,MASON):
         if m==BRICK:c*=1.025
         snow*=np.where((nz>.61)&(z<24),.79,np.where(nz<.63,.16,1.))
@@ -312,12 +319,13 @@ def camera_track():
     return e,m,p[:,6:8]
 def cameras():
     guide=json.loads((WORK/'guide.json').read_text(encoding='utf-8'))
-    for i,view in enumerate(guide['places']):
+    # Preserve the first 80 camera IDs for V5 projects and external bookmarks.
+    for i,view in enumerate(guide['places'][:54]):
         label='%02d · %s'%(i+1,view['name'])
         e=np.asarray(view['pose'],dtype='f8');p=np.asarray(view['target'],dtype='f8')
         yield label,e,camera_array(e,p,np.asarray(0.)),74.
     label,eye,t,f=CAMERAS[0]
-    yield '%02d · 全校鸟瞰'%(len(guide['places'])+1),np.asarray(eye,dtype='f8'),camera_array(np.array(eye),np.array(t),np.asarray(0.)),f
+    yield '%02d · 全校鸟瞰'%55,np.asarray(eye,dtype='f8'),camera_array(np.array(eye),np.array(t),np.asarray(0.)),f
 def spin_continuous(mats):
     q=Rotation.from_matrix(mats).as_quat()
     jumps=(q[:-1]*q[1:]).sum(axis=1)<0
@@ -362,6 +370,18 @@ def precompute():
         obs.pop('params')
         label='%02d · 对位 %s · %s'%(len(data['cameras'])+1,obs['take'],obs.pop('name'))
         rot=camera_array(np.array(obs['p']),np.array(obs['target']),np.asarray(obs['roll']))
+        data['cameras'].append(dict(name=label,r=rot.tolist(),**obs))
+    guide=json.loads((WORK/'guide.json').read_text(encoding='utf-8'))
+    for place_index,item in enumerate(guide['places'][54:],54):
+        label='%02d · %s'%(len(data['cameras'])+1,item['name'])
+        eye=np.asarray(item['pose'],dtype='f8')
+        rot=camera_array(eye,np.asarray(item['target'],dtype='f8'),np.asarray(0.))
+        data['cameras'].append(dict(name=label,p=eye.tolist(),r=rot.tolist(),fov=74.,place=place_index))
+    import walk_views
+    assert len(data['cameras'])+1==walk_views.FIRST
+    for obs in walk_views.records():
+        label='%02d · %s · %s'%(len(data['cameras'])+1,obs['take'],obs.pop('name'))
+        rot=camera_array(np.array(obs['p']),np.array(obs['target']),np.asarray(0.))
         data['cameras'].append(dict(name=label,r=rot.tolist(),**obs))
     e,R,phases=camera_track()
     np.savez(SURF/'camera.npz',p=e,r=R,quat=spin_continuous(R),fov=phases[:,0],season=phases[:,1])

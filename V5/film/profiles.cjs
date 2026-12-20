@@ -62,7 +62,7 @@ function add(kind,id,name,desc,path,stops=[],width=0){
     }
     samples.push(pt);
   }
-  if(kind!=='主干道'&&minClearance<.464)throw Error(id+' intersects an obstacle');
+  if(minClearance<.464)throw Error(id+' intersects an obstacle');
   const marks=stops.map(([j,label])=>[q(stations[j]/length,6),label]);
   data.push({kind,id,name,desc,length:q(length),min:q(minimum),max:q(maximum),
      change:q(samples.at(-1)[2]-samples[0][2]),width,marks,samples});

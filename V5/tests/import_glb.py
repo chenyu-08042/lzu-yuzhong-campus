@@ -33,7 +33,7 @@ fly=next(o for o in cams if '穿越机' in o.name)
 active=next(o for o in cams if '01 · 至公楼' in o.name)
 assert (active.matrix_world.translation-Vector(meta['cameras'][0]['p'])).length<.0002
 fixed=[c for c in meta['cameras'] if 'take' in c]
-assert len(fixed)==25
+assert len(fixed)==57 and sum('seconds' in v for v in fixed)==25
 for c in fixed:
     ob=next(ob for ob in cams if c['take'] in ob.name)
     assert max(abs(np.asarray(ob.matrix_world)[:3,3]-c['p']))<.0002

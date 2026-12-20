@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>闻欣堂两侧场地 · 榆中校区尺度图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaece5;color:#193d39;font:15px/1.68 "Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+button{color:inherit;cursor:pointer;border:none;background:none;line-height:1.2;font:inherit;border-radius:7px;padding:8px 14px;transition:background .16s}
+button:focus-visible,input:focus-visible{outline:3px solid #ce683a;outline-offset:3px}
+button:hover{background:#e1e8df}button[aria-pressed=true],#go{color:#fff;background:#1b5145}button[aria-pressed=true]:hover,#go:hover{background:#1e6853}
+header,main,footer,.toolbar,.segments,.modes,.badge{display:flex;align-items:center}
+body>div{margin:22px auto 25px;padding:20px 26px 12px;background:#fffef9;border-radius:18px;width:min(1480px,96vw);box-shadow:0 8px 40px #122f2510}
+header{justify-content:space-between;gap:18px;border-bottom:1px solid #cfd7cb;padding:4px 0 17px}h1{font-size:clamp(23px,2.4vw,39px);line-height:1.36;letter-spacing:.035em;margin:4px 0 0;font-weight:750}h1 small{font-size:.52em;letter-spacing:.03em;font-weight:400;color:#65796e;margin-left:10px}
+.kicker,dt{color:#607269;font-size:12px;letter-spacing:.1em}header .kicker{display:flex;align-items:center;gap:10px;font-weight:550}
+.kicker i{display:inline-block;height:9px;width:9px;background:#cb5f32;transform:rotate(45deg)}.segments{background:#eff2eb;padding:4px;gap:2px;border-radius:10px}.segments button{font-size:14px;font-weight:550;white-space:nowrap}
+.toolbar{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0}.modes{flex-wrap:wrap;gap:6px 18px}.toolbar button,.toolbar label{font-size:13px;cursor:pointer}.toolbar button{border:1px solid #c7d3c9;padding:5px 11px}
+label{display:inline-flex;align-items:center;gap:6px}input{accent-color:#216654;width:15px;height:15px;margin:0}
+main{align-items:flex-start;gap:27px;display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,26vw,390px)}
+figure{margin:0;width:100%;min-width:0;position:relative;border:1px solid #d7ded0;background:#faf9f3;border-radius:12px;overflow:hidden}
+#drawing{width:100%;height:auto;display:block;aspect-ratio:8/7;touch-action:manipulation;user-select:none}
+#drawing.measure{cursor:crosshair;touch-action:manipulation}#drawing text{font-family:inherit}#drawing .letter{font-family:Georgia,serif}
+#drawing .halo{paint-order:stroke;stroke:#faf9f2;stroke-width:4px;stroke-linejoin:round}#drawing line,#drawing polyline{stroke-linecap:round;stroke-linejoin:round}
+aside{min-width:0;padding:7px 1px 0}h2{margin:3px 0 4px;font-size:clamp(20px,1.75vw,27px);line-height:1.4}
+p{margin:7px 0 10px}aside p{font-size:14px;color:#435c53}.badge{gap:7px;display:inline-flex;color:#934328;background:#f6e7d6;font-weight:500;font-size:12px;line-height:1.6;padding:3px 9px;border-radius:5px}
+h3{margin:16px 0 5px;font-size:15px;font-weight:700}dl{margin:9px 0 8px;border-top:1px solid #c8d1c8}dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e2e4d9;padding:7px 0}dt{letter-spacing:0;font-size:13px}dd{font-weight:550;margin:0;font-size:15px}
+#read{border-radius:10px;background:#edf2e8;margin:16px 0;padding:12px 15px;font-size:13px;line-height:1.6;color:#385247}#read b{font-size:18px;display:block;color:#174339;letter-spacing:.02em}
+#read.active{background:#f6e8d9;color:#7c381e}#read.active b{color:#954420}
+small,.fine,.printHelp{font-size:12px;color:#5c6e63}.key{margin:10px 0 13px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px}.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:20px;border-top:3px solid}
+#rules{margin:10px 0 4px;border-top:1px solid #d3dbd0;padding-top:10px;font-size:13px}
+a{color:#225945;text-underline-offset:.21em}summary{cursor:pointer;font-weight:600}#source p{font-size:12px}#clear[disabled]{opacity:.46;cursor:default}
+footer{justify-content:space-between;font-size:12px;color:#567068;border-top:1px solid #ced6cc;margin-top:15px;padding:13px 0 4px;gap:12px}
+.printOnly{display:none}
+@media(min-width:1350px){aside p{font-size:15px}aside{padding-top:13px}.key,.fine,small{font-size:13px}}
+@media(max-width:1020px){body>div{padding:16px;width:97vw;margin:12px auto}main{gap:17px}h1 small{display:none}main{grid-template-columns:minmax(0,1fr) 267px}aside p{font-size:13px}dl>div{padding:5px 0}.key{font-size:11px}.printHelp{font-size:11px}}
+@media(max-width:850px){body>div{margin:0;width:100%;box-shadow:none;border-radius:0;padding:17px 14px 12px;min-height:100vh}header{align-items:flex-start;flex-direction:column;gap:9px;padding-bottom:10px}.segments{width:100%}.segments button{flex:1}h1 small{display:inline}main{display:flex;flex-direction:column;gap:11px}aside{display:contents}#read{order:-1;margin:0;width:100%;padding:9px 12px}#read b{display:inline-block;margin-right:9px;font-size:15px}#meta{width:100%}#rules{width:100%;margin:0}aside p{font-size:14px}.modes{gap:8px 13px}.toolbar{gap:7px}.toolbar label,.toolbar button{font-size:12px}footer{flex-direction:column;gap:4px;align-items:flex-start}.printHelp{display:none}}
+@media(max-width:440px){.modes{gap:5px 9px}input{width:13px;height:13px}.modes label{gap:4px}.segments button{padding:8px 5px;font-size:13px}h1 small{font-size:12px}.kicker{font-size:11px}#read{font-size:12px;line-height:1.5}.key{font-size:12px}.toolbar button{padding:6px 12px}.toolbar>div:last-child{width:100%;display:flex;gap:5px}.toolbar #go{margin-left:auto}}
+@page{size:A3 landscape;margin:10mm}
+@media screen {
+  figure.zoomed{aspect-ratio:8/7;overflow:auto;overscroll-behavior:contain;scrollbar-color:#658177 #e7ece2}
+  figure.zoomed #drawing{max-width:none;width:max(190%,960px)}
+  @media(max-width:440px){.toolbar button{padding:7px 9px}.toolbar>div:last-child{flex-wrap:wrap;gap:4px}}
+}
+@media print{
+  body,body>div{background:#fff;width:399mm;margin:0;padding:0;border-radius:0;box-shadow:none;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body>div{display:block;min-height:0}header{height:18mm;padding:0 0 2mm;flex-direction:row;align-items:center;border:none}h1{font-size:19pt;margin-top:0}h1 small{font-size:12pt;display:inline}
+  header .kicker{font-size:8pt}.segments,.toolbar,footer,#source,.printHelp{display:none}.printOnly{display:block}
+  main{display:grid;gap:6mm;grid-template-columns:288mm 105mm;align-items:start}figure{width:288mm;height:252mm;border:none;border-radius:0}#drawing{width:288mm;height:252mm}
+  aside{display:block;width:105mm;padding:4mm 0}aside p{font-size:11pt}dt,dd{font-size:11pt}#read{padding:12px 14px;margin:14px 0}.key,.fine{font-size:10pt}
+  .printOnly small{display:block;max-width:105mm;font-size:9pt}.printOnly strong{font-size:14pt}
+}
+</style>
+<body><div>
+<header>
+  <div><div class="kicker"><i></i>兰州大学 · 榆中校区　/　萃英山下　V5</div><h1>闻欣堂两侧场地<small>尺度与步行关系</small></h1></div>
+  <div class="segments" role="group" aria-label="图幅"><button data-map="site" aria-pressed="true">总平面</button><button data-map="west" aria-pressed="false">西侧羽网</button><button data-map="east" aria-pressed="false">东侧匹克球</button></div>
+  <div class="printOnly"><strong id="printed"></strong><small>模型尺寸推定　·　图中数值单位为米</small></div>
+</header>
+<div class="toolbar">
+  <div class="modes">
+    <label><input type="checkbox" id="dim" checked>标注</label>
+    <label><input type="checkbox" id="route" checked>步行线</label>
+    <label><input type="checkbox" id="safety" checked>缓冲区</label>
+    <label><input type="checkbox" id="survey">走访机位</label>
+    <label><input type="checkbox" id="guide">地图底图</label>
+  </div>
+  <div>
+    <button id="zoom" aria-pressed="false" aria-controls="drawing">放大</button>
+    <button id="tape" aria-pressed="false">两点量距</button>
+    <button id="clear" disabled>清除</button>
+    <button id="go">打印 A3</button>
+  </div>
+</div>
+<main>
+<figure tabindex="0" aria-label="图纸区域，放大后可滑动浏览"><svg id="drawing" viewBox="0 0 1440 1260" xmlns="http://www.w3.org/2000/svg" aria-label="等比例模型平面图" role="img"></svg></figure>
+<aside>
+<div id="meta"><div class="badge" id="state"></div><h2 id="place"></h2><p id="desc"></p><dl id="sizes"></dl>
+<div class="key">
+<span><i style="border-color:#bf5628"></i>步行中心线</span><span><i style="border-color:#155b4c"></i>网架和围栏</span>
+<span><i style="border-color:#296888;border-top-style:dashed"></i>单片缓冲区</span><span><i style="border-color:#966850;border-top-style:dashed"></i>原图轮廓</span>
+</div></div>
+<div id="read" role="status" aria-live="polite"></div>
+<div id="rules"><b id="why"></b><p id="basis"></p>
+<p class="fine" id="scale"></p>
+<details id="source"><summary>地图和规则来源</summary>
+<p>以 <a href="https://www.openstreetmap.org/way/232146122">闻欣堂</a> 建筑轮廓、<a href="https://www.openstreetmap.org/way/346702567">博雅路</a> 与<a href="https://www.openstreetmap.org/way/346706573">隆基大道</a>的道路轴线为参照。校内老地图供定位，场地用途按雪后走访人员的说明修正。场线按 <a href="https://usapickleball.org/what-is-pickleball/court-diagram/">USA Pickleball 场地规则</a>折算。尺寸、树位和坡道方向按模型估计。</p>
+</details>
+<div class="printOnly"><small>© OpenStreetMap contributors · ODbL 1.0</small><small>现场参考 FIELD-04 至 FIELD-10。实拍可确认用途，场地尺寸由模型推定，不作施工或实地导航依据。</small></div>
+</div></aside>
+</main>
+<footer><span>© OpenStreetMap contributors · ODbL 1.0　/　现场参考 FIELD-04 至 FIELD-10</span><span>模型平距，不计坡长。请勿用作现场导航或施工依据。</span></footer>
+</div>
+<script>
+const model={"source":"© OpenStreetMap contributors · ODbL 1.0 · university walk FIELD-03–10","notice":"模型拟合，单位米。片数、球场朝向、建筑侧翼和道路宽度均含推定。不可作现场导航或施工依据。","frame":{"origin":[-126.07,67.8],"rotation_deg":1.89995,"axes":"u 沿正立面朝东，v 垂直正立面朝北，局部原点为正门墙面中心"},"hall":{"way":232146122,"guide":[[-16.60521,60.74393],[-16.58912,0.0],[-2.0312,-0.00266],[16.58912,0.0],[16.56304,60.74426],[-16.60521,60.74393]],"outline":[[-24.56,0.0],[-24.56,10.8],[-16.59,10.8],[-16.59,60.74],[16.59,60.74],[16.59,14.4],[24.56,14.4],[24.56,0.0],[16.59,0.0],[14.82,0.0],[-14.82,0.0],[-16.59,0.0],[-24.56,0.0]],"osmWidth":33.17824,"modelWidth":33.18,"modelDepth":60.74,"pillars":[[-9.8375,-2.338],[-5.9025,-2.338],[-1.9675,-2.338],[1.9675,-2.338],[5.9025,-2.338],[9.8375,-2.338]],"stairs":[[13.8,-6.48],[13.56,-6.14],[13.32,-5.8],[13.08,-5.46],[12.84,-5.12],[12.6,-4.78],[12.36,-4.44],[12.12,-4.1],[11.88,-3.76],[11.64,-3.42],[11.4,-3.08]]},"roads":[{"way":346702566,"name":"","basis":"OSM / adjusted at present-day building fronts","points":[[57.96547,78.83154],[59.47628,83.05377],[43.7863,81.20294],[-0.223,81.65228],[-22.15653,84.02077],[-60.4979,84.01195]],"carriageway":4.12,"pavement":1.18},{"way":346702567,"name":"博雅路","basis":"OSM","points":[[57.13019,-31.0],[57.96547,78.83154]],"carriageway":7.25,"pavement":2.09},{"way":346706573,"name":"隆基大道","basis":"OSM","points":[[81.0,-11.48832],[-81.0,-10.35697]],"carriageway":7.8,"pavement":2.09},{"way":346706576,"name":"","basis":"OSM / adjusted at present-day building fronts","points":[[-60.17335,101.0],[-60.4979,84.01195],[-61.31071,-31.0]],"carriageway":5.45,"pavement":1.18}],"sections":[{"way":346702567,"side":"east","v":10.75,"centre":57.4477,"innerWalkEdge":51.73254,"outerCourtEdge":47.3,"gap":4.43254},{"way":346702567,"side":"east","v":55.15,"centre":57.78537,"innerWalkEdge":52.0702,"outerCourtEdge":47.3,"gap":4.7702},{"way":346706576,"side":"west","v":13.8,"centre":-60.9941,"innerWalkEdge":-57.089,"outerCourtEdge":-46.7,"gap":10.389},{"way":346706576,"side":"west","v":64.2,"centre":-60.63792,"innerWalkEdge":-56.73282,"outerCourtEdge":-46.7,"gap":10.03282}],"paths":[[[-27.56,-7.4],[27.56,-7.4],[27.56,0.0],[27.56,17.4],[24.56,17.4],[19.72,17.4],[19.72,64.1],[16.59,64.1],[1.85,64.1],[1.85,82.4],[-1.85,82.4],[-1.85,64.1],[-16.59,64.1],[-19.72,64.1],[-19.72,13.8],[-24.56,13.8],[-27.56,13.8],[-27.56,0.0],[-27.56,-7.4]],[[-27.56,-6.22],[-27.56,0.42],[-27.56,13.8],[-46.7,13.8],[-46.7,0.42],[-34.791,0.42],[-34.41799,0.38326],[-34.05931,0.27446],[-33.72875,0.09777],[-33.43901,-0.14001],[-33.20123,-0.42975],[-33.02454,-0.76031],[-32.91574,-1.11899],[-32.879,-1.492],[-32.879,-6.22],[-27.56,-6.22]],[[27.56,10.75],[27.56,-6.22],[32.54,-6.22],[32.54,0.42],[36.21,0.42],[36.21,10.75],[32.54,10.75],[27.56,10.75]],[[19.72,19.72],[19.72,17.4],[27.56,17.4],[27.56,19.72],[27.56,55.15],[24.98,55.15],[24.98,19.72],[19.72,19.72]]],"west":{"surface":[-46.7,13.8,-19.72,64.2],"netCentre":[-28.78,21.45],"netWidth":6.1,"world":[-155.54534,88.28403],"marked":false},"east":{"surface":[27.56,10.75,47.3,55.15],"meshAxes":[27.7,10.89,47.16,55.01],"gate":[12.4,15.16],"courts":[{"centre":[32.62,24.46],"world":[-94.27889,93.32804],"safetyBox":[28.048,15.316,37.192,33.604],"marginToFence":0.348},{"centre":[42.24,24.46],"world":[-84.66417,93.64699],"safetyBox":[37.668,15.316,46.812,33.604],"marginToFence":0.348},{"centre":[32.62,45.2],"world":[-94.96651,114.05664],"safetyBox":[28.048,36.056,37.192,54.344],"marginToFence":0.348},{"centre":[42.24,45.2],"world":[-85.35179,114.37559],"safetyBox":[37.668,36.056,46.812,54.344],"marginToFence":0.348}],"width":6.096,"length":13.4112,"noVolley":2.1336,"line":0.0508,"net":6.7056,"mid":0.8636,"end":0.9144,"bufferWidth":9.144,"bufferLength":18.288},"routes":{"west":[[-26.39,-7.35],[-26.39,12.3],[-28.78,14.68],[-28.78,16.45]],"east":[[26.39,-7.35],[26.39,13.75],[27.7,13.75],[37.43,13.75],[37.43,24.46]],"steps":[[-0.09266,-10.92203],[1e-05,-7.35004],[-4e-05,-6.47996],[-1e-05,-3.07999],[-3e-05,-1.15003]],"ramp":[[-0.09266,-10.92203],[1e-05,-7.35004],[-26.38999,-7.35],[-26.39001,12.3],[-23.06498,12.29996],[-23.06505,8.76002],[-23.06504,2.04003],[-23.06498,1.11001],[-20.48496,1.10997],[-20.48503,2.03999],[-20.48503,8.75998],[-20.48503,9.67999],[-17.895,9.68002],[-17.89501,8.76001],[-17.895,2.04002],[-17.89498,1.14502],[-15.47003,1.05198],[-15.46997,-1.29001],[-14.10005,-1.32995],[-11.99998,-1.39001],[-10.50001,-1.12],[-5.79997,-1.00996],[-3.00003,-1.07002],[-3e-05,-1.15003]]},"trees":[[-34.59,-1.688,"juniper",1.78],[-38.39,-1.5399,"juniper",1.76098],[-42.36,-1.52796,"juniper",1.5942],[-46.05,-1.66316,"juniper",1.49413],[-50.44,-1.8212,"juniper",1.55278],[-49.74,2.93,"spruce",1.78],[-49.27298,8.14,"spruce",1.78],[-53.44625,7.122,"locust",1.34097],[-49.23534,13.59,"poplar",1.69562],[-49.66168,18.72,"spruce",1.78],[-53.36224,17.702,"locust",1.27991],[-50.16003,23.83,"spruce",1.77662],[-50.2722,28.67,"spruce",1.78],[-53.28841,27.652,"locust",1.18401],[-49.89508,34.28,"poplar",1.5716],[-49.37537,39.36,"spruce",1.78],[-53.23064,38.342,"locust",1.32489],[-49.19091,44.98,"spruce",1.78],[-49.51127,50.16,"spruce",1.78],[-53.19352,49.142,"locust",1.30354],[-50.04193,55.73,"poplar",1.78],[-50.29499,60.85,"spruce",1.78],[-53.18003,59.832,"locust",1.18043],[-50.0378,66.12,"spruce",1.78],[-46.93,68.88,"juniper",1.78],[-42.454,68.44788,"spruce",1.78],[-37.978,67.54882,"spruce",1.78],[-33.502,67.00941,"juniper",1.78],[-29.026,67.32557,"spruce",1.78],[-24.55,68.20664,"spruce",1.78],[-20.074,68.84256,"juniper",1.78],[-30.762,70.737,"willow",1.28729],[34.448,-1.634,"juniper",1.75419],[36.356,-1.853,"juniper",1.13524],[39.76,5.194,"locust",1.66043],[39.94,-1.52,"juniper",1.39497],[43.036,-1.2785,"juniper",1.51077],[46.132,-1.25903,"juniper",1.5201],[49.228,-1.4795,"juniper",1.41439],[49.951,5.096,"spruce",1.78],[49.81769,10.792,"juniper",1.78],[49.54032,16.488,"spruce",1.78],[49.3739,22.184,"locust",1.17326],[49.47144,27.88,"spruce",1.63573],[49.74326,33.576,"juniper",1.58138],[49.93945,39.272,"spruce",1.76412],[49.87963,44.968,"locust",1.25997],[49.6188,50.664,"spruce",1.78],[49.39677,56.36,"juniper",1.78],[22.418,23.82,"poplar",1.71013],[22.82191,29.398,"juniper",1.60909],[22.85446,34.976,"juniper",1.62206],[22.48574,40.554,"poplar",1.72796],[22.05473,46.132,"juniper",1.30361],[21.95772,51.71,"juniper",1.26498],[21.857,59.138,"juniper",1.78],[26.256,60.09896,"spruce",1.78],[30.655,60.17642,"juniper",1.78],[35.054,59.29916,"spruce",1.78],[39.453,58.27373,"juniper",1.78],[43.852,58.04291,"spruce",1.78],[48.251,58.81891,"juniper",1.78],[22.545,66.488,"locust",1.19797],[28.488,67.93365,"maple",1.29261],[34.431,68.05017,"locust",1.30024],[40.374,66.73044,"locust",1.21384],[46.317,65.18781,"maple",1.11286]],"survey":[{"id":"FIELD-04","label":"闻欣堂·西南望正门","origin":[-21.50837,-12.56381],"look":[-0.61971,0.32072],"note":"暖白砖、分节圆柱、红石花池和浅色宽阶。"},{"id":"FIELD-05","label":"闻欣堂·西翼山墙","origin":[-22.85097,-6.28585],"look":[-28.43965,7.54004],"note":"西翼侧窗、墙下单车、常绿树和黑色长凳。"},{"id":"FIELD-06","label":"西院·简易羽网","origin":[-26.22343,-4.19289],"look":[-31.44252,18.54265],"note":"三块隔车石之后是一副露天羽毛球架，雪下铺装未核实。"},{"id":"FIELD-07","label":"闻欣堂·宽阶黄边","origin":[7.37427,-10.55029],"look":[16.12199,-1.71546],"note":"宽阶落到前场，东花台旁立蓝色服务牌。"},{"id":"FIELD-08","label":"东翼·拱棚与绿网","origin":[22.00621,-6.81335],"look":[29.5408,4.96333],"note":"绿网门开向楼侧通道，旁边设弧顶休息棚。"},{"id":"FIELD-09","label":"匹克球场·沿楼向北","origin":[25.78989,0.77538],"look":[29.64474,13.22442],"note":"面向正门的右侧是匹克球场，场宽和片数为拟合值。"},{"id":"FIELD-10","label":"匹克球场·网门近景","origin":[25.77662,10.75131],"look":[29.09499,15.65398],"note":"菱形围网、双开小门和深浅蓝色场地。"}]};
+'use strict';
+const el=id=>document.getElementById(id);
+const drawing=el('drawing'),data=model,west=data.west,east=data.east;
+const styles={
+  site:{cx:0,cy:33,scale:500,label:'总平面',unit:20},   // 10 viewBox units per metre on a 288 mm wide A3 drawing
+  west:{cx:-33.21,cy:28.11,scale:300,label:'西侧羽网',unit:12},
+  east:{cx:37.43,cy:32.88,scale:200,label:'东侧匹克球场',unit:10}
+};
+let page='site',tape=false,ends=[],hover=null,output=[];
+const ink='#1b403c',orange='#bd5228',blue='#215d7c',teal='#155b4c',gold='#9a6f49',paper='#faf9f2';
+const num=(v,n=2)=>Number(v).toFixed(n),label=(v,n=2)=>num(v,n)+' m';
+const metric=()=>5000/styles[page].scale;
+function xy(u,v){
+  const {cx,cy}=styles[page],k=metric();
+  return [720+(u-cx)*k,630+(cy-v)*k];
+}
+const pt=p=>p.map(a=>num(a)).join(',');
+const add=q=>output.push(q);
+const points=q=>q.map(p=>pt(xy(...p))).join(' ');
+function path(q,c,w=2,dash='',extra=''){
+  add(`<polyline fill="none" points="${points(q)}" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="'+dash+'"':''} ${extra}/>`);
+}
+function poly(q,fill,c='none',w=1){
+  add(`<polygon points="${points(q)}" fill="${fill}" stroke="${c}" stroke-width="${w}"/>`);
+}
+function rect([x,y,a,b],...args){poly([[x,y],[a,y],[a,b],[x,b]],...args)}
+function dot(p,r,c,b='none',w=1){
+  const [x,y]=xy(...p);add(`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${b}" stroke-width="${w}"/>`);
+}
+function text([x,y],s,size=20,c=ink,weight=500,angle=0,halo=false,anchor='middle'){
+  add(`<text x="${x}" y="${y}" transform="rotate(${angle} ${x} ${y})" text-anchor="${anchor}" dominant-baseline="central" fill="${c}" font-size="${size}" font-weight="${weight}" ${halo?'class="halo"':''}>${s}</text>`);
+}
+const note=(p,...rest)=>text(xy(...p),...rest);
+function dimension(p,q,value,side=1,tint=ink){
+  if(!el('dim').checked)return;
+  const a=xy(...p),b=xy(...q),vertical=a[0]===b[0],s=vertical?8:0,t=vertical?0:8;
+  path([p,q],tint,1.9);
+  for(const [x,y] of [a,b])add(`<line stroke="${tint}" stroke-width="2.2" x1="${x-s}" y1="${y-t}" x2="${x+s}" y2="${y+t}"/>`);
+  text([(a[0]+b[0])/2-side*2.25*s,(a[1]+b[1])/2-side*2.25*t],value,20,tint,600,vertical?-90:0,true);
+}
+function linework(){
+  const k=metric();
+  add('<rect width="1440" height="1260" fill="#e9eddf"/>');
+  // Keep trees and minor linework behind the architectural layer.
+  for(const r of data.roads)path(r.points,'#f6f4e9',k*(r.carriageway+2*r.pavement));
+  for(const r of data.roads)path(r.points,'#cdd5d2',k*r.carriageway);
+  for(const r of data.roads)path(r.points,'#fafbf9',2,'16 15');
+  for(const a of data.paths)poly(a,paper);
+  for(const [u,v,kind,r] of data.trees){
+    dot([u+.19,v-.2],k*r,'#dae1d2');
+    dot([u,v],k*r,kind==='spruce'||kind==='juniper'?'#87a591':'#b3bf8d',paper,1.5);
+    dot([u,v],k*r*.14,'#557b61');
+  }
+  const [a,b,c,d]=west.surface;
+  rect([a,.42,-27.56,b],'#dedbd2');rect(west.surface,'#d2d0c6','#bab8ae',1.3);
+  // The concrete joints remain discontinuous at the tree strip.
+  for(let j=b+5.4;j<d;j+=5.4)path([[a,j],[c,j]],'#c9c7bd',1.05);
+  for(let i=a+5.4;i<c;i+=5.4)path([[i,b],[i,d]],'#c9c7bd',1.05);
+  const [u,v]=west.netCentre,half=west.netWidth/2;
+  path([[u-half,v],[u+half,v]],teal,.109*k+3);
+  for(const s of [-1,1])dot([u+s*half,v],Math.max(5,k*.19),ink,paper,1.1);
+  for(const x of [-25.19,-27.77,-30.32])rect([x-.4,-.1,x+.4,.42],'#a29d92',ink);
+  for(let j=0;j<5;j++){const x=-31.91-j*2.29;rect([x-.992,.872,x+.992,1.27],'#293f41')}
+  for(const y of [6.2,12,20.9,27.4,33,40.2,47.1,53,59])
+    for(const d of [-1.13,1.13])rect([-45.62,y+d-.998,-45.11,y+d+.998],'#293f41');
+  for(const y of [16.17,35.85,55.65]){
+    dot([-46.16,y],k*.21,ink,paper,1.3);
+    for(const s of [-1,1])path([[-46.16,y],[-45.4,y+s*.81]],'#f8fcff',3);
+  }
+  rect([32.705,2.55,35.035,7.566],'#8ca6aa','#50666a',1.2);
+  for(let j=0;j<=7;j++)path([[32.705,2.55+j*.713],[35.035,2.55+j*.713]],'#c2d5d7',1.6);
+  poly(data.hall.outline,'#dcc9ad','#b99b76',1.8);
+  const [wTop,vTop]=data.hall.stairs.at(-1);
+  poly([[-wTop,0],[wTop,0],[13.8,-6.48],[-13.8,-6.48]],'#e2ded2');
+  for(const [w,d] of data.hall.stairs)path([[-w,d],[w,d]],'#928970',1.3);
+  for(const c of data.hall.pillars)dot(c,k*.45,'#79583e','#fcf8ee',1.3);
+  for(const s of [-1,1]){
+    rect([11.8*s,-3.15,17*s,-.82],'#ad6551','#924f40',1.1);
+    dot([13.8*s,-1.79],.94*k,'#607753');
+  }
+}
+function pickle(){
+  const k=metric(),a=east.width/2,b=east.length/2,t=east.noVolley;
+  rect(east.surface,'#96cdd1');
+  for(const c of east.courts){
+    const [u,v]=c.centre;
+    const w=Math.max(1.55,east.line*k);
+    rect([u-a,v-b,u+a,v+b],'#3f609a');
+    rect([u-a,v-t,u+a,v+t],'#548bb0');
+    const inset=w/(2*k);
+    rect([u-a+inset,v-b+inset,u+a-inset,v+b-inset],'none','#fff',w);
+    for(const s of [-1,1]){
+      const y=v+s*(t-inset);
+      path([[u-a,y],[u+a,y]],'#fff',w);
+      path([[u,y],[u,v+s*(b-inset)]],'#fff',w);
+    }
+    path([[u-east.net/2,v],[u+east.net/2,v]],ink,Math.max(3.4,k*.16));
+    for(const sign of [1,-1])dot([u+sign*east.net/2,v],3.4,ink);
+    if(el('safety').checked){
+      const [x,y,a,b]=c.safetyBox;
+      path([[x,y],[a,y],[a,b],[x,b],[x,y]],blue,1.55,'5 5','data-part="envelope"');
+    }
+  }
+  const [x,y,r,h]=east.meshAxes,[l,j]=east.gate;
+  path([[x,l],[x,y],[r,y],[r,h],[x,h],[x,j]],teal,4);
+  for(const [v,s,deg] of [[l,1,69],[j,-1,82]]){
+    const a=deg*Math.PI/180;
+    path([[x,v],[x+1.305*Math.sin(a),v+s*1.305*Math.cos(a)]],teal,3.2);
+    dot([x,v],4.1,teal);
+  }
+}
+function overlays(){
+  if(el('guide').checked){
+    path(data.hall.guide,gold,3.2,'9 7');
+    for(const r of data.roads)path(r.points,gold,2.5,'9 7');
+    for(const s of data.sections){
+      const left=s.side==='west',q=[s.centre,s.v];
+      path([q,[s.outerCourtEdge,s.v]],gold,2.2,'6 5');
+      dot([s.innerWalkEdge,s.v],5,gold,paper,1.2);dot(q,5,gold,paper,1.2);
+      note([(s.innerWalkEdge+s.outerCourtEdge)*.5,s.v+(left ? .9 : .12)],label(s.gap),page==='site'?15:19,gold,600,0,true);
+    }
+  }
+  if(el('route').checked){
+    for(const key of ['steps','ramp','west','east']){
+      const p=data.routes[key],secondary=key==='ramp';
+      if(!secondary)path(p,paper,7.6);
+      path(p,orange,secondary?2.9:4.5,secondary?'8 6':'');
+      dot(p.at(-1),6.2,orange,paper,1.7);
+    }
+  }
+  if(!el('survey').checked)return;
+  const shifts={'04':[-19,-18],'05':[-22,15],'06':[-18,-22],'07':[16,20],'08':[22,14],'09':[22,-4],'10':[20,-12]};
+  for(const s of data.survey){
+    const [x,y]=xy(...s.origin),[a,b]=xy(...s.look),id=s.id.slice(-2);
+    if(x<33||x>1407||y<33||y>1227)continue;
+    const deg=Math.atan2(b-y,a-x)*180/Math.PI;
+    add(`<g transform="translate(${x} ${y}) rotate(${deg})"><path d="M 5 0 L 43 15 L 43 -15 Z" fill="#6f528d" fill-opacity=".26"/><path d="M0 0 H40" stroke="#6f528d" stroke-width="2"/></g>`);
+    dot(s.origin,6.5,'#6f528d','#fff',2);
+    const [dx,dy]=shifts[id];text([x+dx,y+dy],id,19,'#614476',700,0,true);
+  }
+}
+function labels(){
+  const site=page==='site',w=west.surface,e=east.surface;
+  if(site){
+    note([0,35],'闻 欣 堂',36,ink,700);
+    note([0,30],'礼堂主楼',20,'#604e36');
+    note([0,4],'正门',20,ink,600);
+    note([0,-11.14],'隆　基　大　道',24,ink,700,0,true);
+    note([57.58,33.2],'博　雅　路',23,ink,600,-90);
+    dimension([-16.59,63.25],[16.59,63.25],label(data.hall.modelWidth));
+    dimension([13.7,0],[13.7,60.74],label(data.hall.modelDepth));
+    note([33.6,1.3],'拱棚',16,ink,600,0,true);
+    note([29.6,8.49],'侧门',16,ink,600,0,true);
+  }
+  if(page!=='east'){
+    note([-32.62,47.1],'西侧露天场地',site?23:32,ink,700);
+    note([-32.62,site?43.85:44.68],'单副简易羽毛球架',site?18:22);
+    note([-32.62,site?41.21:43.02],'模型未绘标准边线',site?16:19);
+    note(west.netCentre.map((v,i)=>i?v+(site?2.26:1.55):v),'6.10 m',site?17:20,teal,650,0,true);
+    dimension([w[0],61.72],[w[2],61.72],label(w[2]-w[0]));
+    dimension([-53.71,w[1]],[-53.71,w[3]],label(w[3]-w[1]));
+    if(!site){
+      for(const [p,label] of [[[-41,35.89],'双臂灯'],[[-40.82,30],'无靠背长凳'],[[-33.9,4.81],'隔车石'],[[-22.26,14.1],'西翼入口'],[[-10.67,29.4],'主楼西墙']])note(p,label,20,ink,500,0,true);
+      path([[-43.4,35.89],[-45.66,35.89]],ink,1.4);
+      path([[-44.15,30.0],[-45.11,28.84]],ink,1.4);
+      path([[-33.9,4.12],[-29.91,.5]],ink,1.4);
+      note([-61.,37.9],'西　侧　道　路',24,ink,600,-90);
+      if(el('route').checked)note([-14.3,5.06],'折返坡道（推定）',18,ink,550,-90,true);
+    }
+  }
+  if(page!=='west'){
+    if(site){
+      note([37.43,67.34],'东侧匹克球场',24,ink,700,0,true);
+      note([37.43,64.39],'试排 2 × 2 片',18,ink,500,0,true);
+    }else{
+      note([57.53,33.2],'博　雅　路',26,ink,700,-90);
+      note([12.4,32.5],'主楼东墙',24,ink,600,-90);
+      note([18.78,13.74],'东翼',22);
+      note([24.21,15.92],'网门',19,ink,600,0,true);
+      path([[25.4,15.92],[27.58,14.28]],ink,1.4);
+      const [x,y]=east.courts.at(-1).centre;
+      dimension([x-east.width/2,y+7.87],[x+east.width/2,y+7.87],label(east.width,3));
+      dimension([x+4.34,y-east.length/2],[x+4.34,y+east.length/2],label(east.length,4),-1);
+      note([x,y+1.04],'非截击区',17,'white',500);
+      note([x-1.54,y+4.31],'发球区',17,'white',500,-90);
+      note([x+1.54,y+4.31],'发球区',17,'white',500,-90);
+      note([x,y-7.75],'尺寸量至线外缘',17,ink,600);
+      note([37.45,34.92],'网间通道',17,ink,600,0,true);
+    }
+    dimension([e[0],site?57.27:56.17],[e[2],site?57.27:56.17],label(e[2]-e[0]));
+    const x=site?51.32:51.19;
+    dimension([x,e[1]],[x,e[3]],label(e[3]-e[1]),-1);
+  }
+}
+function furniture(){
+  const {unit,rotation_deg}=Object.assign({},styles[page],data.frame),k=metric();
+  const x=60,y=1202,span=k*unit;
+  add('<rect x="28" y="1144" width="332" height="92" rx="9" fill="#fffef8" fill-opacity=".95"/>');
+  for(let i=0;i<4;i++){
+    add(`<rect data-scale="tick" x="${x+i*span/4}" y="${y}" width="${span/4}" height="12" fill="${i%2?paper:ink}" stroke="${ink}" stroke-width="1.6"/>`);
+  }
+  for(const i of [0,2,4])text([x+i*span/4,y-21],(i*unit/4)+(i===4?' m':''),19,ink,550);
+  add(`<g transform="translate(1339 85) rotate(${rotation_deg})"><path d="M0 -21 L-16 47 L0 25 L16 47 Z" stroke="#fffef9" stroke-width="3" fill="#163e38"/><path d="M0 -9 L0 21 L10 34 Z" fill="#fffef8"/></g>`);
+  text([1341,44],'北',21,ink,700,0,true);
+  if(page==='site'){
+    text([46,54],'01  /  场地关系',25,ink,650,0,true,'start');
+    text([46,92],'面向礼堂，左西右东',19,ink,500,0,true,'start');
+    text([1391,1214],'主楼正门中心为局部坐标原点　·　单位  m',18,ink,500,0,true,'end');
+  }
+}
+function redraw(){
+  output=[];linework();pickle();overlays();labels();furniture();
+  drawing.innerHTML='<title>闻欣堂 · '+styles[page].label+'</title>'+output.join('')+'<g id="mark"></g>';
+  updateTape();
+}
+
+function difference(rect){return label(rect[2]-rect[0]).slice(0,-2)+' × '+label(rect[3]-rect[1])}
+function describe(){
+  const w=west.surface,e=east.surface;
+  const spans=data.sections.filter(s=>s.side==='east').map(s=>s.gap);
+  const rows={
+    site:['实拍确认用途 · 尺寸推定','正门的左右两侧',
+       '沿隆基大道面向闻欣堂，左手是露天羽毛球架，右手绿色围网内是匹克球场。两处都与楼前的步道相连。',
+       [['主楼宽度',label(data.hall.osmWidth)],['主楼进深',label(data.hall.modelDepth)],['西侧硬地',difference(w)],['东侧蓝色地坪',difference(e)],['入口正阶',data.hall.stairs.length+' 级（估计）']],
+       '怎样确定场地宽度',
+       '以地图中礼堂的主轮廓和道路轴线定标。模型东翼到博雅路之间留出 3 米步道，沿车道留人行道和约 '+num(spans[0])+' 至 '+label(spans[1])+' 的树带。打开「地图底图」可查看两端断面。'],
+    west:['现场确认一副羽网','西侧露天场地',
+       '从西翼的三块隔车石旁进去，可见一副简易羽网、无靠背长凳和白色双臂灯。积雪遮住了地面细节，模型保留整块硬地。',
+       [['场地外接矩形',difference(w)],['简易球网',label(west.netWidth)+'（估计）'],['西侧林带','约 10 m'],['沿楼通行带',label(-16.59-w[2])],['隔车石','3 块']],
+       '西侧路线',
+       '沿主阶下的步道往西，再转向北。橙色实线可走到羽网前，虚线是为漫游设计的西翼折返坡道。雪下边线、坡道和场地北界仍需核实。'],
+    east:['匹克球场 · 数量及朝向推定','四片试排',
+       '东侧可见双开绿网门、深蓝场芯、浅蓝外场和低网。依主楼与博雅路的相对位置，试排为南北向两列两排。实拍没有覆盖全场。',
+       [['外场地坪',difference(e)],['围网轴线',difference(east.meshAxes)],['单片外缘',num(east.width,3)+' × '+label(east.length,4)],['非截击区单侧',label(east.noVolley,4)],['网高 · 中心 / 端部',num(east.mid,4)+' / '+label(east.end,4)],['标线宽',num(east.line*1000,1)+' mm']],
+       '四片能否放下',
+       '每片连同缓冲区按 30 × 60 英尺计算。两列两排需 '+num(east.bufferWidth*2,3)+' × '+label(east.bufferLength*2,3)+'，小于围网范围。实际摆向、片数及网门宽度仍待全景确认。']
+  }[page];
+  for(const [id,i] of [['state',0],['place',1],['desc',2],['why',4],['basis',5]])el(id).textContent=rows[i];
+  el('sizes').innerHTML=rows[3].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+  for(const b of document.querySelectorAll('[data-map]'))b.setAttribute('aria-pressed',String(b.dataset.map===page));
+  const s=styles[page];
+  el('printed').textContent=s.label+'　1∶'+s.scale;
+  el('scale').textContent='A3 横向按原尺寸打印，比例 1∶'+s.scale+'。图上 '+s.unit+' 米的标尺应长 '+(s.unit*1000/s.scale)+' 毫米。';
+}
+function updateTape(){
+  output=[];
+  const s=el('read');
+  const list=(ends.length===1&&hover)?[...ends,hover]:ends;
+  s.classList.toggle('active',tape);
+  if(!tape)s.innerHTML='<b>按图量距</b>选择「两点量距」后点选两个位置。平面距离由模型坐标计算。';
+  else if(!list.length)s.innerHTML='<b>选择起点</b>在图上点两下，读出两点间的水平距离。';
+  else if(list.length===1)s.innerHTML='<b>选择终点</b>起点位于局部坐标（'+ends[0].map(v=>num(v)).join('，')+'）。';
+  else{
+    const dx=list[1][0]-list[0][0],dy=list[1][1]-list[0][1],d=Math.hypot(dx,dy),q=data.frame.rotation_deg*Math.PI/180;
+    const ex=dx*Math.cos(q)-dy*Math.sin(q),ny=dy*Math.cos(q)+dx*Math.sin(q);
+    const dir=(ex>=0?'向东 ':'向西 ')+label(Math.abs(ex))+'，'+(ny>=0?'向北 ':'向南 ')+label(Math.abs(ny));
+    s.innerHTML='<b>'+label(d)+'</b>'+dir+(ends.length===2?'。再次点图可重新量距。':'。点按确定终点。');
+    path(list,'#fff',9);path(list,'#a34c25',4.4,'11 7');
+    const a=xy(...list[0]),b=xy(...list[1]);
+    const x=Math.max(105,Math.min(1335,(a[0]+b[0])/2)),y=Math.max(32,Math.min(1228,(a[1]+b[1])/2-35));
+    add(`<rect x="${x-86}" y="${y-25}" width="172" height="50" rx="10" fill="#78361e"/>`);
+    text([x,y],label(d),26,'#fff',750);
+  }
+  for(const p of list)dot(p,8,'#ad4b21','#fff',3);
+  el('mark').innerHTML=output.join('');
+  el('clear').disabled=!ends.length;
+}
+function convert(e){
+  const {x,y}=new DOMPoint(e.clientX,e.clientY).matrixTransform(drawing.getScreenCTM().inverse()),s=styles[page];
+  return [(x-720)/metric()+s.cx,(630-y)/metric()+s.cy];
+}
+function measure(start){
+  tape=start;drawing.classList.toggle('measure',tape);
+  el('tape').setAttribute('aria-pressed',String(tape));
+  el('tape').textContent=tape?'退出量距':'两点量距';
+  ends=[];hover=null;updateTape();
+}
+drawing.onclick=e=>{
+  if(!tape)return;
+  if(ends.length===2)ends=[];
+  ends.push(convert(e));hover=null;updateTape();
+};
+drawing.onpointermove=e=>{
+  if(!tape||ends.length!==1||e.pointerType==='touch')return;
+  hover=convert(e);updateTape();
+};
+drawing.onpointerleave=()=>{hover=null;updateTape()};
+el('tape').onclick=()=>measure(!tape);
+el('clear').onclick=()=>measure(true);
+const frame=drawing.parentElement;
+function zoom(on){
+  const old=drawing.getBoundingClientRect();
+  const cx=(frame.scrollLeft+frame.clientWidth/2)/old.width;
+  const cy=(frame.scrollTop+frame.clientHeight/2)/old.height;
+  frame.classList.toggle('zoomed',on);
+  el('zoom').setAttribute('aria-pressed',String(on));
+  el('zoom').textContent=on?'还原':'放大';
+  const size=drawing.getBoundingClientRect();
+  frame.scrollLeft=size.width*cx-frame.clientWidth/2;
+  frame.scrollTop=size.height*cy-frame.clientHeight/2;
+}
+el('zoom').onclick=()=>zoom(!frame.classList.contains('zoomed'));
+el('go').onclick=()=>window.print();
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(tape)measure(false);else zoom(false)}});
+for(const x of document.querySelectorAll('input'))x.onchange=redraw;
+for(const b of document.querySelectorAll('[data-map]'))b.onclick=()=>{
+  zoom(false);page=b.dataset.map;ends=[];hover=null;describe();redraw();
+};
+describe();redraw();
+
+</script>
+</body>
+</html>

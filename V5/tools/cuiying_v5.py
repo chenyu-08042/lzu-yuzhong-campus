@@ -5,7 +5,7 @@ The .blend works independently. Test with tests/sidebar.py.
 bl_info = {
     'name': '萃英山下 · 榆中校区 V5',
     'author': 'Yuzhong Campus',
-    'version': (1, 0, 0),
+    'version': (1, 1, 0),
     'blender': (4, 3, 0),
     'location': '3D View > Sidebar > 榆中',
     'description': '四季切换、航线、实景对位、部件与植物定位',
@@ -23,7 +23,8 @@ FPV = '穿越机 · 四季航线 | FPV'
 SEASONS = [('春', 3.), ('夏', 0.), ('秋', 1.), ('冬', 2.)]
 PINS = [
     [(2, '东门'), (30, '校徽花坛'), (29, '门内')],
-    [(17, '闻欣堂'), (27, '南侧场地'), (55, '鸟瞰')],
+    [(17, '闻欣堂'), (27, '匹克球场'), (81, '简易羽网')],
+    [(28, '天贺庭院'), (82, '菊园'), (55, '鸟瞰')],
     [(5, '天山堂'), (25, '秦岭堂'), (26, '贺兰堂')],
 ]
 # Keep every dynamic enum string alive for the duration of the add-on. Blender may
@@ -98,7 +99,23 @@ def space(context):
     return current if current and current.type=='VIEW_3D' else None
 
 
+FIELD_CROP = '_cuiying_field_resolution'
+
+
+def restore_output(scene):
+    """Restore only a height we still own. Preserve subsequent render edits."""
+    if FIELD_CROP not in scene:
+        return
+    old=scene[FIELD_CROP]
+    r=scene.render
+    if (r.resolution_x,r.resolution_y)==(old[0],old[2]):
+        r.resolution_y=old[1]
+    del scene[FIELD_CROP]
+
+
 def look(context, cam):
+    if cam.get('建议画幅')!='4:3':
+        restore_output(context.scene)
     context.scene.camera = cam
     view = space(context)
     if view and view.region_3d:
@@ -199,6 +216,30 @@ class YUZHONG_OT_season(CampusOperator,bpy.types.Operator):
         return {'FINISHED'}
 
 
+class YUZHONG_OT_format(CampusOperator,bpy.types.Operator):
+    bl_idname='yuzhong.field_format'
+    bl_label='匹配走访画幅'
+    bl_description='按当前宽度和像素比例调整输出高度，切回其他机位时还原，保留镜头和动画'
+
+    def execute(self,context):
+        sc=context.scene
+        if FIELD_CROP in sc:
+            restore_output(sc)
+        elif sc.camera and sc.camera.get('建议画幅')=='4:3':
+            r=sc.render
+            target=round(.75*r.resolution_x*r.pixel_aspect_x/r.pixel_aspect_y)
+            limits=r.bl_rna.properties['resolution_y']
+            if not limits.hard_min<=target<=limits.hard_max:
+                return self.fail('高度超出允许范围，请先调整宽度或像素比例')
+            sc[FIELD_CROP]=[r.resolution_x,r.resolution_y,target]
+            r.resolution_y=target
+        else:
+            return self.fail('请先选择走访机位 83 至 114')
+        if sc.camera:
+            look(context,sc.camera)
+        return {'FINISHED'}
+
+
 class YUZHONG_OT_view(Popup,CampusOperator,bpy.types.Operator):
     bl_idname='yuzhong.view'
     bl_label='查找机位'
@@ -210,7 +251,7 @@ class YUZHONG_OT_view(Popup,CampusOperator,bpy.types.Operator):
         n=self.number or (int(self.choice.split('_')[1]) if self.choice else 0)
         cam=next((o for i,o in cameras(context.scene) if i==n),None)
         if cam is None:
-            return self.fail('没有找到该机位，请检查名称前的两位编号')
+            return self.fail('没有找到该机位，请检查名称前的编号')
         look(context,cam)
         return {'FINISHED'}
 
@@ -332,8 +373,16 @@ class YUZHONG_PT_campus(bpy.types.Panel):
                 row.operator('yuzhong.view',text=title,depress=bool(active)).number=n
         box.operator('yuzhong.view',text='搜索楼名或镜号',icon='VIEWZOOM')
         if sc.camera and '实景镜号' in sc.camera:
-            box.label(text='%s   %.2f 秒'%(sc.camera['实景镜号'],sc.camera['视频秒数']))
+            shot=sc.camera['实景镜号']
+            if '视频秒数' in sc.camera:
+                box.label(text='%s   %.2f 秒'%(shot,sc.camera['视频秒数']))
+            else:
+                box.label(text=shot+'   走访  ·  冬季  ·  4∶3')
             box.operator('yuzhong.season',text='采用参考季相',icon='IMAGE_DATA').phase=sc.camera['参考季相']
+        if FIELD_CROP in sc:
+            box.operator('yuzhong.field_format',text='恢复输出画幅',icon='LOOP_BACK')
+        elif sc.camera and sc.camera.get('建议画幅')=='4:3':
+            box.operator('yuzhong.field_format',text='匹配 4∶3 画幅',icon='IMAGE_PLANE')
         col=ui.column(align=True)
         col.operator('yuzhong.route',icon='OUTLINER_OB_CAMERA')
         col.operator('yuzhong.moment',text='按地标跳转',icon='MARKER')
@@ -363,7 +412,7 @@ class YUZHONG_PT_campus(bpy.types.Panel):
             ui.label(text='G 移动　Tab 返回物体模式',icon='INFO')
 
 
-classes=(YUZHONG_OT_season,YUZHONG_OT_view,YUZHONG_OT_route,YUZHONG_OT_moment,
+classes=(YUZHONG_OT_season,YUZHONG_OT_format,YUZHONG_OT_view,YUZHONG_OT_route,YUZHONG_OT_moment,
          YUZHONG_OT_group,YUZHONG_OT_plant,YUZHONG_PT_campus)
 
 

@@ -15,7 +15,7 @@ def layout(draft=False):
     total=sum(counter[a['name']] for a in rows)
     leafless=sum(counter[a['name']] for a in rows[:6])
     assert len(rows)==len({a['name'] for a in rows})==8 and all(counter[a['name']]>0 for a in rows)
-    assert total==11412 and leafless==5836
+    assert total==11520 and leafless==5896
     s=1 if draft else 3
     w=184*s;h=round(w*13/12)
     left,pad,top,extra=82*s,30*s,132*s,90*s

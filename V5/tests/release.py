@@ -92,17 +92,23 @@ def csvrows(name):
 def tables():
     groups=csvrows('场景部件')
     assert len(groups)==231 and [int(r['编号']) for r in groups]==list(range(231))
-    assert sum(int(r['导出三角面']) for r in groups)==2240982
+    assert sum(int(r['导出三角面']) for r in groups)==2417984
     plants=csvrows('植被布点')
-    assert len(plants)==29685 and [int(r['序号']) for r in plants]==list(range(1,29686))
+    assert len(plants)==29695 and [int(r['序号']) for r in plants]==list(range(1,29696))
     catalogue=csvrows('植物名录')
     assert collections.Counter(r['中文名'] for r in plants)=={r['中文名']:int(r['模型实例数']) for r in catalogue}
     local=collections.Counter(r['类别'] for r in plants)
     deciduous=sum(local[k] for k in ('poplar','ginkgo','maple','willow','locust','blossom'))
     conifers=local['juniper']+local['spruce']
-    assert deciduous==5836 and conifers==5576
-    poses=csvrows('机位');assert len(poses)==80
-    names={v['镜号'] for v in poses if v['镜号']}
+    assert deciduous==5896 and conifers==5624
+    poses=csvrows('机位');assert len(poses)==114
+    names={v['镜号'] for v in poses if v['入口']=='视频对位'}
+    field=[v for v in poses if v['入口']=='雪后走访']
+    survey=json.loads((ROOT/'data/雪后走访.json').read_text(encoding='utf8'))
+    assert [v['镜号'] for v in field]==[r['id'] for r in survey]==[f'FIELD-{n:02d}' for n in range(1,33)]
+    for v,r in zip(field,survey,strict=True):
+        assert v['片内秒数']=='' and v['参考季相']=='2' and v['说明']==r['note']
+        assert abs(float(v['水平视角_deg'])-r['hfov'])<.001
     marks=csvrows('对位/重投影')
     delta=np.array([float(r['偏差_px']) for r in marks])
     assert len(names)==25 and len(marks)==764 and names=={r['镜号'] for r in marks}

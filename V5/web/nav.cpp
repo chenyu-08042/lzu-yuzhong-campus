@@ -84,6 +84,79 @@ inline void edge(V a,V b,V c){
         if(bounds(x,y))body(cell(x,y),min(z,p.z),max(z,p.z));
     }
 }
+// Use the transformed prototype, including leaning trunks and the tips of
+// hanging branches. A radius around the base alone misses both of these.
+// This is a sparse second pass. High canopies never enter the pedestrian band.
+void lowBranches(World& w){
+    struct FaceRef {Index f;float low,high;int m;};
+    vector<vector<FaceRef>> refs(w.kinds);
+    for(int k=0;k<w.kinds;++k){
+        auto& mesh=w.models[k+1];
+        for(size_t j=0;j<mesh.f.size();++j){
+            int m=mesh.col[j].m;
+            if(m!=WOOD && m!=HEDGE && m!=NEEDLE && m!=DECIDUOUS && m!=CORE)continue;
+            auto f=mesh.f[j];
+            float a=mesh.p[f.a].z,b=mesh.p[f.b].z,c=mesh.p[f.c].z;
+            refs[k].push_back({f,min({a,b,c}),max({a,b,c}),m});
+        }
+        sort(refs[k].begin(),refs[k].end(),[](auto& a,auto& b){return a.low<b.low;});
+    }
+    for(const auto& it:plant){
+        if(it.t>=14)continue;
+        int kind=int(it.k);
+        const auto& geo=w.models[1+kind];
+        auto point=[&](unsigned i){
+            V p=it.s*geo.p[i];
+            return grid(it.p+V(p.x*it.cs-p.y*it.sn,p.x*it.sn+p.y*it.cs,p.z));
+        };
+        for(const auto& j:refs[kind]){
+            if(j.low*it.s.z>2.85f)break;
+            auto a=point(j.f.a), b=point(j.f.b), c=point(j.f.c);
+            float bottom=it.p.z+j.low*it.s.z,top=it.p.z+j.high*it.s.z;
+            bool woody=j.m==WOOD;
+            // A sunlit halo of loose leaves over a clipped hedge is soft.
+            // Keep its woody base and the existing ellipse for the dense core.
+            if(!woody && it.t>=8 && max(it.s.x,it.s.y)<3.f)continue;
+            // A single face of a large clipped hedge can span several metres.
+            // Compare its local height with the eye band. Projecting the low
+            // corner onto the other two can obstruct clear pavement underneath.
+            if(j.m==HEDGE && it.t>=8){
+                auto leaf=[&](int i,int,int,float h){
+                    const float relative=h-floorZ[i];
+                    if(relative>=1.52f && relative<=1.76f)wall[i]=1;
+                };
+                fill(a,b,c,leaf);
+                for(auto edge:{make_pair(a,b),make_pair(b,c),make_pair(c,a)}){
+                    V d=edge.second-edge.first;
+                    int n=int(2.f*max({abs(d.x),abs(d.y),abs(d.z)*P}))+1;
+                    for(int s=0;s<=n;s++){
+                        V p=edge.first+d*(float(s)/n);
+                        int x=lroundf(p.x),y=lroundf(p.y);
+                        if(bounds(x,y))leaf(cell(x,y),x,y,p.z);
+                    }
+                }
+                continue;
+            }
+            auto mark=[&](V p){
+                int x=lroundf(p.x),y=lroundf(p.y);
+                if(!bounds(x,y))return;
+                int i=cell(x,y);
+                float z=floorZ[i];
+                if(bottom>z+(woody?1.875f:1.76f)||top<z+(woody?.245f:1.52f))return;
+                wall[i]=1;
+            };
+            mark(a);mark(b);mark(c);
+            if(woody){
+                for(auto edge:{make_pair(a,b),make_pair(a,c),make_pair(c,b)}){
+                    V d=edge.second-edge.first;
+                    int n=int(1.6f*max(abs(d.x),abs(d.y)))+1;
+                    for(int s=1;s<n;s++)mark(edge.first+d*(float(s)/n));
+                }
+            }
+        }
+    }
+}
+
 void bake(World&w,int nTerrain){
     auto&g=w.models[0];
     for(int pass=0;pass<3;pass++){
@@ -97,16 +170,33 @@ void bake(World&w,int nTerrain){
                 fill(a,b,c,[](int i,int x,int y,float h){terrain[i]=topZ[i]=floorZ[i]=h;});
             }else if(pass==1){
                 if(abs(normal.z)<.684f||mat==METAL||mat==TYPE||mat==GLASS||mat==LIGHT||mat==BRONZE||mat==LEAF)continue;
-                fill(a,b,c,[mat](int i,int x,int y,float h){
+                V span=high(high(a,b),c)-low(low(a,b),c);
+                bool smallTop=mat==MASON&&max(span.x,span.y)<P*.87f;
+                fill(a,b,c,[mat,smallTop](int i,int x,int y,float h){
                     float east=x/float(P)+X0,north=y/float(P)+Y0;
                     float upper=groundLike(mat)?pavingLimit(east,north,mat):floorLimit(east,north);
+                    // A masonry cap about a foot above paving is neither
+                    // a stair tread nor a floor, even on a raised precinct.
+                    if(smallTop && h-terrain[i]<.60f)upper=.249f;
                     if(h>=floorZ[i]&&h-terrain[i]<upper)floorZ[i]=h;
                 });
             }else{
+                if(mat==PATH && abs(normal.z)>.68f){
+                    // A raised slab above the local paving limit cannot double as
+                    // a walkable underpass. Keep the deck or block the opening.
+                    fill(a,b,c,[](int i,int,int,float h){
+                        if(h>floorZ[i]+.245f && h<floorZ[i]+1.88f)wall[i]=1;
+                    });
+                }
                 if(groundLike(mat)||mat==TYPE||mat==FLAG||mat==PLANTING)continue;
-                if(abs(normal.z)<.689f)edge(a,b,c);
+                // A rail can run horizontally between lattice rows. Include
+                // its centreline even if its upper facets miss every sample.
+                if(mat==METAL||abs(normal.z)<.689f)edge(a,b,c);
                 if(abs(normal.z)>.0001f)fill(a,b,c,[mat](int i,int x,int y,float h){
                     if(mat==WATER){wall[i]=1;return;}
+                    // Stone stops at the edges of open courts are below a
+                    // railing but taller than a single accessible riser.
+                    if((mat==MASON||mat==ROCK||mat==CLAD) && h-floorZ[i]>.232f && h-floorZ[i]<.35f)wall[i]=1;
                     body(i,h,h);
                 });
             }
@@ -127,6 +217,7 @@ void bake(World&w,int nTerrain){
             if(bottom<floorZ[k]+1.31f&&top>floorZ[k]+.87f)wall[k]=1;
         }
     }
+    lowBranches(w);
     // Cannot climb a vertical return or jump off the outer cheek of a stair.
     for(int y=1;y<H-1;y++)for(int x=1;x<W-1;x++){
         int i=cell(x,y);
@@ -136,13 +227,34 @@ void bake(World&w,int nTerrain){
         }
         if(x<(-766-X0)*P)continue;
         for(int j:{-1,1,W,-W}){
-            if(floorZ[i]-floorZ[i+j]>.436f)wall[i]=1;
+            const float drop=floorZ[i]-floorZ[i+j];
+            if(drop<=.256f)continue;
+            // One 33 cm sample interval can cross two short stair treads.
+            // Accept that interval only when both neighbours continue the
+            // same stair run. Isolated changes still block stepping off a ledge.
+            if(x>1&&x<W-2&&y>1&&y<H-2&&drop<.337f){
+                const float before=floorZ[i-j]-floorZ[i];
+                const float after=floorZ[i+j]-floorZ[i+2*j];
+                if(before>.064f && before<.223f && after>.064f && after<.223f)continue;
+            }
+            wall[i]=1;
         }
     }
     ofstream fo("work/walkmesh.raw",ios::binary);
     int settings[]={W,H,P,X0,Y0};fo.write((char*)settings,sizeof(settings));
     for(int i=0;i<N;i++){
-        int16_t v=int16_t(lroundf(floorZ[i]*50.f));
+        float stand=floorZ[i];
+        // A kerb cap narrower than one cell may land on a sample while the
+        // two pavements do not. Average this isolated crest over a footprint
+        // before interpolation, without rounding off stairs or long slopes.
+        if(!wall[i]&&i>=W&&i<N-W&&i%W!=0&&i%W!=W-1){
+            for(int step:{1,W}){
+                float a=floorZ[i]-floorZ[i-step],b=floorZ[i]-floorZ[i+step];
+                if(min(a,b)>.04f && max(a,b)>.19f && max(a,b)<=.256f)
+                    stand=min(stand,floorZ[i]-min(.055f,.21f*(a+b)));
+            }
+        }
+        int16_t v=int16_t(lroundf(stand*50.f));
         fo.write((char*)&v,2);
     }
     fo.write((char*)wall.data(),N);

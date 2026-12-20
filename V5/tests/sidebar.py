@@ -12,7 +12,7 @@ assert panel.YUZHONG_PT_campus.poll(ctx)
 assert hasattr(bpy.types,'YUZHONG_PT_campus')
 op=bpy.ops.yuzhong
 cfg=panel.control(sc)
-assert len(panel.camera_choices(None,ctx))==80
+assert len(panel.camera_choices(None,ctx))==114
 assert len(panel.group_choices(None,ctx))==231
 assert len(panel.chapters(None,ctx))==19
 
@@ -35,9 +35,27 @@ for group in panel.PINS:
         assert sc.camera.name.startswith('%02d · '%n)
 assert op.view(choice='cam_63')=={'FINISHED'}
 assert sc.camera['实景镜号']=='099746-07'
+frame=(sc.render.resolution_x,sc.render.resolution_y)
+assert op.view(choice='cam_114')=={'FINISHED'}
+assert sc.camera['实景镜号']=='FIELD-32' and sc.camera['建议画幅']=='4:3'
+assert frame==(sc.render.resolution_x,sc.render.resolution_y)
 assert op.season(phase=sc.camera['参考季相'])=={'FINISHED'}
 assert abs(phase()-sc.camera['参考季相'])<.001
-print('Switched 80 views, 9 pin controls and matched season',flush=True)
+lens=sc.camera.data.lens
+assert op.field_format()=={'FINISHED'}
+assert sc.camera.data.lens==lens and sc.render.resolution_y==round(.75*frame[0])
+assert op.view(number=84)=={'FINISHED'} and panel.FIELD_CROP in sc
+assert op.field_format()=={'FINISHED'} and (sc.render.resolution_x,sc.render.resolution_y)==frame
+sc.render.resolution_x=1728
+sc.render.resolution_y=1014
+assert op.field_format()=={'FINISHED'} and sc.render.resolution_y==1296
+assert op.route()=={'FINISHED'} and sc.render.resolution_y==1014 and panel.FIELD_CROP not in sc
+assert op.view(number=83)=={'FINISHED'} and op.field_format()=={'FINISHED'}
+sc.render.resolution_y=912
+assert op.view(number=63)=={'FINISHED'} and sc.render.resolution_y==912 and panel.FIELD_CROP not in sc
+sc.render.resolution_x,sc.render.resolution_y=frame
+print('Optional field output, restore and independent user edits OK',flush=True)
+print('Switched 114 views, 12 pin controls and matched season',flush=True)
 for k,_,_,j in panel.chapters(None,ctx):
     assert op.moment(choice=k)=={'FINISHED'}
     assert sc.frame_current==j and sc.camera.name==panel.FPV and cfg['航线自动换季']
@@ -60,15 +78,15 @@ for ob in sc.objects:
         expected=[float(r[k]) for k in ('东向_m','北向_m','基部高程_m')]
         assert math.dist(ob.matrix_world@vert.co,expected)<.0005
         seen[j]=ob.name
-assert len(seen)==len(rows)==29685
-for n in (1,2,132,6839,21971,29685):
+assert len(seen)==len(rows)==29695
+for n in (1,2,132,3957,6839,21971,29695):
     assert op.plant(number=n)=={'FINISHED'}
     assert ctx.mode=='EDIT_MESH' and ctx.active_object.name==seen[n]
     mesh=bmesh.from_edit_mesh(ctx.active_object.data)
     assert len([v for v in mesh.verts if v.select])==1
     assert mesh.select_history.active[mesh.verts.layers.int['PlantID']]==n
     bpy.ops.object.mode_set(mode='OBJECT')
-assert op.plant(number=29686)=={'CANCELLED'} and ctx.mode=='OBJECT'
+assert op.plant(number=29696)=={'CANCELLED'} and ctx.mode=='OBJECT'
 panel.unregister()
 panel.register()
 panel.unregister()

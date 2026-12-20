@@ -82,7 +82,7 @@ def bundle(draft=False):
     page=page.replace('/*STYLE*/',(SRC/'style.css').read_text()).replace('/*TABLE*/',js(db))
     page=page.replace('/*CODE*/',code).replace('<!--FILES-->','\n'.join(payload))
     out=OUT/'draft.html' if draft else ROOT/'模型图鉴.html'
-    tmp=OUT/(out.name+'.building')
+    tmp=out.with_suffix('.html.building')
     tmp.write_text(page,encoding='utf-8')
     tmp.replace(out)
     print(out.name,len(base),'landmarks +',len(flora),'plants /',counts,'%.2f MiB'%(out.stat().st_size/2**20))

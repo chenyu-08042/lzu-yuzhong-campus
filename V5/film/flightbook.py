@@ -54,7 +54,7 @@ def page(mode):
         d.text((x,y),z,font=f,fill=c,anchor=anchor)
     text(pad,58,'萃英山下   /   穿越航线',f0)
     text(pad,112,'兰州大学榆中校区    ·    校园中轴与南区    /    '+note,f2,grey)
-    text(xend,56,'01′36″    ·    3.25 km    ·    一镜到底',f1,ink,'rm')
+    text(xend,56,'01′36″    ·    3.31 km    ·    一镜到底',f1,ink,'rm')
     for i,label in enumerate(['盛夏','金秋','初雪','春回']):
         a=xend-(4-i)*123+18
         d.line((a,111,a+32,111),fill=colours[i],width=7)

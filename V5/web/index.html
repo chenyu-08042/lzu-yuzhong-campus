@@ -52,7 +52,9 @@
       <button id="viewBefore" aria-label="前一个机位" title="前一个机位 · [">{{right}}</button>
       <button id="viewReset" title="复原此机位 · R"><span id="viewNumber"></span>{{replay}}</button>
       <button id="viewAfter" aria-label="后一个机位" title="后一个机位 · ]">{{right}}</button>
-      <span class="line"></span><button id="viewExit" title="从这里继续飞行 · Esc">{{fly}}接管</button>
+      <span class="line"></span>
+      <button id="referenceOpen" aria-label="与本机实拍照片对照" title="与本机照片对照">{{camera}}对照</button>
+      <button id="viewExit" title="从这里继续飞行 · Esc">{{fly}}接管</button>
     </nav>
     <section id="trailPanel" class="glass" aria-label="沿线步行" hidden>
       <div class="trailHead">
@@ -60,6 +62,7 @@
         <span class="trailStat" title="相对东门高度">较东门 <b id="trailLevel"></b></span>
         <button id="trailOut" title="从这里自由行走 · Esc" aria-label="退出路线">{{close}}</button>
       </div>
+      <div id="trailStops" role="group" aria-label="沿途停下看" hidden></div>
       <div class="trailBody">
         <button id="trailPlay" type="button" aria-label="开始步行">{{play}}</button>
         <div id="trailTrace">
@@ -128,12 +131,40 @@
         <div id="mapTravel" aria-label="到达方式">
           <button id="mapInstant" aria-pressed="true">直接到达</button>
           <button id="mapWalk" aria-pressed="false" title="从当前位置沿道路步行">{{walk}}步行前往</button>
-          <button id="mapViews" aria-pressed="false" title="按实景估算的 25 个拍摄位置 · C">机位</button>
+          <button id="mapViews" aria-pressed="false" title="32 个雪后步行机位与 25 个视频机位 · C">机位</button>
         </div>
+      </div>
+      <div id="shotFilter" role="group" aria-label="按来源查看机位" hidden>
+        <button data-kind="all" aria-pressed="true">全部</button>
+        <button data-kind="field" aria-pressed="false">雪后走访 <span>32</span></button>
+        <button data-kind="clip" aria-pressed="false">视频对位 <span>25</span></button>
       </div>
       <div id="results"></div>
     </section>
   </div>
+</dialog>
+<dialog id="referenceDialog" class="panel" aria-labelledby="referenceLabel" aria-describedby="referencePrivacy">
+  <div class="panelHead">
+    <div><span id="referenceID"></span><h2 id="referenceLabel"></h2></div>
+    <button class="close" aria-label="关闭并清除照片" title="关闭并清除照片">{{close}}</button>
+  </div>
+  <div id="referencePlate">
+    <canvas id="referenceModel" aria-label="当前模型视角"></canvas>
+    <img id="referencePhoto" alt="本机实拍" draggable="false" hidden>
+    <div id="referenceRule" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="实拍与模型的分界线" hidden><i></i></div>
+    <span class="modelTag">V5 模型</span>
+    <span class="photoTag">本机实拍</span>
+  </div>
+  <div class="referenceTools">
+    <input type="file" id="referenceFile" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+    <button id="referencePick" autofocus>选择本机照片</button>
+    <div role="group" aria-label="比较方式">
+      <button id="referenceSplit" aria-pressed="true" disabled>分界线</button>
+      <button id="referenceBlend" aria-pressed="false" disabled>叠影</button>
+    </div>
+  </div>
+  <p id="referenceStatus" role="status"></p>
+  <p id="referencePrivacy">照片仅在本机显示，关闭对照后清除。</p>
 </dialog>
 <dialog id="settingsDialog" class="panel compact" aria-labelledby="optionsTitle">
   <div class="panelHead"><h2 id="optionsTitle">{{settings}}画面与操控</h2><button class="close" aria-label="关闭">{{close}}</button></div>
@@ -157,7 +188,7 @@
 <dialog id="helpDialog" class="panel compact" aria-labelledby="helpTitle">
   <div class="panelHead"><h2 id="helpTitle">{{help}}漫游操作</h2><button class="close" aria-label="关闭">{{close}}</button></div>
   <div class="helpContent">
-    <p><kbd>C</kbd> 打开实景机位，可搜楼名、机位序号或镜号。按 <kbd>[</kbd> <kbd>]</kbd> 顺序切换，<kbd>R</kbd> 复位。机位按视频估算，画面来自三维模型。开始移动即可接管飞行。</p>
+    <p><kbd>C</kbd> 打开实景机位，可搜楼名、机位序号或镜号。按 <kbd>[</kbd> <kbd>]</kbd> 顺序切换，<kbd>R</kbd> 复位。机位由实拍照片或视频估算。点「对照」可选本机照片，用分界线或叠影核对模型。接管后，雪后走访机位可继续步行，视频机位可继续飞行。</p>
     <p class="deviceNote"><b>手机和平板</b>　左下摇杆移动，在画面空白处拖动转向。双指缩放视角，飞行时用右侧箭头升降。</p>
     <p class="desktopNote"><b>鼠标拖动</b>转向，<b>滚轮</b>缩放视角。点一下地面就会自动走过去，按方向键或点别处可改变路线。</p>
     <p>地图中可选「直接到达」或「步行前往」。步行模式下搜索到唯一地点，或将鼠标停在列表中，就能查看路线、里程和高差。自动行走时可拖动看两侧，按移动键接管。教学楼前能选择台阶和坡道，到达平台后可以原路下行。步行高度以东门前铺地为零点。</p>
@@ -183,8 +214,8 @@
   <div class="aboutContent">
     <h3>兰州大学榆中校区 · 四季漫游 V5</h3>
     <p>这是校园外景的三维重构，航线为虚拟拍摄。建筑背面、尺寸、路宽、雕塑人物、树种与株位、山间步道等含艺术推定。建筑内部未建模，请勿用于实地导航。</p>
-    <p>在原有道路、地形和影像判读的基础上，对照雪景航拍、教学楼近景和秋景片中的 25 个榆中机位，结合公开校园图、学生指南与校园照片调整外观。影像参照包含 10 米级 Sentinel-2 数据，未取得新的高分辨率卫星底片。</p>
-    <p>东门花坛、闻欣堂南面球场的用途与数量、教学楼入口尺寸、校外街区和路面高差含推定。高度来自模型地表，仅供比较坡度。部分资料发表于 2026 年，拍摄年份未必相同。</p>
+    <p>在原有道路、地形和影像判读的基础上，对照雪景航拍、教学楼近景和秋景片中的 25 个榆中机位和 32 张雪后步行照片，结合公开校园图、学生指南与校园照片调整外观。影像参照包含 10 米级 Sentinel-2 数据，未取得新的高分辨率卫星底片。</p>
+    <p>实拍者确认闻欣堂西侧有一副简易羽毛球架，东侧为匹克球场。四片蓝场按底图比例试排。入口尺度、东门花坛、外围和路面高差含推定。高度来自模型地表，仅供比较坡度。部分资料发表于 2026 年，拍摄年份未必相同。</p>
     <h3>地理数据及署名</h3>
     <div id="sourceText"><!--@CREDIT@--></div>
     <p>另参考《兰大生存指南》、新生指南和校友公开相册。网页中的场景与预览图均来自三维模型。</p>

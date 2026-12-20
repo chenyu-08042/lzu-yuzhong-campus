@@ -1,3 +1,4 @@
+#include "../film/winter_road.hpp"
 // Self-contained CPU rasterizer for systems with WebGL disabled or emulated by software.
 // Compiled to one small WebAssembly module. No workers, shared buffers or network access needed.
 // Uses the very same array, atlas, camera, and season packets as the hardware renderer.
@@ -639,7 +640,11 @@ inline uint shade(Particle a,V delta,float depth){
         float fibre=dist<24?grain(int(p.x*34),int(p.y*34)):.5f;
         albedo=albedo*(V(.924f,.976f,.951f)+V(.267f,-.051f,.081f)*late+V(.092f,.087f,.055f)*spring);
         albedo*=.987f+.277f*(tex-.5f)+.235f*(part-.5f)+.054f*wave(p.x*.893f-p.y*.025f)+.191f*(fibre-.5f);
-        frost=step(.001f,.91f,frost*(1.f+1.17f*(tex-.5f)+.53f*(part-.5f)));
+        if(frost>0.f){
+            float drift=step(-.167f,.108f,.092f+.33f*(tex-.5f)+.17f*(randomMap(p.x*.339f,p.y*.339f)-.5f)+.405f*(part-.46f)+.427f*(fibre-.5f));
+            frost=step(.074f,.89f,frost*(1.f+1.38f*(tex-.5f)+.67f*(part-.5f)))*(.207f+.748f*drift);
+            albedo=mix(albedo,V(.648f,.521f,.307f),snow);
+        }
     }else if(m==23){
         float t=randomMap(.084f*p.x+.055f*p.z,.084f*p.y+.055f*p.z);
         float s=randomMap(.77f*p.x+p.z*.51f,.77f*p.y+.48f*p.z);
@@ -652,11 +657,19 @@ inline uint shade(Particle a,V delta,float depth){
         if(m==6&&albedo.x<.52f){
             float wear=randomMap(p.x*.27f,p.y*.27f);
             albedo*=.84f+.127f*wear+.152f*(grain(int(p.x*66),int(p.y*66))-.5f);
-            frost*=.197f+.119f*wear;
-        }else frost*=m==9?.69f:.37f;
+            if(frost>0.f)frost*=sweptAsphalt(p.x,p.y,wear,randomMap,step);
+        }else if(m==9){
+            bool swept=p.x>-103.f&&p.x<-77.f&&p.y>77.f&&p.y<127.f;
+            frost*=swept?.045f+.115f*randomMap(p.x*.27f,p.y*.27f):.71f;
+        }else frost*=.38f;
     }else if(m==15){
         if(dist<23.f)albedo*=albedo.x>.76f?mortar(p.x*1.4f,p.y*1.65f,.011f,.012f):mortar((p.x+p.y)*2.18f,(p.x-p.y)*2.18f,.023f,.023f);
-        frost*=.521f+.28f*randomMap(p.x*.441f,p.y*.43f);
+        if(frost>0.f){
+            float slush=step(.295f,.736f,.59f*randomMap(p.x*.46f,p.y*.46f)+.41f*randomMap(p.x*2.86f,p.y*2.86f));
+            bool west=p.x>-176.f&&p.x<-145.f&&p.y>78.f&&p.y<132.f;
+            frost*=west?.523f+.45f*slush:.115f+.738f*slush;
+            albedo*=1.f-.118f*snow*(1.f-slush);
+        }
     }else if(m==1||m==2){
         albedo*=.796f+.09f*grain(int((p.x+p.y)*.78f),int(p.z*.23f));
         frost*=.57f;
@@ -719,6 +732,7 @@ inline uint shadeMotion(Particle a,V delta){
         float band=grain(int(p.x*.167f),int(p.y*.163f));
         albedo=albedo*(V(.924f,.976f,.951f)+V(.267f,-.051f,.081f)*weights[1]+V(.092f,.087f,.055f)*weights[3]);
         albedo*=.901f+.087f*band+.102f*grain(int(p.x*3.11f),int(p.y*3.11f));
+        fade*=.695f+.28f*band;
     }else if(m==23){
         float t=grain(int(p.x*.085f),int(p.y*.085f));
         float v=sat(.354f+t*.67f-(albedo.x-albedo.y)*3.f);
@@ -726,8 +740,8 @@ inline uint shadeMotion(Particle a,V delta){
         fade=snow*sat(n.z*1.25f+t*.66f-.48f);
     }else if(m==6||m==9){
         if(m==6&&albedo.x<.52f){albedo*=.905f;fade*=.26f;}
-        else fade*=m==9?.66f:.42f;
-    }else if(m==15)fade*=.664f;
+        else fade*=m==9?((p.x>-103.f&&p.x<-77.f&&p.y>77.f&&p.y<127.f)?.103f:.71f):.38f;
+    }else if(m==15)fade*=(p.x>-176.f&&p.x<-145.f&&p.y>78.f&&p.y<132.f)?.75f:.52f;
     else if(m==1||m==2){albedo*=.76f;fade*=.54f;}
     else if(m==24)fade=0;
     else if(m==5||m==8||m==16)light+=.66f;

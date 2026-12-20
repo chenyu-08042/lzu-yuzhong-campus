@@ -10,15 +10,29 @@ sun=bpy.data.objects['太阳 · 四季角度']
 cam=sc.camera
 assert sc.render.fps==60 and sc.frame_end==5760
 meta=json.loads((root/'work/finishes/index.json').read_text(encoding='utf8'))
-assert len(bpy.data.cameras)==len(meta['cameras'])+1 and len(meta['cameras'])>=41
+assert len(bpy.data.cameras)==len(meta['cameras'])+1 and len(meta['cameras'])==114
+# Moving a visitor spawn for clearance must move its exported camera too.
+places=json.loads((root/'work/guide.json').read_text(encoding='utf8'))['places']
+fixed={int(o.name.split(' · ')[0]):o for o in sc.objects if o.type=='CAMERA' and o!=cam}
+assert len(fixed)==len(meta['cameras'])
+for i,v in enumerate(meta['cameras']):
+    m=fixed[i+1]
+    if i<54 or 'place' in v:
+        place=places[v.get('place',i)]
+        assert v['p']==place['pose'], (v['name'],'Rebuild finish after guide')
+        d=np.array(place['target'])-v['p']
+        assert np.allclose(d/np.linalg.norm(d),-np.array(v['r'])[:,2],atol=1.e-6)
+    assert np.max(np.abs(np.array(m.matrix_world)[:3,3]-v['p']))<.0002, m.name
+    assert np.max(np.abs(np.array(m.matrix_world)[:3,:3]-v['r']))<.00002, m.name
+    assert abs(m.data.lens-18/np.tan(np.radians(v['fov'])*.5))<.0001, m.name
+print('CHECKED',len(places),'stops and',len(fixed),'fixed cameras')
 matched=[v for v in meta['cameras'] if 'take' in v]
-assert len(matched)==25
+assert len(matched)==57 and sum('seconds' in v for v in matched)==25
 for v in matched:
     m=next(o for o in sc.objects if o.type=='CAMERA' and o.get('实景镜号')==v['take'])
+    if 'seconds' in v:assert abs(m['视频秒数']-v['seconds'])<.0001
+    else:assert m['建议画幅']=='4:3' and m['取景记录']==v['note'] and '视频秒数' not in m
     assert m['实景镜号'] in m.name and m['参考季相']==v['phase']
-    assert np.max(np.abs(np.array(m.matrix_world)[:3,3]-v['p']))<.0002
-    assert np.max(np.abs(np.array(m.matrix_world)[:3,:3]-v['r']))<.00002
-    assert abs(m.data.lens-18/np.tan(np.radians(v['fov'])*.5))<.0001
 assert sum(1 for im in bpy.data.images if im.packed_file)==5
 assert all(im.packed_file for im in bpy.data.images if im.source=='FILE' and im.type=='IMAGE')
 n_static=sum(len(ob.data.polygons) for ob in sc.objects if '编号' in ob)
@@ -76,6 +90,7 @@ if '--' in sys.argv:
         else:
             sc.camera=next(o for o in bpy.data.objects if o.type=='CAMERA' and o.name.startswith('%02d · '%number))
             cfg['航线自动换季']=False;cfg['手动季节']=float(at)
+        sc.render.resolution_y=sc.render.resolution_x*(12 if sc.camera.get('建议画幅')=='4:3' else 9)//16
         cfg['视口简化植物']=True;update()
         sc.render.filepath=str(folder/('cycles-%02d-%d.png'%(number,at)))
         r=bpy.ops.render.render(write_still=True)

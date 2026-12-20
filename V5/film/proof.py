@@ -68,7 +68,7 @@ def mux(clip='mux'):
     src=WORK/'mix.wav'
     out=ROOT/'previews'/(title+'.mp4')
     out.parent.mkdir(exist_ok=True)
-    temp=folder/(clip+'-mix.mp4')
+    temp=out.with_suffix('.partial.mp4')
     seek,trim=[],[]
     if clip=='snow':
         sources,extra=[],[]

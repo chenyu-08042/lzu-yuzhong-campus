@@ -20,11 +20,11 @@ places=[
 '学府大道','东门校名石','分流树岛','群雕广场','坚守·奋斗','东草坪',
 '至公楼','钟塔立面','钟面','玻璃穹顶','草坪步道','秋色初现',
 '天山堂','玻璃门厅','临窗侧倾','天贺庭院','翻过屋顶','闻欣堂',
-'南侧球场','贺兰堂','入楼连廊','中轴上空','秦岭堂','红柱入口',
+'闻欣堂两侧','贺兰堂','四格雨棚','中轴上空','秦岭堂','红柱入口',
 '南区拱廊','拱下穿梭','第二道连廊','迪生大道','博物馆前','博物馆',
 '掠过金顶','安亭大道','秋叶渐疏','雪落路面','中心广场','升旗区',
 '昆仑堂','图书馆前','昆仑堂门额','西侧山脊','萃英山','雪中校园',
-'积雪渐退','西区回暖','春回草坪','校园中轴','东区全景','萃英山下']
+'积雪渐退','中庭回暖','掠过钟塔','回望东草坪','东区全景','萃英山下']
 def frames(path,j,k):
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0',
         '-show_entries','stream=width,height,nb_frames,r_frame_rate,time_base,color_space:packet=pts,dts,duration',
@@ -82,7 +82,7 @@ def run():
     def text(x,y,s,f=main,c=ink,anchor='lm'):
         d.text((x,y),s,font=f,fill=c,anchor=anchor)
     text(pad,59,'萃英山下   /   四季穿越时间轴',big)
-    text(pad,122,'兰州大学榆中校区     ·     3.25 公里连续镜头     /     每 2 秒取一帧',main,grey)
+    text(pad,122,'兰州大学榆中校区     ·     3.31 公里连续镜头     /     每 2 秒取一帧',main,grey)
     if full:
         text(right,59,'01′36″      ·      正片 1,920 × 1,080      ·      60 fps',sub,ink,'rm')
         text(right,122,'画面取自母版    /    高度以模型局部原点为基准',main,grey,'rm')
@@ -130,7 +130,7 @@ def run():
         print('Maximum RGB MAD',worst,'lowest correlation',minimum,flush=True)
         if worst['mae']>15 or minimum['correlation']<.80:print('Review matched stills',flush=True)
     dest.parent.mkdir(exist_ok=True)
-    temp=folder/'timeline.partial'
+    temp=dest.with_suffix('.timeline.partial')
     sheet.save(temp,'JPEG',quality=93,subsampling=0,optimize=True)
     os.replace(temp,dest)
     (folder/'comparisons.json').write_text(json.dumps(meta,indent=1))

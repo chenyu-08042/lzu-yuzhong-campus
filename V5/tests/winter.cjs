@@ -28,7 +28,7 @@ async function run(){
     garden(models){original=models;Renderer.prototype.garden.call(this,models)}
   });
   await sim.grove();
-  assert.equal(sim.population,29685);
+  assert.equal(sim.population,29695);
   assert.equal(uploads.length,sim.kinds*3);
   for(const [i,[,,,colour,indices]] of original.entries()){
     const bare=[],bud=[],leaf=[];

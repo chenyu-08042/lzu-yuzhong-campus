@@ -56,6 +56,32 @@ def write_table(scene):
             a=r['samples']
             w.writerow([r['kind'],r['name'],r['length'],a[0][2],a[-1][2],r['change'],r['min'],r['max'],
                          len(a),sum(v[3] is None for v in a),r['desc']])
+# Additional stops on the dormitory walk lie between named map places.
+# Each shot stands on the same vertex shown by the profile marker.
+WAYPOINTS={
+    '隆基大道西段':(-306.3,54.21,19.89,83),
+    '老教工宿舍':(-255.3,65,19.78,79),
+    '通往闻欣堂的路口':(-127,67.62,18.1,76),
+    '闻欣堂正门平台':(-126.1,50.2,12.63,89)
+}
+
+def approach_plates(scene,ids):
+    tasks=[]
+    for r in scene['routes']:
+        for t,station in r['marks']:
+            if station in ids:continue
+            samples=r['samples']
+            east,north,z=samples[round(t*(len(samples)-1))][:3]
+            idx=len(scene['pins'])
+            ids[station]=idx
+            scene['pins'].append([station,east,north])
+            aim=WAYPOINTS[station]
+            tasks.append(' '.join(map(str,[f'work/places/p{idx:02d}.ppm',east,north,round(z+scene['gate']+1.685,4),*aim,0,2,3])))
+    if tasks:
+        prompt=WORK/'profile-views.txt'
+        prompt.write_text('\n'.join(tasks)+'\n',encoding='utf-8')
+        sp.run(['work/render','work/world.bin','600','338','5',str(prompt),'3','2'],cwd=ROOT,check=True)
+
 def build(fast=False):
     OUT.mkdir(exist_ok=True)
     if not fast:sp.run(['node','film/profiles.cjs'],cwd=ROOT,check=True)
@@ -66,6 +92,7 @@ def build(fast=False):
     # Use the same named, fixed cameras as the tour. Only the stop changes
     # along the path. These small images are not personal video evidence.
     ids={pt[0]:idx for idx,pt in enumerate(scene['pins'])}
+    approach_plates(scene,ids)
     scene['images']={}
     for r in scene['routes']:
         if r['marks']:r['plates']=[[t,ids[label]] for t,label in r['marks']]

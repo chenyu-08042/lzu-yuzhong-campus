@@ -166,6 +166,28 @@ flat in int vMat;
   in float vAO;
   out vec4 pixel;
   float spot(vec2 p){return texture(uNoise,p*.00390625).r;}
+  float sweptAsphalt(float x,float y,float wear){
+    float asphalt=.084+.125*wear;
+    float d=0., fromX=0., toX=0., halfW=4.10, base=.12;
+    if(y>46.&&y<68.&&x> -336.&&x<88.){
+        d=y-51.37-(x+336.28)*0.026182779;fromX=-336.;toX=88.;halfW=3.90;
+    }
+    else if(y> -190.&&y< -166.&&x> -110.&&x<254.){
+        d=y+177.70-(x-75.93)*(x<75.93?.02900486:.02806315);
+        fromX=-110.;toX=254.;base=.26;
+    }else if(y> -62.&&y< -44.&&x> -63.&&x<216.){
+        d=y-(x>150.?(-51.50+(x-150.)*.02303805):(-53.35+(x-73.96)*(x<73.96?.0225138:.02432930)));
+        fromX=-63.;toX=216.;base=.125;
+    }else return asphalt;
+    if(abs(d)>halfW+.45)return asphalt;
+    float v=abs(d+.20*(spot(vec2(x*.119,d*.76))-.5));
+    float tyres=1.-smoothstep(.05,.53,abs(abs(v-1.94)-.76));
+    float rough=spot(vec2(x*1.17,d*3.22));
+    float edge=smoothstep(halfW-1.25,halfW+.08,v+.37*(rough-.5));
+    float q=base+.215*(wear-.35)+.23*(rough-.5)+.709*edge-.225*tyres;
+    float fade=smoothstep(0.,5.,min(x-fromX,toX-x))*(1.-smoothstep(halfW+.04,halfW+.45,v));
+    return asphalt+fade*(clamp(q,.028,.954)-asphalt);
+  }
   float fb(vec2 p){
     return .517*spot(p)+.291*spot(p*2.31+97.2)+.192*spot(p*5.167-9.13);
   }
@@ -286,7 +308,12 @@ void main(){
       float detail=texture(uNoise,p.xy*.211).g;
       albedo*=vec3(.909,.969,.935)+vec3(.257,-.031,.105)*late+vec3(.101,.073,.038)*spring;
       albedo*=.986+.277*(light-.5)+.229*(tuft-.5)+.047*sin(p.x*.886-p.y*.022)+.286*(detail-.5);
-      albedo=mix(albedo,vec3(.915,.932,.967)*(.934+.125*tuft),(.856+.116*tuft)*smoothstep(.006,.891,frost*(1.+1.17*(light-.5)+.51*(tuft-.5))));
+      if(frost>0.){
+        float drift=smoothstep(-.167,.108,.092+.33*(light-.5)+.17*(spot(p.xy*.339)-.5)+.405*(tuft-.46)+.427*(grain-.5));
+        float depth=smoothstep(.074,.89,frost*(1.+1.38*(light-.5)+.67*(tuft-.5)))*(.207+.748*drift);
+        albedo=mix(albedo,vec3(.648,.521,.307),snow);
+        albedo=mix(albedo,vec3(.915,.932,.967)*(.934+.125*tuft),depth);
+      }
       frost=0.;
     }else if(m==23){
       float t=fb(p.xy*.092+p.z*.061);
@@ -306,14 +333,22 @@ void main(){
       if(m==6&&albedo.r<.52){
         float wear=spot(p.xy*.27);
         albedo*=.809+.16*wear+.185*(texture(uNoise,p.xy*.48).g-.5);
-        frost*=.084+.125*wear;
+        if(frost>0.)frost*=sweptAsphalt(p.x,p.y,wear);
         shine=.047+.169*frost;
-      }else frost*=m==9?.687:.384;
+      }else if(m==9){
+        bool swept=p.x>-103.&&p.x< -77.&&p.y>77.&&p.y<127.;
+        frost*=swept?.045+.115*spot(p.xy*.27):.71;
+      }else frost*=.38;
     }else if(m==15){
       float start=albedo.r;
       if(start>.76)albedo*=panel(p.xy*vec2(1.4,1.65),vec2(.011,.012),0.);
       else albedo*=panel(vec2(p.x+p.y,p.x-p.y)*2.18,vec2(.022),0.);
-      frost*=.513+.29*spot(p.xy*.441);
+      if(frost>0.){
+        float slush=smoothstep(.295,.736,.59*spot(p.xy*.46)+.41*(spot(p.xy*2.86)+.72*(grain-.5)));
+        bool west=p.x> -176.&&p.x< -145.&&p.y>78.&&p.y<132.;
+        frost*=west?.523+.45*slush:.115+.738*slush;
+        albedo*=1.-.118*snow*(1.-slush);
+      }
     }else if(m==12){
       float h=fb(surface*14.816);
       albedo=mix(albedo,vec3(.21,.351,.291),smoothstep(.452,.832,h)*.593);

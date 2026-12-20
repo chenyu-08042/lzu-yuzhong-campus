@@ -193,7 +193,7 @@ PROFILES = {
                        (76,-235,13.12),(76,-210,12.94),(76,-178,12.74)]),
     346694253: (.004, [(69,62,10.02),(70,21,9.94),(71,-3,10.15)]),
     346694254: (-.004, [(-4,-15,11.11),(23,-14,10.90),(51,-13,10.27),(62,-13,10.15)]),
-    346694255: (.004, [(99,-3,10.65),(80,-12,10.15)]),
+    346694255: (.004, [(93,-13,10.45),(80,-12,10.15)]),
     464554901: (-.004, [(-516,-133,23.42),(-489,-132,21.84)]),
     1217613684: (.009, [(158,-516,16.29),(236,-515,15.46),(235,-505,15.37),(157,-505,16.16),(158,-516,16.29)]),
     '研究生公寓北路': (-.010, [(308,-423,13.98),(309,-434,14.37),(313,-438,14.49),
@@ -324,6 +324,10 @@ PADS = [
     ('秦岭堂阶前',143,-219,232,-181.4,11.95,12),
     ('陇山堂阶前',-63,-197,-8,-187.5,13.89,10),
     ('闻欣堂',-151,64,-102,129,11.47,23),
+    # Contiguous slabs at the auditorium datum. Leave the verges free to
+    # fall away into the surrounding streets. Only the decks are level.
+    ('西侧简易羽网',-175,64,-142,133.5,11.47,10),
+    ('东侧匹克球场',-110,74.8,-78,138,11.47,9),
     ('宏远楼',434,-284,670,-202,10.19,20),
     ('学术交流中心',304,-3,391,45,9.12,18),
     ('体育馆及车位',254,82,320,138,7.98,19),
@@ -370,7 +374,7 @@ def _axis(marks, step):
 def grids():
     # Extra sampling is local to built ground and the near western slope.
     # A fractional tick never depends on floating point arange termination.
-    x_edges = [-480.,-473.4,-475.,-476.,-427.,-422.,-393.,-389.,-379.,-343.,-335.,-340.,-139.,-134.,-72.,-64.,67.,81.,295.,300.,-801., 886., *WALL_X, *[p[i] for p in SPORTS+PADS for i in (1,3)]]
+    x_edges = [155.,158.8,162.9,166.7,171.1,175.6,179.9,-480.,-473.4,-475.,-476.,-427.,-422.,-393.,-389.,-379.,-343.,-335.,-340.,-139.,-134.,-72.,-64.,67.,81.,295.,300.,-801., 886., *WALL_X, *[p[i] for p in SPORTS+PADS for i in (1,3)]]
     y_edges = [-509.,-502.,-430.,-426.,217.,245.5,57.,61.,145.,159.,244.,278.,283.,-186.4,-180.,-176.,-171.,-74.,-59.,-56.,-53.,-48.,-553., 552., *WALL_Y, *[p[i] for p in SPORTS+PADS for i in (2,4)]]
     xs = np.r_[np.arange(-4560.,-1870.,82.),np.arange(-1870.,-1370.,26.),
                np.arange(-1370.,-804.,4.6),_axis(x_edges, 8.),np.arange(897.,1036.,13.),
@@ -489,11 +493,19 @@ def _landforms(X, Y, terrain, roads, corridor):
     hard = {'东门','迎宾岛','群雕','至公楼','中心广场','北庭','下平台','昆仑堂阶前',
             '天山堂阶前','贺兰堂阶前','秦岭堂阶前','陇山堂阶前','闻欣堂','紫芝苑','游泳馆',
             '学24','学25','学26','学27','学28','学29','学30','学31'}
+    hard.update({'西侧简易羽网','东侧匹克球场'})
     hard.update({'南区组团','研究生公寓西一','研究生公寓西二','研究生公寓东一','研究生公寓东二'})
     for name,x0,y0,x1,y1,level,_ in SPORTS+PADS:
         k = patch(x0,y0,x1,y1,0.)
         a = 1. if name in hard or any(name==s[0] for s in SPORTS) else 1.-smooth((corridor[k]-.65)/.35)
         z[k] += (level-z[k])*a
+    # The solar light and low swell seen to its east in the student walk
+    # (FIELD-22/23). An asymmetric crest wholly inside the lawn, clear of
+    # the path, road, and building platforms. Amplitude is an estimate.
+    k=patch(151.,-133.,188.,-94.,0.)
+    u,v=X[k]-167.1,Y[k]+113.4
+    q=((u+.21*v)/np.where(u>0,15.1,12.4))**2+(v/15.95)**2
+    z[k]+=1.06*smooth(1.-q)
     # Continue the old court entrance across the narrow turf strip to
     # Boya Road, avoiding the sharp lip of the hard athletic platform.
     k=patch(-76.,-1.,-71.,9.,7.)

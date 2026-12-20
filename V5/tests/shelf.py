@@ -49,9 +49,12 @@ def exercise(browser):
     if 'profiles' not in sys.argv:
         visit(DEST/BASENAME)
         arts=p.locator('#direct a').evaluate_all('aa=>aa.map(a=>a.href)')
-        assert len(arts)==9 and [file_for(u) for u in arts if u.endswith('.mp4')]==[DEST/movie]
+        assert len(arts)==10 and [file_for(u) for u in arts if u.endswith('.mp4')]==[DEST/movie]
         assert all(file_for(u).is_file() for u in arts)
-        print('9 shelf links resolved under the encoded directory',flush=True)
+        visit(GALLERY/'闻欣堂比例图.html')
+        p.locator('[data-map="east"]').click()
+        assert p.locator('[data-part="envelope"]').count()==4
+        print('10 shelf links resolved under the encoded directory',flush=True)
     visit(GALLERY/'地形与步行剖面.html')
     p.wait_for_function('typeof route!=="undefined" && layers.guide.naturalWidth>0')
     jump=p.locator('#stand').evaluate('a=>a.href')

@@ -1,5 +1,5 @@
 ﻿萃英山下 · 兰州大学榆中校区四季外景 V5
-基于公开资料和委托方提供的视频所作的三维外景重构。建筑背面、道路坡度、闻欣堂南侧球场及校外环境含推定。不能用作实地导航或测绘。
+基于公开资料和委托方提供的实拍照片、现场说明及视频所作的三维外景重构。建筑背面、道路坡度、闻欣堂东侧匹克球场的片数和布局及校外环境含推定。不能用作实地导航或测绘。
 
 建筑与道路底图：© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright
 Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.

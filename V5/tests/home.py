@@ -58,6 +58,12 @@ with sync_playwright() as pw:
         page.get_by_role('button',name=t+'天').click()
         page.wait_for_function('(t)=>panorama.complete&&panorama.naturalWidth>=864&&panorama.alt.startsWith(t)',arg=t)
         assert page.locator('#free').get_attribute('href').endswith('#season='+str('夏秋冬春'.index(t)))
+    assert page.locator('#shot option').count()==32
+    assert page.locator('#shot').input_value()=='FIELD-04'
+    page.locator('#nextShot').click()
+    assert page.locator('#shot').input_value()=='FIELD-05'
+    page.locator('#prevShot').click()
+    page.locator('#filmShots').click()
     assert page.locator('#shot option').count()==25
     urls=page.eval_on_selector_all('a','xs=>xs.map(x=>x.href)')
     if not draft:
@@ -73,15 +79,28 @@ with sync_playwright() as pw:
     page.locator('#locate').click()
     assert page.locator('#locate').get_attribute('aria-expanded')=='true'
     page.locator('#locate').click()
-    for item in page.locator('#shot option').all():
-        key=item.get_attribute('value')
-        page.locator('#shot').select_option(value=key)
-        page.wait_for_function('shotPreview.complete && shotPreview.naturalWidth>=960')
-        assert page.locator('#goShot').get_attribute('href')=='榆中漫游.html#view='+key
-        assert page.evaluate('''()=>{const dot=document.querySelector('#cameraCone circle'),x=+dot.getAttribute('cx'),y=+dot.getAttribute('cy');
-            return x>0&&x<spot.clientWidth&&y>0&&y<spot.clientHeight}''')
+    import csv
+    slots={r['镜号']:int(r['序号']) for r in csv.DictReader((root/'data/机位.csv').read_text(encoding='utf-8-sig').splitlines()) if r['镜号']}
+    checked=set()
+    for source,count in [('filmShots',25),('walkShots',32)]:
+        page.locator('#'+source).click()
+        assert page.locator('#shot option').count()==count
+        for item in page.locator('#shot option').all():
+            key=item.get_attribute('value')
+            assert int(item.inner_text().split()[0])==slots[key],key
+            page.locator('#shot').select_option(value=key)
+            page.wait_for_function('shotPreview.complete && shotPreview.naturalWidth>=960')
+            if source=='walkShots':assert page.evaluate('shotPreview.naturalWidth*3===shotPreview.naturalHeight*4')
+            assert page.locator('#goShot').get_attribute('href')=='榆中漫游.html#view='+key
+            assert page.evaluate('''()=>{const dot=document.querySelector('#cameraCone circle'),x=+dot.getAttribute('cx'),y=+dot.getAttribute('cy');
+                return x>0&&x<spot.clientWidth&&y>0&&y<spot.clientHeight}''')
+            checked.add(key)
+    assert checked==set(slots)
+    assert page.locator('#juyuan').get_attribute('href')=='榆中漫游.html#trail=juyuan,0'
+    for key in ['#trail=winter,0','闻欣堂比例图.html','穿越航线.jpg','正片时间轴.jpg']:
+        assert page.locator('a[href$="'+key+'"]').count()==1
     assert not seen and not errors,(seen,errors)
-    print('25 camera links, orientations and thumbnails OK.',flush=True)
+    print('57 camera links, orientations and thumbnails OK.',flush=True)
     print('Home page 320–1440, four scene changes and local links OK.',flush=True)
     if is_bundle:
         page.set_viewport_size({'width':1366,'height':768})

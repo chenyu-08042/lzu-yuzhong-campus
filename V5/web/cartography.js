@@ -21,6 +21,11 @@ class CampusMap{
     $('mapInstant').onclick=()=>this.travelMode(false);
     $('mapWalk').onclick=()=>this.travelMode(true);
     $('mapViews').onclick=()=>this.travelMode(false,true);
+    $('shotFilter').onclick=e=>{
+      const which=e.target.closest('button')?.dataset.kind;
+      if(!which)return;
+      this.filterShots(which);this.filter();this.list.scrollTop=0;
+    };
     $('query').oninput=()=>this.filter();
     $('query').onkeydown=e=>{
       if(e.key==='Enter'&&!e.isComposing&&this.track.length)this.arrive(this.track[0]);
@@ -71,12 +76,18 @@ class CampusMap{
   }
   minimum(){return Math.min(this.canvas.clientWidth/3180,this.canvas.clientHeight/1180);}
   get entries(){return this.lenses?this.guide.views:this.places;}
+  filterShots(type){
+    this.shotKind=type;
+    for(const b of $('shotFilter').children)b.setAttribute('aria-pressed',String(b.dataset.kind===type));
+  }
   travelMode(walking,lenses=false){
     this.dropPlan();this.walking=walking;this.lenses=lenses;
     $('mapWalk').setAttribute('aria-pressed',String(walking));
     $('mapInstant').setAttribute('aria-pressed',String(!walking&&!lenses));
     $('mapViews').setAttribute('aria-pressed',String(lenses));
-    $('query').placeholder=lenses?'搜楼名或镜号，如 099746-07':'搜索地点，如「昆仑堂」';
+    $('shotFilter').hidden=!lenses;
+    this.filterShots('all');
+    $('query').placeholder=lenses?'搜「雪后」、楼名或镜号':'搜索地点，如「昆仑堂」';
     this.filter();this.list.scrollTop=0;
   }
   open(){
@@ -177,7 +188,10 @@ class CampusMap{
     this.dropPlan();
     const clean=text=>text.trim().toLowerCase().replace(/[·・\s]/g,'');
     const q=clean($('query').value);
-    this.track=this.entries.map((s,i)=>!(s.fly&&this.walking)&&clean(s.name+s.alias).includes(q)?i:-1).filter(i=>i>=0);
+    this.track=this.entries.map((s,i)=>{
+      if(this.lenses&&this.shotKind!=='all'&&Boolean(s.field)!==(this.shotKind==='field'))return -1;
+      return !(s.fly&&this.walking)&&clean(s.name+s.alias).includes(q)?i:-1;
+    }).filter(i=>i>=0);
     // On touch screens, an exact search such as 东门 should give a route
     // even when aliases of other places also include that word.
     this.preferred=this.track.length===1?this.track[0]:-1;
@@ -191,7 +205,7 @@ class CampusMap{
     this.list.replaceChildren();
     $('placeCount').textContent=this.track.length+(this.lenses?' 个机位':' 处地点');
     if(!this.track.length){
-      const p=document.createElement('p');p.textContent=this.lenses?'只收录榆中校区的 25 个拟合机位。试试「东门」或「173139」。':this.walking?'没有匹配的步行地点。切到「直接到达」可以查看空中视角。':'没有找到这个地点。试试「食堂」或「山」。';this.list.append(p);
+      const p=document.createElement('p');p.textContent=this.lenses?'试试搜「雪后」「东门」或「173139」。':this.walking?'没有匹配的步行地点。切到「直接到达」可以查看空中视角。':'没有找到这个地点。试试「食堂」或「山」。';this.list.append(p);
     }
     for(const i of this.track){
       const s=this.entries[i],a=document.createElement('button');
@@ -200,9 +214,9 @@ class CampusMap{
       const far=d>999?(d/1000).toFixed(1)+' 公里':d+' 米';
       a.innerHTML=`<img alt="" loading="lazy" src="${s.image}"><span class="listCopy"><strong>${s.name}</strong><small>${this.walking?'直线距离':s.fly?'空中视角':'地面视角'} · ${d<3?'当前位置':far}</small></span>${icon('right')}`;
       if(s.take){
-        a.dataset.take=s.take;
+        a.dataset.take=s.take;if(s.field)a.classList.add("fieldShot");
         a.querySelector('strong').textContent=s.name;
-        a.querySelector('small').textContent=s.slot+' 号  ·  '+s.take;
+        a.querySelector('small').textContent=s.field?'雪后 '+s.take.slice(-2)+'  ·  步行机位 '+s.slot:s.slot+' 号  ·  '+s.take;
       }
       a.onclick=()=>this.arrive(i);
       a.onmouseenter=a.onfocus=()=>{this.active=i;this.draw();};

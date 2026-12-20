@@ -40,7 +40,7 @@ def pack(name,entries,folder):
     assert (folder/(name+'.zip')).stat().st_size<LIMIT,name
 
 def core():
-    entries=b.inputs(False,False)|b.from_paths([b.BLEND,ROOT/'previews/校园导览.jpg',ROOT/'previews/九处实机检查.jpg'])
+    entries=b.inputs(False,False)|b.from_paths([b.BLEND,ROOT/'previews/校园导览.jpg',ROOT/'previews/九处实机检查.jpg',ROOT/'previews/雪后走访.jpg'])
     entries.update({'编译说明.md':ROOT/'BUILD.md','先读我.txt':ROOT/'使用说明.txt'})
     pack(ENGINEERING,entries,MODELS)
     other={p:file for p,file in b.inputs().items() if p not in entries}
@@ -49,6 +49,7 @@ def core():
     pack(EXTRA,other,SUPPORT)
     copy(b.TOUR,DEST)
     copy(b.PREVIEW/'实景补拍手册.html',GALLERY)
+    copy(b.PREVIEW/'闻欣堂比例图.html',GALLERY)
     copy(ROOT/'模型图鉴.html',MODELS)
     copy(b.PREVIEW/'地形与步行剖面.html',GALLERY)
     for src in ['东门依据.md','教学楼依据.md','视频辨位.md','地形设计.md','核验记录.md']:
@@ -183,6 +184,8 @@ def seal(project,source):
 
 进入校园
   完整下载时，先解压网盘自动添加的外层 ZIP，保持 01 至 04 文件夹的名字和位置。打开「{BASENAME}」。
+  漫游中按 C 查看 32 个雪后走访机位和 25 个视频对位机位。按 J 选择「出菊园，沿隆基大道到闻欣堂」，
+  顺着道路走到礼堂正门。02 中的「闻欣堂比例图.html」可放大、量距和按 A3 原尺寸打印。
   单独游玩只需「榆中漫游.html」。在浏览器中打开，拖动转头，WASD 移动，M 看地图，J 沿线步行，T 跟随航线，数字 1 至 4 选择春夏秋冬。
 
 观看正片
@@ -193,7 +196,7 @@ def seal(project,source):
   01 里的「{ENGINEERING}.zip」包含 V5/assets/萃英山下-四季.blend、建模源码、场景表、编译说明和可选的 Blender 榆中侧栏。
   使用 Blender 4.3.2 打开后，请另存手工修改的副本。单独的四季 GLB 包可按需要选一季解压。「模型图鉴.html」可旋转观察、选择与导出部件。
   02 收录四季画册、4K 原图、航线、步行剖面与补拍说明。03 专门存放版本对照，旧版完整工程保留在原来的 V4 存档。04 存放还原输入、配乐与校验表。
-  本项目是三维外景艺术重构。闻欣堂南侧的 24 片羽毛球场为暂定排布，实际用途、片数和色彩待现场确认。模型地形、台阶和树种布点含推定。请勿用作实地导航、测量或真实飞行依据。
+  本项目是三维外景艺术重构。闻欣堂西侧为一副简易羽网，东侧蓝色匹克球场的片数与方向按底图推算。模型地形、台阶和树种布点含推定。请勿用作实地导航、测量或真实飞行依据。
 
 还原完整 ZIP
   打开根目录的「{BASENAME}」，在页面下方选「完整工程」，导入整个文件夹，或分批添加清单中的 {len(project['inputs'])} 份文件。请保留每份 ZIP 原样。显示已校验后保存完整包，解压双击「打开校园.html」。

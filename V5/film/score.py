@@ -269,6 +269,9 @@ def surroundings():
     clocktone(sfx,at(9)+.064,66,.0168,-.346)
     clocktone(sfx,at(10)+.002,62,.0155,-.571)
     clocktone(sfx,at(38)+.08,64,.0068,.427)
+    # On the reverse spring pass the tower reappears to camera right.
+    # Resolve the three notes from the first flight on a low D as we climb past.
+    clocktone(sfx,at(44,1.64),62,.0138,.316)
     sfx+=.385*room(sfx,3.2,.035)
     x=air+.9*sfx
     save(STEMS/'air.wav',report(x,'wind and birds'))

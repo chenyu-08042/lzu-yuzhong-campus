@@ -60,9 +60,9 @@ def run():
     guide, flight, buffers = scene
     raw = dev.standalone(*scene)
     assert raw == dev.PAGE.read_bytes(), 'Run dev.py --export after editing the browser code'
-    assert len(guide['places']) == 54 and flight['hz'] == 20
+    assert len(guide['places']) == 56 and flight['hz'] == 20
     routes = guide['itineraries']
-    assert len({r['id'] for r in routes}) == len(routes) == 42
+    assert len({r['id'] for r in routes}) == len(routes) == 47
     assert all(len(r['line']) > 1 for r in routes)
     with tempfile.TemporaryDirectory() as folder:
         sandbox = Path(folder)

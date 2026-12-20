@@ -77,6 +77,9 @@ def street_geometry():
   if k!='highway' or i in skip:continue
   if t in ('motorway','primary','trunk'): continue
   basis='OSM'
+  if i==346694255:
+   # Tie in to the actual open west passage, clear of the Tianshan facade.
+   p=[(93.,-13.),p[-1]]
   if i==231922313:
    p=[p[0],(-389.7,-279.2),(-390.1,-351.1),(-384.76,-383.92)]
    basis='OSM / adjusted at residence fronts'
@@ -107,7 +110,8 @@ def street_geometry():
   if i in mains:
    add('main',n or '',[i],mains[i],p,'OSM+WINTER' if i in (346706572,1426248343,1426248344) else 'OSM',3.75)
   elif t in ('footway','steps','cycleway','pedestrian','path','track'):
-   add('walk',n or '',[i],8.35 if i==231918812 else 2.95,p)
+   add('walk',n or '',[i],8.35 if i==231918812 else 2.95,p,
+       'OSM / teaching block passage' if i==346694255 else basis)
   elif t=='tertiary':
    add('outer',n or '',[i],13.,p)
   else:
@@ -181,7 +185,13 @@ def build(m):
  walks=unary_union([bands({'walk'}),rect(617.91,89.,620.29,94.),rect(625.19,89.,630.81,97.50)])
  if any(r['name']=='南侧连接' for r in rec):
   walks=walks.union(rect(353.94,-368.5,360.06,-357.08))
- plaza=shape(unary_union([walks,disk,axis,apron,centre5.side_courts(),west,sign,gate,rect(411,-143.7,425.16,-75.88)]),.88)
+ # The polygon opposite the hall remains a muted hardstanding. Its
+ # perimeter and links survive in the plan; the use of the space is open.
+ from field_streets import aprons as observed_edges
+ from faculty_lane import aprons as faculty_walks
+ from wenxin import former_pitch
+ hardstand,access=former_pitch()
+ plaza=shape(unary_union([observed_edges(),faculty_walks(),hardstand,access,walks,disk,axis,apron,centre5.side_courts(),west,sign,gate,rect(411,-143.7,425.16,-75.88)]),.88)
  wp=shape(unary_union([core,plaza]).difference(rp))
  # The continuation beyond each crop line has its own mesh. Do not close
  # these junctions with a transverse kerb or a semicircular slab of paving.
@@ -200,14 +210,17 @@ def build(m):
  # The pedestrian approach remains silver limestone alongside darker asphalt.
  entry=rect(625,-162,800,-47)
  m.group('01 · 车行道 / joined asphalt')
- pave(m,rp.difference(entry),.0,FILL)
+ from winter_road import subdivide
+ from paving5 import pave as drape
+ drape(m,rp.difference(entry),.0,FILL,split=lambda parts:subdivide(parts,rec))
  pave(m,rp.intersection(entry),.0,'454c52')
  m.group('01a · 铺装 / pedestrian courts')
  level=wp.difference(cut).difference(centre5.FOOTPRINT).difference(centre5.CHECKER).difference(OPENINGS)
  pave(m,level.intersection(TRACK_ENDS),approach_height,STONE)
  level=level.difference(TRACK_ENDS)
  pale=level.difference(entry)
- pave(m,pale.intersection(plaza).difference(disk),.114,STONE)
+ pave(m,pale.intersection(plaza).difference(disk).difference(hardstand),.114,STONE)
+ pave(m,pale.intersection(hardstand),.114,'aaa18b')
  pave(m,pale.intersection(disk),.114,'c9c6bf')
  pave(m,pale.difference(plaza),.114,'bd9184')
  pave(m,level.intersection(entry),.114,'c4bfb4')

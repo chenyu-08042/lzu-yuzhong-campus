@@ -103,8 +103,6 @@ def athletics(m):
     m.col(xx,yy,z(xx,yy),.074,3.5,'485f4f',5,m=METAL)
    m.beam((xx,low,z(xx,low)+3.5),(xx,high,z(xx,high)+3.5),.078,'485f4f',4,METAL)
  ob.extend(east_grounds(m))
- m.group('03 · 简易足球场')
- ob.append(rect(-172,-14,-78,44));m.roof(ob[-1],sl(.025),'b59966',SPORT)
- paint(court(-125,15,90,52),.19);paint([(-125,-11),(-125,41)])
- p=ring(-125,15,7,7);paint(p+[p[0]])
+ # Historic pitch retained only as a footprint and planting exclusion.
+ ob.append(rect(-172,-14,-78,44))
  return unary_union(ob)

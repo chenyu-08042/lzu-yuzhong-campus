@@ -370,7 +370,7 @@ function sheet(){
     label(c,left+(end-left)*i,below+274,num(i*r.length,1)+' m',21,i===0?'left':i===1?'right':'center',dim,null);
   }
   line(c,[[side,below+305],[right,below+305]],'#b0bfb3',2);
-  type(side,below+344,'模型水平投影　/　高程图纵轴单独缩放　/　'+(r.plan==='courts'?'球场用途与片数为试排，待实景核实':'局部构造与高度含推定，不能用作现场测量'),21,dim);
+  type(side,below+344,'模型水平投影　/　高程图纵轴单独缩放　/　'+(r.plan==='courts'?'西侧一副简易羽网，东侧匹克球场片数为推定':'局部构造与高度含推定，不能用作现场测量'),21,dim);
   type(right,below+344,'模型坐标  E '+num(station[0],2)+'　N '+num(station[1],2)+' m',21,dim,true);
   type(side,below+379,'© OpenStreetMap contributors　/　Copernicus DEM　/　Contains modified Copernicus Sentinel data 2026',18,dim);
   return page;

@@ -376,7 +376,10 @@ def cameras():
         ob.rotation_quaternion=Matrix(entry['r']).to_quaternion()
         if 'take' in entry:
             ob['实景镜号']=entry['take']
-            ob['视频秒数']=entry['seconds']
+            if 'seconds' in entry:ob['视频秒数']=entry['seconds']
+            else:
+                ob['建议画幅']='4:3'
+                ob['取景记录']=entry['note']
             ob['参考季相']=entry['phase']
             ob['估算方位角']=entry['bearing']
             ob['估算下俯角']=entry['down']
@@ -410,6 +413,8 @@ Blender 4.3.2 / Cycles     米制     东 X、北 Y、高程 Z
 03   镜头与输出
 小键盘 0 进入穿越机。16 号集合有 {len(index["cameras"])} 个固定机位，选中后按 Ctrl 加小键盘 0 切换。
 名称含「对位」的 25 台相机按视频估算。自定义属性里有镜号、秒数、方位和季相。
+编号 83 至 114 的 FIELD 相机依照雪后走访顺序设置。建议切换到冬季并用 4∶3 画幅查看。
+切换相机时不会改动影片输出尺寸。
 镜号末尾从 00 起算。季相数值 0 到 3 依次为夏、秋、冬、春，过渡期为小数。
 切换固定机位不会自动改季节。机位为模型相对位置，不能作为实地拍摄坐标使用。
 F12 出图。渲染动画写入相对目录 frames。更换目录前请确认磁盘空间。

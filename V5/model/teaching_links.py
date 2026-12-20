@@ -27,36 +27,18 @@ def gate(m):
     cx,cy = FRONT
     base = z(cx,cy)+.114
     half = DEPTH
-    n = 52
+    from qin_detail import brick_arch, glazed_bays, arch_cheeks
     F = Face(m,cx,cy,base,pi)
-    p = F.xyz
-    for i in range(n):
-        a = CLEAR*(2.*i/n-1.)
-        b = CLEAR*(2.*(i+1)/n-1.)
-        u,v = arch(a),arch(b)
-        # Real soffit depth, with a warm, recessed border at the spring line.
-        m.quad(p(a,-half,u),p(b,-half,v),p(b,half,v),p(a,half,u),
-               tone('805142',.965+.014*(i%4)),BRICK)
-        for s in (-1.,1.):
-            d = half*s
-            l,r = (a,b) if s>0 else (b,a)
-            m.quad(p(l,d,arch(l)),p(r,d,arch(r)),
-                   p(r,d,DECK),p(l,d,DECK),BRICK_RED,BRICK)
-            edge = d+.112*s
-            m.quad(p(l,edge,arch(l)),p(r,edge,arch(r)),
-                   p(r,edge,arch(r,True)),p(l,edge,arch(l,True)),
-                   tone('c3785c',.953+.026*(i%4)),BRICK)
-            m.quad(p(l,d,arch(l)),p(r,d,arch(r)),
-                   p(r,edge,arch(r)),p(l,edge,arch(l)),'9a5945',BRICK)
-            m.quad(p(l,edge,arch(l,True)),p(r,edge,arch(r,True)),
-                   p(r,d,arch(r,True)),p(l,d,arch(l,True)),'cc8b6b',BRICK)
-    solid = []
+    brick_arch(F,CLEAR,half,WING,arch,DECK)
+    solid = glazed_bays(F,DECK)
+    arch_cheeks(F,half)
     for s in (-1.,1.):
         x = s*.5*(CLEAR+WING)
-        F.block(x,.0,-2.5,WING-CLEAR,2.*half,DECK+2.5,BRICK_RED,BRICK)
+        # The stepped forward return is part of the screen. Keep the support
+        # behind the running bond instead of blocking its outermost apertures.
+        F.block(x,-.412,-2.5,WING-CLEAR,2.*half-.824,DECK+2.5,'a54b40',BRICK)
         X = cx-x
         solid.append(rect(X-(WING-CLEAR)*.5,cy-half,X+(WING-CLEAR)*.5,cy+half))
-        F.block(x,half+.041,-.812,WING-CLEAR+.064,.093,1.31,'915041',BRICK)
     F.block(0.,.0,DECK-.093,2.*WING,half*2.,.179,'9c5145',BRICK,cap='beb5a4')
     # Upper, set-back strip of glazing. The street can be seen beneath the arch.
     F.block(0.,-.364,DECK+.085,27.371,8.169,2.679,'616e72',METAL)
@@ -169,25 +151,20 @@ def links(m):
 def gate_details(m):
     x,y = FRONT
     base = z(x,y)+.114
+    from qin_detail import covered_trusses
     for s in (-1.,1.):
         F = Face(m,x,y,base,pi if s>0 else 0.)
         C = 3.72 if s>0 else 4.448
-        curtain(F,.0,C+.034,DECK+.164,27.296,2.481,12,2,'466775',83+int(s))
-        for i in range(7):
-            F.block((i-3)*4.54,C+.111,DECK+.098,.114,.183,2.664,'c4beb2',METAL)
-        F.block(0.,C+.099,DECK+.044,27.413,.184,.165,'afa999',METAL)
-        for k in (-1.,1.):
-            sconce(F,k*17.306,DEPTH+.055,3.636)
-        for i in range(13):
-            u = (i-6)*2.38
-            F.plate(u,DEPTH+.024,DECK-.383,2.213,.028,'874433',BRICK)
+        curtain(F,.0,C+.034,DECK+.164,27.296,2.481,18,1,'526f7b',83+int(s))
+        for i in range(19):
+            F.block((i-9)*1.515,C+.111,DECK+.098,.081,.161,2.664,'46565d',METAL)
+        for h in (.12,1.994,2.681):
+            F.block(0.,C+.099,DECK+h,27.413,.184,.083,'526063',METAL)
+        if s<0:
+            for k in (-1.,1.):
+                sconce(F,k*17.306,DEPTH+.055,3.636)
     F = Face(m,x,y,base,pi)
-    for u in (-10.,-5.,.0,5.,10.):
-        h = arch(u)
-        for d in (-3.48,.0,3.48):
-            F.beam((u,d,h+.054),(u,d,h-.357),.036,'6a6861',5)
-            F.block(u,d,h-.401,1.251,.42,.137,'686560',METAL)
-            F.block(u,d,h-.424,1.144,.302,.038,'fff0c8',LIGHT)
+    covered_trusses(F,DECK)
     for X in (50.543,99.734):
         for d in (-4.28,1.227,4.219):
             m.box(X,y+d,base+7.864,9.416,.315,.377,'bc7555',m=BRICK)

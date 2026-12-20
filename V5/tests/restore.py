@@ -32,10 +32,17 @@ with sync_playwright() as pw:
     assert page.evaluate('window.isSecureContext && !!crypto.subtle')
     if key=='all':
         paths=page.locator('#direct a').evaluate_all('links=>links.map(a=>a.getAttribute("href"))')
-        assert len(paths)==9 and sum(p.endswith('.mp4') for p in paths)==1
+        expected={
+            '榆中漫游.html','萃英山下-四季篇章-1080p60.mp4',
+            '01 模型与源码/榆中校区_三维模型与展示工程.zip','01 模型与源码/模型图鉴.html',
+            '02 校景画册与导览/影片漫游.html','02 校景画册与导览/四季画册.html',
+            '02 校景画册与导览/地形与步行剖面.html','02 校景画册与导览/闻欣堂比例图.html',
+            '02 校景画册与导览/实景补拍手册.html','03 版本对照/V4与V5同机位.html',
+        }
+        assert set(paths)==expected and len(paths)==len(expected),(paths,expected)
         for p in paths:assert (DEST/p).is_file(),p
         assert len(list(DEST.rglob('*.mp4')))==1
-        print('Verified all 9 direct links and the single MP4.',flush=True)
+        print('Verified all',len(paths),'direct links and the single MP4.',flush=True)
     if key=='all':
         for width in (320,390,768,893,1480):
             page.set_viewport_size(dict(width=width,height=860))

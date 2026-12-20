@@ -26,7 +26,8 @@ def contents(folder):
 def archive(name,entries,dest=ROOT):
     root=name.removesuffix('.zip')+'/'
     out=dest/(name if name.endswith('.zip') else name+'.zip')
-    tmp=WORK/(out.name+'.partial')
+    # Publish atomically even when work/ is on a separate render volume.
+    tmp=out.with_suffix('.zip.partial')
     entries={k:v for k,v in sorted(entries.items())}
     hashes={}
     assert all('\\' not in rel and '\n' not in rel and ':' not in rel for rel in entries)
@@ -44,7 +45,7 @@ def archive(name,entries,dest=ROOT):
             # This lets the offline Drive assembly step copy their slices, even on a phone.
             if name in (SOURCE,FULL) and rel in {'V5/模型图鉴.html','V5/榆中漫游.html',
                     'V5/previews/V4与V5同机位.html','V5/previews/四季画册.html','V5/影片漫游.html',
-                    'V5/previews/地形与步行剖面.html','V5/previews/实景补拍手册.html'}:
+                    'V5/previews/地形与步行剖面.html','V5/previews/实景补拍手册.html','V5/previews/闻欣堂比例图.html'}:
                 flat=True
             z.write(file,root+rel,compress_type=zipfile.ZIP_STORED if flat else zipfile.ZIP_DEFLATED)
             hashes[rel]=sha(file)
@@ -107,7 +108,7 @@ def site():
     sp.run([sys.executable,'tests/static.py',str(folder)],cwd=ROOT,check=True)
     files=contents(folder)
     assert len(files)==8
-    tmp=WORK/'site-partial.zip'
+    tmp=ROOT/'静态网页.zip.partial'
     with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for f in files:z.write(f,f.name)
     with zipfile.ZipFile(tmp,'r') as z:
@@ -123,7 +124,7 @@ def paired_files():
     plate=contents(PREVIEW/'同机位对照图')
     pairs=contents(PREVIEW/'V4-V5')
     assert len(plate)==11 and len([p for p in pairs if p.suffix=='.jpg'])==72
-    return plate+pairs+[PREVIEW/'V4与V5同机位.html',PREVIEW/'步行剖面表.csv',PREVIEW/'地形与步行剖面.html',PREVIEW/'入口剖面.jpg',PREVIEW/'实景补拍手册.html']
+    return plate+pairs+[PREVIEW/'V4与V5同机位.html',PREVIEW/'步行剖面表.csv',PREVIEW/'地形与步行剖面.html',PREVIEW/'入口剖面.jpg',PREVIEW/'实景补拍手册.html',PREVIEW/'闻欣堂比例图.html']
 def gallery():
     files=from_paths(attribution()+plate_files()+[PREVIEW/'乔木四季图鉴.jpg'])
     files['先读我.txt']=ROOT/'gallery/说明.txt'
@@ -149,7 +150,7 @@ def collection():
     files.update(from_paths(plate_files()+paired_files()+[EXHIBIT,ROOT/'assets/榆中回声.flac',
         ROOT/'影片漫游.html',ROOT/'模型图鉴.html',ROOT/'打开校园.html']))
     files.update(from_paths([PREVIEW/(x+'.jpg') for x in ['乔木四季图鉴','穿越航线','正片时间轴',
-         '校园导览','四季同机位-速览','沿线步行','漫游界面','手机漫游','影片漫游界面','三维模型图鉴','九处实机检查','东门版本对照']]))
+         '校园导览','四季同机位-速览','沿线步行','漫游界面','手机漫游','影片漫游界面','三维模型图鉴','九处实机检查','雪后走访','东门版本对照']]))
     files.update({'V5/static/'+f.name:f for f in contents(WORK/'dist')})
     files.update({'打开校园.html':WORK/'打开校园.html','先读我.txt':ROOT/'使用说明.txt','编译说明.md':ROOT/'BUILD.md'})
     archive(FULL,files)

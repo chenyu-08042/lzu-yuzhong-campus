@@ -9,7 +9,7 @@ def score():
     file=ROOT/'assets/榆中回声.flac'
     file.parent.mkdir(exist_ok=True)
     src=WORK/'sound/榆中回声.flac'
-    tmp=TEMP/'song.flac'
+    tmp=file.with_suffix('.building.flac')
     sp.run(['ffmpeg','-nostdin','-y','-v','error','-i',str(src),'-map','0:a:0','-c:a','copy',
             '-metadata','title=榆中回声','-metadata','album=萃英山下 · 四季穿越 V5',
             '-metadata','artist=榆中校园外景重构','-metadata','genre=Instrumental',

@@ -1,6 +1,6 @@
 """Bundle only the shots listed in 视频辨位.md, without copying raw footage to a public build.
 Usage: python tools/private_pack.py work/references ~/实景核对.zip
-The optional --match directory must contain the results of film/observations.py --keep.
+The optional --match directory must contain the results of film/observations.py (JPG or --keep PPM).
 """
 from pathlib import Path
 from PIL import Image
@@ -34,7 +34,7 @@ def run():
                     assert im.size==(1280,720),file
                     im.verify()
             digest[file]=hashlib.sha256(content).hexdigest()
-            archive.writestr('实景核对/'+file,content,compress_type=ZIP_STORED if file.endswith('.png') else ZIP_DEFLATED)
+            archive.writestr('实景核对/'+file,content,compress_type=ZIP_STORED if file.endswith(('.png','.jpg')) else ZIP_DEFLATED)
         key=None
         for s in (ROOT/'视频辨位.md').read_text(encoding='utf8').splitlines():
             if m:=re.match(r'^## (\d{6}) · ',s):
@@ -59,9 +59,17 @@ def run():
                 obs=o[code]
                 info.extend([poses.index(code)+56,*obs['p'],round(obs['bearing'],4), round(obs['down'],4),obs['fov'],
                              obs['roll'],obs['phase'],obs['count'],obs['median'],obs['p90']])
-                fp=io.BytesIO()
-                with Image.open(args.match/(code+'.ppm')) as im:im.save(fp,'PNG',compress_level=2)
-                add(sub+'03-V5近似机位.png',fp.getvalue())
+                source=args.match/(code+'.ppm')
+                if source.is_file():
+                    fp=io.BytesIO()
+                    with Image.open(source) as im:im.save(fp,'PNG',compress_level=2)
+                    add(sub+'03-V5近似机位.png',fp.getvalue())
+                else:
+                    source=args.match/(code+'.jpg')
+                    with Image.open(source) as im:
+                        assert im.size==(1280,720)
+                        im.verify()
+                    add(sub+'03-V5近似机位.jpg',source)
             else:info.extend(['']*12)
             assert len(info)==21
             w.writerow(info)
@@ -73,7 +81,7 @@ def run():
 
 34 段实景取样。视频文件尾号后接镜号，从 00 起算。片内时间取自解码帧的时间戳。
 25 段榆中校区画面各有原帧、邻帧增强图和 V5 近似机位图。9 段城关校区只保留两张实景图。
-PNG 按源画幅 1280 × 720 保存。原帧指视频解码后无损保存的 RGB 画面。增强保留水印，不生成新细节。
+原帧和增强图为 PNG，模型图按生成时的格式保存为 JPEG 或 PNG。图片按源画幅 1280 × 720 保存。原帧指视频解码后无损保存的 RGB 画面。增强保留水印，不生成新细节。
 配准记录中的残差是相邻视频帧间几何配准的误差。对位表的偏差是实景与模型重投影之差，两者不可混用。
 镜头和位置.csv 中 U 为模型相对高程。方位角从正北顺时针算。下俯为正。对应点表按原图像素，左上角为原点。
 机位的角度和位置供复现模型视角，无法用于实地测绘或确定航线。
@@ -83,7 +91,8 @@ PNG 按源画幅 1280 × 720 保存。原帧指视频解码后无损保存的 RG
         add('SHA256SUMS.txt',''.join(f'{h}  {k}\n' for k,h in sorted(digest.items())))
     assert len(codes)==34 and len(o)==25
     with ZipFile(tmp) as z:
-        assert sum(s.endswith('.png') for s in z.namelist())==93
+        assert sum(s.endswith(('/01-原帧.png','/02-增强.png')) for s in z.namelist())==68
+        assert sum(s.endswith(('/03-V5近似机位.png','/03-V5近似机位.jpg')) for s in z.namelist())==25
         for k,h in digest.items():assert hashlib.sha256(z.read('实景核对/'+k)).hexdigest()==h
     tmp.replace(target)
     print(target,target.stat().st_size,'bytes',len(digest),'verified entries')

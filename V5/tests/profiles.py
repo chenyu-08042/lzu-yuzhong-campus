@@ -8,8 +8,8 @@ out=root/'work/profile-test';out.mkdir(exist_ok=True,parents=True)
 manifest=json.loads((root/'work/profile-data.json').read_text())
 assert manifest['checksums']['V5']==hashlib.sha256((root/'work/pack/walk.pack').read_bytes()).hexdigest()
 routes=manifest['routes']
-assert len(routes)==42
-assert len(list(csv.reader((root/'previews/步行剖面表.csv').read_text(encoding='utf-8-sig').splitlines())))==43
+assert len(routes)==47
+assert len(list(csv.reader((root/'previews/步行剖面表.csv').read_text(encoding='utf-8-sig').splitlines())))==48
 for r in routes:
     a=r['samples']
     assert 2<len(a)<=1382 and all(len(s)==(13 if r['width'] else 4) for s in a)
@@ -68,12 +68,16 @@ def test(b,mobile):
     plate();snap('ramp');click('#prev');plate();snap('stairs')
     click('#shade');assert q('canvasMode')=='shade'
     click('#guide');click('#plan');plate()
-    assert q('Object.keys(TRAILS.plans).length')==14
+    assert q('Object.keys(TRAILS.plans).length')==15
+    assert q("""routes.find(r=>r.id==='juyuan').plates.every(([t,id],i)=>{
+        const r=routes.find(r=>r.id==='juyuan');
+        return pins[id][0]===r.marks[i][1] && TRAILS.images[id].startsWith('data:image/webp;base64,');
+    })""")
     assert q("""routes.every(r=>!r.plan||r.samples.every(([x,y,h])=>{
        const p=TRAILS.plans[r.plan],[a,b,c,d]=p.bounds;
        return x>a&&x<c&&y>b&&y<d&&h<p.cut-1.3;
     }))""")
-    for dest in (['walk-25-1','walk-17-3'] if mobile else ['walk-25-1','walk-25-2','walk-26-2','walk-17-3','walk-2-2']):
+    for dest in (['walk-25-1','walk-17-3'] if mobile else ['walk-25-1','walk-25-2','walk-26-2','walk-17-3','walk-2-2','walk-56-1']):
         p.evaluate('id=>select(routes.find(r=>r.id===id))',dest)
         plate();snap(dest)
         if not mobile:

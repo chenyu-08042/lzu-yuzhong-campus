@@ -16,7 +16,7 @@ def season(t):
     return prefix[(base+1)%4]+'季'
 CHAPTERS=[
 ('东门与花坛',1,4),('从东门望向至公楼',5,6),
-('闻欣堂与羽毛球场试排',7,10),('将军院与闻韶楼的场地',11,12),
+('闻欣堂与两侧球场',7,10),('将军院与闻韶楼的场地',11,12),
 ('天山堂',13,15),('秦岭堂',16,18),('贺兰堂与庭院',19,21),
 ('台阶与道路',22,25),('山脚与全校地形',26,27),
 ('南区与昆仑堂',28,31),('校外街道与远景',32,36),
@@ -40,7 +40,7 @@ def sheets(rows,folder,out,draft):
         text(pad,s(17),'萃英山下     /     兰州大学榆中校区    ·    三维模型同机位对照',tag,quiet)
         text(right,s(17),f'{i:02d}     /     {len(CHAPTERS):02d}',tag,quiet,'rm')
         text(pad,s(39),name,title)
-        text(right,s(41),'两版共用相机、季节和光照     ·     地面高度按各版模型计算',body,quiet,'rm')
+        text(right,s(41),'两版共用机位、季节和光照     ·     各自保留原有地势',body,quiet,'rm')
         pen.line([pad,s(55),right,s(55)],fill='#b3c2b9',width=s(.6))
         for n,k in enumerate(('V4','V5')):
             text(pad+n*(width+gap),s(67),k+'   /   '+['四季版','校景更新'][n],strong,accent if n else quiet)

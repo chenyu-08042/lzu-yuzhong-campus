@@ -860,6 +860,7 @@ def common(m,poly,name,height,levels,colour,kind='school',detail=0,roof='aaa89b'
  if special is not None:special(m,b)
  return [poly]
 def periphery(m):
+ from faculty_lane import REPLACE,building as faculty_building
  obs=gateway(m)+hongyuan(m)+west_hall(m)+old_buildings(m)+northblock(m)
  all200=set([232146076,232146068,232146104,232146122,232146083,232146108,232146127,346918609,232146075,232121245,464554874,464554876,464554926,232146106,232146117,649497115])
  # OSM '院办' is now given as 学24 / 学25 by LZU; the old administrative name is not preserved.
@@ -872,6 +873,11 @@ def periphery(m):
   if i==232146126:pg=pg.intersection(rect(-600,40,-440,141.17))
   x,y=pg.centroid.coords[0]
   if x>686 or not border.buffer(3).covers(pg.centroid): continue
+  if i in REPLACE:
+   obs.extend(faculty_building(m,i,pg));continue
+  if i==232146099:
+   from dorm_winter import residence
+   obs.extend(residence(m,pg));continue
   if x < -612 and -66<y<205:continue
   # The three low eastern rows are seen beyond the east garden in two
   # different seasons. Their long pale roofs face the camera in the snow.

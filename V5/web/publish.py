@@ -4,7 +4,7 @@ import base64,html,io,json,sys,re,os
 SRC=Path(__file__).resolve().parent
 ROOT=SRC.parent;WORK=ROOT/'work'
 credit=(ROOT.parent/'Yuzhong-Campus-3D'/'model'/'CREDITS.txt').read_text(encoding='utf8')
-LIST=['loader','shaders','engine','software','movement','itinerary','ambient','cartography','overlay','input','app']
+LIST=['loader','shaders','engine','software','movement','itinerary','ambient','cartography','overlay','input','reference','app']
 def js(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 def encode(data):return base64.b64encode(data).decode('ascii')
 def limited(path,limit,quality=84):
@@ -20,6 +20,17 @@ def compress(pages=True):
     guide['itineraries']=json.loads(subprocess.check_output(['node','web/itineraries.cjs'],cwd=ROOT))
     for i,s in enumerate(guide['places']):
         s['image']=limited(WORK/'places'/('p%02d.ppm'%i),(227,128))
+    # Regenerate the street cards from the user's edited model. The portable
+    # developer utility round-trips them in GUIDE without needing a renderer.
+    sys.path.insert(0,str(ROOT/'film'))
+    from walk_views import records, FIRST
+    guide['views']=[]
+    for camera,s in enumerate(records(),FIRST):
+        take=s['take']
+        guide['views'].append(dict(name=s['name'],alias=f"雪后{take[-2:]} 走访 实拍 冬 {take} {camera} "+s['note'],
+            fly=False,pose=s['p'],target=s['target'],p=s['p'][:2],fov=s['fov'],roll=0,
+            phase=s['phase'],take=take,slot=camera,note=s['note'],field=True,
+            image=limited(WORK/'walk-views'/(take+'.ppm'),(196,147))))
     cover=WORK/'still'/'52.ppm'
     if not cover.exists():cover=WORK/'places/p00.ppm'
     # The same exported artwork is used for the loading page across native render builds.
@@ -50,14 +61,17 @@ def render(guide,f,inline,sky=None):
     from observations import records
     thumbs=json.loads((SRC/'view_cards.json').read_text(encoding='ascii'))
     extras=[]
-    for camera,s in enumerate(records(),len(guide['places'])+2):
+    # DCC IDs 56–80 are stable. New walking stops never shift these slots.
+    for camera,s in enumerate(records(),56):
         take=s['take']
         note='按实景拟合的模型机位 · '+take+' · %.3f 秒'%s['seconds']
         extras.append(dict(name=s['name'],alias=take+' '+str(camera)+' '+note,fly=True,
                      pose=s['p'],target=s['target'],p=s['p'][:2],fov=s['fov'],roll=s['roll'],
                      phase=s['phase'],take=take,slot=camera,note=note,
                      image='data:image/webp;base64,'+thumbs[take]))
-    guide=dict(guide,views=extras)
+    street=[r for r in guide.get('views',()) if r.get('field')]
+    assert len(street)==32 and len(extras)==25
+    guide=dict(guide,views=extras+street)
     story=json.loads((ROOT/'film/story.json').read_text(encoding='utf8'))
     assert len(story['labels'])==len(story['captions'])
     assert abs(f['duration']-story['frames']/story['fps'])<.001

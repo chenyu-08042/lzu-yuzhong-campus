@@ -42,8 +42,9 @@ class Campus{
     this.p=new Pilot(layer,this.opt);
     this.p.place(GUIDE.places[0]);
     const season=/^#season=([0-3])$/.exec(location.hash);
-    if(season){
-      this.phase=Number(season[1]);this.weights=seasonWeights(this.phase);
+    const snowWalk=/^#trail=(?:winter|juyuan),[0-9.]+$/.test(location.hash);
+    if(season||snowWalk){
+      this.phase=snowWalk?2:Number(season[1]);this.weights=seasonWeights(this.phase);
       this.paintSeason(this.phase);
     }
     this.map=new CampusMap(GUIDE,this.p,(id,walk,lens)=>walk?this.walkTo(id):this.arrive(id,lens));
@@ -53,6 +54,7 @@ class Campus{
     $('viewReset').onclick=()=>this.nextView(0);
     $('viewExit').onclick=()=>this.leaveView(true);
     this.input=new Controls(this);
+    referencePanel(this);
     this.street=new WalkProfiles(this,GUIDE.itineraries||[]);
     this.labels=new Labels(this);
     this.applySettings(false);
@@ -261,7 +263,7 @@ class Campus{
   }
   walkOptions(){
     const bar=$('approach'),p=this.p;
-    if(this.street?.active){bar.hidden=true;this.approachID=null;return;}
+    if(this.street?.active||this.map?.shot){bar.hidden=true;this.approachID=null;return;}
     const visible=p.mode==='walk'&&!this.touring;
     let choice=null,reverse=false;
     if(visible&&!p.way.length){
@@ -310,7 +312,7 @@ class Campus{
     if(!this.map?.shot)return;
     const {roll,fov}=this.p;
     this.map.shot=null;this.viewIndex=-1;
-    document.body.classList.remove('sightline');$('viewStrip').hidden=true;
+    document.body.classList.remove('sightline','fieldView');$('viewStrip').hidden=true;
     if(smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       this.leveling={roll,fov,last:fov,zoom:true,elapsed:0,duration:.44+.005*Math.abs(fov-this.opt.fov)};
     }else{
@@ -333,7 +335,10 @@ class Campus{
       this.p.fov=spot.fov;this.p.roll=spot.roll*RAD;
       this.phase=spot.phase;this.paintSeason(this.phase);this.transition=null;
       this.weights=seasonWeights(this.phase);
-      $('viewNumber').textContent=spot.take;
+      $('viewNumber').textContent=spot.field?'雪后 '+spot.take.slice(-2):spot.take;
+      document.body.classList.toggle('fieldView',Boolean(spot.field));
+      $('viewExit').title=spot.field?'从这里继续步行 · Esc':'从这里继续飞行 · Esc';
+      $('viewExit').innerHTML=icon(spot.field?'walk':'fly')+'接管';
       $('viewStrip').hidden=false;document.body.classList.add('sightline');
     }
     this.updateMode();this.map.mini();
@@ -432,7 +437,7 @@ class Campus{
         if(this.at>=FLIGHT.duration)this.togglePlay(false);
       }
     }else{
-      moving=this.p.advance(dt);
+      moving=this.p.advance(dt,!!this.map?.shot);
       if(this.street?.active)moving=this.street.tick(dt)||moving;
       if(moving&&this.map?.shot)this.leaveView(true);
     }

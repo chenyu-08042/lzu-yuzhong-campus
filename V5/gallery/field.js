@@ -79,7 +79,7 @@ function select(ix){
   node('bearing').textContent=compass(c);
   node('compass').querySelector('svg').style.transform='rotate('+c.bearing+'deg)';
   for(const key of ['stand','what','why'])node(key).textContent=c[key];
-  node('priority').textContent=index<3?'优先核实用途':index<5?'门前空间':'路面和高差';
+  node('priority').textContent=index===0?'隔路地块':index===1?'球网数量与方向':index===2?'西翼地面高差':index<5?'门前空间':'路面和高差';
   notes.value=rows[index].note;
   check.checked=rows[index].taken;
   drawMap(c);showPhoto();progress();

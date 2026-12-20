@@ -94,7 +94,10 @@ def litter_bin(m,x,y,a):
         F.block(.566*s,0,.1,.053,.52,1.04,'485349',METAL)
     F.block(0,0,1.103,1.35,.7,.117,'888873',METAL)
 def garden(m,buildings,roads,sports):
-    m.tree_clear=unary_union([rect(118.,-79.,183.,-35.),rect(197.,-139,304,-84),rect(-107,-144,52,-99),
+    # FIELD-15 and FIELD-16 show both curved stairs with only low hedges
+    # on the glazed corners. Tall trunks would grow through the benches.
+    m.tree_clear=unary_union([rect(42.,-48.,63.,-40.),rect(80.7,-48.,96.,-43.),
+                                rect(118.,-79.,183.,-35.),rect(197.,-139,304,-84),rect(-107,-144,52,-99),
                                 rect(-176,-206,-134,-187),rect(180,-202,213,-172),
                                 rect(318,-50,397,-29),rect(-413,86,-351,117),rect(-194,139,-71,158),
                                 rect(411,-118,631,-99),rect(631,-112.3,677,-100),rect(-174,-12,-79,41)])
@@ -193,11 +196,10 @@ def garden(m,buildings,roads,sports):
             if x<-60:put('topiary',x,y,3.311,1.58,'昆仑堂前')
             if not roads.contains(Point(x,y)) and x>-55:put('ginkgo',x+1.33,y+sg*3.52,R.uniform(10.5,13.2))
     m.group('48b · 组团园艺 / 景观石、植树穴与踏步')
-    for s in [-1,1]:
-        for j in range(3):
-            x=169.6+s*(10.23+j*6.49)
-            if abs(x-148.)>5.:put('juniper',x,-62.6+R.uniform(-.46,.67),R.uniform(4.78,6.85),1.32)
-        flowerband([(169.6+s*7.4,-59.86),(169.6+s*(26. if s>0 else 16.2),-59.74)],1.48,['pink','gold'],.66,.42)
+    # Keep the confirmed bicycle court open. The older uninterrupted
+    # flower band across the passage is reduced to two flanking beds.
+    for x1,x2 in ((144.5,151.85),(184.5,195.6)):
+        flowerband([(x1,-59.86),(x2,-59.74)],1.48,['pink','gold'],.66,.42)
     # Stepping stones and rows of conifers opposite the museum, source: museum view.
     F=Face(m,-187.83,-234.82,0,.824)
     import museum_grove
@@ -216,6 +218,8 @@ def garden(m,buildings,roads,sports):
             x=-164+8.97*j+R.uniform(-.58,.58);y=302+i*8.64+R.uniform(-.52,.52)
             if not buildings.contains(Point(x,y)) and not roads.contains(Point(x,y)):put('blossom',x,y,R.uniform(4.86,7.92),1.17,'梅园')
     m.group('48c · 路旁小品 / 蓝白指路牌与休憩设施')
+    import field_streets
+    field_streets.streetscape(m)
     guide_sign(m,-77.5,64.65,0,'隆基路','Longji Road','闻欣堂','Wenxin Hall')
     guide_sign(m,68.59,-58.27,0,'树帜大道','Shuzhi Avenue','贺兰堂','Helan Hall')
     guide_sign(m,81.74,-171.46,pi,'安亭大道','Anting Avenue','秦岭堂','Qinling Hall')

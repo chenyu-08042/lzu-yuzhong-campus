@@ -1,5 +1,6 @@
 #pragma once
 #include "base.hpp"
+#include "winter_road.hpp"
 // Coordinate-space materials so growth and weather stay locked to the geometry under fast camera motion.
 inline float seam(float t,float w,float dx){
     return (1-smooth(w*.33f-dx,w+dx,fabsf(frac(t+.5f)-.5f)))*min(1.f,w*1.8f/max(.0001f,dx));
@@ -130,9 +131,17 @@ struct Shading {
             c*=g;
             float depth=smooth(.074f,.89f,d+(a-.5f)*1.38f*d+(u-.5f)*.67f*d);
             if(d==0.f)depth=0.f;
-            // Cold lawns show through the snow in irregular patches, more
-            // strongly than on roof sheeting or the paved plinths.
-            depth*=.786f+.18f*b+.052f*u;
+            // Snow in FIELD-21..23 breaks into tufts over the dry lawn.
+            // Filter small ice clumps as the camera rises. Their position is
+            // defined in metres, so the texture stays fixed during a fly-by.
+            if(d>0.f){
+                float grain=0.f;
+                if(pix<.25f)
+                    grain=(noise(7.19f*x+.72f*y,8.42f*y)-.5f)*(1.f-smooth(.037f,.25f,pix));
+                float tufts=.33f*(a-.5f)+.17f*(b-.5f)+.405f*(u-.46f)+grain*.427f;
+                float drift=smooth(-.167f,.108f,tufts+.092f);
+                depth*=.207f+.748f*drift;
+            }
             c=mix(c,V(.911,.939,.971)*(.938f+.126f*b+.085f*(u-.5f)),depth);
             mat.smoothness=.018f;
         }else if(m==RIDGE ||m==ROCK){
@@ -198,15 +207,35 @@ struct Shading {
                     c=c*V(.897,.889,.88);mat.smoothness=.033f+.19f*d;
                     finish*=.931f+.135f*wear;
                     if(pix<.12f)finish+=.274f*(noise(x*53.f,y*65.f)-.5f)*(1-smooth(.012f,.097f,pix));
-                    d*=.084f+.125f*wear;
-                }else d*=(m==SPORT?.71f:.38f);
+                    if(d>0.f){
+                        d*=sweptAsphalt(x,y,wear,noise,smooth);
+                        if(pix<.115f){
+                            float fine=noise(x*6.34f+.57f*y,y*18.3f);
+                            d*=1.f+.355f*(fine-.5f)*(1.f-smooth(.007f,.115f,pix));
+                        }
+                    }
+                }else if(m==SPORT){
+                    // Only the blue courts east of Wenxin have been swept.
+                    const bool swept=x>-103.f&&x<-77.f&&y>77.f&&y<127.f;
+                    d*=swept?.045f+.115f*wear:.71f;
+                }else d*=.38f;
             }else if(m==PATH){
                 float p1=.70711f*(x+y),p2=.70711f*(x-y);
                 if(c.x>.76f){
                     finish=bricks(x-.024f*y,y+.024f*x,1.65f,1.352f,.012f,pix);
                     c=c*V(.974,.979,.983);
                 }else finish=bricks(p1,p2,3.2f,1.019f,.021f,pix);
-                d*=.49f+.346f*noise(x*.46f,y*.46f);
+                if(d>0.f){
+                    float slush=noise(x*.46f,y*.46f);
+                    float marks=noise(2.77f*x+.39f*y,3.06f*y);
+                    if(pix<.139f)marks+=(noise(15.2f*x,14.7f*y)-.5f)*.78f*(1.f-smooth(.018f,.139f,pix));
+                    float patch=smooth(.295f,.736f,.59f*slush+.41f*marks);
+                    // Less snow on walked stone. Keep the unswept concrete
+                    // by the west net pale, including its expansion joints.
+                    bool west=x>-176.f&&x<-145.f&&y>78.f&&y<132.f;
+                    d*=west?.523f+.45f*patch:.115f+.738f*patch;
+                    finish*=1.f-.118f*s.snow*(1.-patch);
+                }
             }else if(m==BRICK ||m==CLAD ||m==MASON){
                 float u=abs(nz)>.59f?x:n.y*x-n.x*y;
                 float v=abs(nz)>.59f?y:p.z;

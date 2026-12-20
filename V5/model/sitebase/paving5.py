@@ -105,7 +105,7 @@ def _triangulate(parts):
     return xy,np.vstack(faces).astype('i4') if faces else np.empty((0,3),'i4')
 
 
-def pave(m,pg,top,color,mat=ROAD,tol=.0010):
+def pave(m,pg,top,color,mat=ROAD,tol=.0010,split=None):
     """top is an offset in metres or a vectorised offset function of x and y."""
     if pg.is_empty:return
     x0,y0,x1,y1=pg.bounds
@@ -120,7 +120,8 @@ def pave(m,pg,top,color,mat=ROAD,tol=.0010):
     area=shapely.set_precision(pg,0.)
     parts=[row for row in _cells(area,tol) if len(row)]
     if not parts:return
-    xy,f=_triangulate(np.concatenate(parts))
+    parts=np.concatenate(parts)
+    xy,f=_triangulate(split(parts) if split else parts)
     if not len(f):return
     x,y=xy.T
     offset=top(x,y) if callable(top) else top

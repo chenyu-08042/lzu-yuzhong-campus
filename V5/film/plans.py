@@ -16,8 +16,8 @@ def tile_key(route):
     if not route['id'].startswith('walk-'):return ''
     j=route['id'].split('-')[1]
     if j in ('2','29','33'):return 'gate'
-    if j=='27' or route['id']=='walk-17-3':return 'courts'
-    if j in ('5','7','17','22','25','26','32','41','42','45','46','49'):return 'p'+j
+    if j in ('27','55') or route['id'] in ('walk-17-3','walk-17-4'):return 'courts'
+    if j in ('5','7','17','22','25','26','32','41','42','45','46','49','56'):return 'p'+j
     return ''
 def tiles(scene):
     result={}
@@ -30,6 +30,9 @@ def tiles(scene):
         a=np.array(points)
         cx,cy,_=(a.max(axis=0)+a.min(axis=0))/2
         sx,sy,_=np.ptp(a,axis=0)
+        if code=='courts':
+            # Full eastern enclosure, west stand and hall on the same sheet.
+            cx,cy,sx,sy=-126.9,93.,85.,60.
         dx=max(90,sx+60,1.14*(sy+43))
         dy=max(66,sy+43,.63*dx)
         # Keep room for the buildings as well as the approaches. The landing

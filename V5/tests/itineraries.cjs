@@ -7,7 +7,7 @@ const doc=fs.readFileSync(process.argv[2]||'榆中漫游.html','utf8');
 const begin=doc.indexOf('const GUIDE=')+'const GUIDE='.length,end=doc.indexOf(',FLIGHT=',begin);
 const guide=JSON.parse(doc.slice(begin,end)),atlas=JSON.parse(fs.readFileSync('work/profile-data.json'));
 const lines=guide.itineraries.map(r=>new Line(r));
-assert.equal(lines.length,atlas.routes.length);assert.equal(lines.length,42);
+assert.equal(lines.length,atlas.routes.length);assert.equal(lines.length,47);
 let frames=0,count=0,minRadius=100,peakZ=0,peakXY=0;
 const failed=[];
 const position=(p,v)=>Math.hypot(p.x-v[0],p.y-v[1]);

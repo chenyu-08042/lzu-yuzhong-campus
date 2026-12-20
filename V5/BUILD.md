@@ -35,6 +35,7 @@ export EMBREE_LINK="-L/opt/embree/lib -Wl,-rpath,/opt/embree/lib -lembree4"
 | --- | --- | --- |
 | 重新构建默认集合 | `python build.py` | 漫游、GLB、Blender、组件、数据表和字幕 |
 | 网页与静态站点 | `python build.py web` | `榆中漫游.html` 和 `work/dist/` 的 8 个文件 |
+| 步行线路与三维模型 | `python build.py clearance corridors` | 用原始三维场景独立检查 47 条导览和 2,695 组地点导航，覆盖脚下支撑、身体净空及眼前枝叶 |
 | 树干与地面贴合 | `python build.py roots` | 以实际三角面检查乔木与花灌木的布点，排除散落叶片和草坪草 |
 | 整校通用模型 | `python build.py glb` | `assets/榆中校区-季节.glb`，每季一个 |
 | Blender 工程 | `python build.py blend` | 自带贴图、季节控制器和镜头的 .blend，保存后自动复开 |
@@ -44,15 +45,16 @@ export EMBREE_LINK="-L/opt/embree/lib -Wl,-rpath,/opt/embree/lib -lembree4"
 | 资料表和字幕 | `python build.py register titles` | `data/` 的地标字幕、场景部件、名录、布点、道路、机位与航线表 |
 | 兼容 GPU 实例化的引擎 | `python build.py glb-gpu` | 可选的 `work/gpu/`，需支持 EXT_mesh_gpu_instancing |
 | 四季插图 | `python build.py stills trees` | 40 幅 3840 × 2160 画面、四季画册、同机位总图和八种乔木图鉴 |
-| 版本比较 | `python build.py profiles compare` | 42 条步行与高程剖面，14 张局部平面图，36 组成对 1080p 画面，对比页和 11 张图版 |
+| 版本比较 | `python build.py profiles compare` | 47 条步行与高程剖面，15 张局部平面图，36 组成对 1080p 画面，对比页和 11 张图版 |
 | 补拍手册 | `python build.py field` | 九个行人视角、六张底图、指南针与离线记录 |
-| 实景机位和离线首页 | `python build.py reference launcher` | 25 个模型取景以及相对路径不同的两份首页。完整链接需要下文的所有媒体 |
+| 场地放样 | `python build.py court` | 由底图和场地参数生成 `data/闻欣堂放样.json` 与 `previews/闻欣堂比例图.html` |
+| 实景机位和离线首页 | `python build.py reference walkshots launcher` | 25 个视频取景、32 个雪后地面机位以及相对路径不同的两份首页。完整链接需要下文的所有媒体 |
 
 构建器会重新执行点名的目标，已生成的依赖默认复用。它不会根据源码时间自动判断过期。以下命令应在同一次调用里指定，才能让依赖变化传递到后续目标。
 
 ```bash
 # 改建筑、地面、道路或植物后，同时刷新导航、网页和导出
-python build.py scene web glb blend parts register catalog profiles field
+python build.py scene web glb blend parts register catalog profiles court field
 # 改 WebAssembly 绘制器后
 python build.py wasm web
 # 改航线和节奏后
@@ -61,7 +63,7 @@ python build.py route probe web glb blend register titles music score
 python build.py --fresh web glb blend parts register catalog titles
 ```
 
-网页加载图和实景机位小图已随源码保存。重做封面用 `RENDER_COVER=1 python build.py thumbs web`。修改模型后，已有的影片、截图与版本比较需要各自重做，不能只刷新网页。
+网页加载图和实景机位小图已随源码保存。更新视频对位缩略图时，运行 `python build.py reference`，接着执行 `python film/observations.py --cards` 和 `python build.py web`。重做封面用 `RENDER_COVER=1 python build.py thumbs web`。修改模型后，已有的影片、截图与版本比较需要各自重做，不能只刷新网页。
 
 ### 修改哪一个文件
 
@@ -70,6 +72,10 @@ python build.py --fresh web glb blend parts register catalog titles
 | 位置与高程 | `model/ridge.py`、`model/earthworks.py`、`model/sitebase/` |
 | 校门和两处花坛 | `model/east_gate*.py`、`model/arrival_garden.py` |
 | 建筑入口和路面连接 | `model/teaching*.py`、`model/wenxin.py`、`model/library_steps.py` |
+| 菊园与教工宿舍 | `model/dorm_winter.py`、`model/faculty_lane.py`、`model/field_streets.py`、`model/winter_road.py` |
+| 闻欣堂与球场 | `model/wenxin_hall.py`、`model/wenxin_sides.py`、`model/court_plan.py`、`gallery/court.js` |
+| 教学区实拍细节 | `model/lecture_detail.py`、`model/qin_detail.py`、`model/parked_car.py` |
+| 地面机位及照片对照 | `data/雪后走访.json`、`film/walk_views.py`、`web/reference.js`、`gallery/match.js` |
 | 校外道路、街景与地貌 | `model/outskirts*.py` |
 | 植物样本和分布 | `model/flora.py`、`model/lawns.py`、`model/gardens.py` |
 | 碰撞、步行地面和路线 | `web/nav.cpp`、`web/motion.py`、`web/routing.py`、`web/guide.py`、`web/movement.js` |
@@ -85,7 +91,7 @@ python build.py --fresh web glb blend parts register catalog titles
 ## V4 比较输入与音源
 
 - 完整重建包已带 `V5/baseline/v4.bin`、`V5/baseline/v4-walk.pack` 及 `V5/work/bank/` 的 142 个 CC0 音符。分项下载时，将配套输入解压到工程顶层，合并同名 V5 目录即可。
-- Git 主分支只维护 V5 和共用建模输入。若要重新制作版本对照，下载 [对照数据和音源](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.0.0-assets/yuzhong-rebuild.zip)，合并同名 V5 目录。也可以从 [V4 标签](https://github.com/chenyu-08042/lzu-yuzhong-campus/tree/v4.0.0) 单独重建，设置 `V4_WORLD`、`V4_WALK` 指向 V4 的场景和步行层。两次对照渲染用同一套光照、天气和相机。
+- Git 主分支只维护 V5 和共用建模输入。若要重新制作版本对照，下载 [对照数据和音源](https://raw.githubusercontent.com/chenyu-08042/lzu-yuzhong-campus/v5.1.0-assets/yuzhong-rebuild.zip)，合并同名 V5 目录。也可以从 [V4 标签](https://github.com/chenyu-08042/lzu-yuzhong-campus/tree/v4.0.0) 单独重建，设置 `V4_WORLD`、`V4_WALK` 指向 V4 的场景和步行层。两次对照渲染用同一套光照、天气和相机。
 - Git 中不存放采样库缓存。可使用配套输入，或运行 `python film/bank.py --fetch` 获取指定提交的 VSCO-2-CE 选段。已有本地库可将 `--fetch` 换为其根目录。配乐以外的目标不依赖音源。
 - 对位点和机位结果存于 `data/对位/`。自行处理拥有使用权的参考视频时，`tools/` 中的可选工具还需要 OpenCV 和 PyAV。构建和游玩均不需要提供视频。
 
@@ -108,15 +114,26 @@ python build.py mux exhibit cinema timeline
 
 `film/plan.cpp` 从 `work/world.bin` 对场景做水平剖切，`film/plans.py` 根据各入口平台和路线的高度设置切面，叠加建筑轮廓、树冠与灌木符号。修改剖切器后用 `python build.py plan profiles`，只改图的界面可用 `python film/profiles.py quick` 复用缓存。
 
-调整沿线步行时，`web/itinerary.js` 负责进度、定位和转向，改完可用 `dev.py` 预览。更改 `web/itineraries.cjs` 里的路线或底层寻路数据后，请重新生成网页和剖面，再检查 42 条路线。跨区路线依次经过指定站位，主干道读取建模时生成的 `work/road_network.json`，`register` 会将副本保存到 `data/道路中心线.json`，局部路线使用站位表中的通路。`#trail=walk-25-1,5.25` 表示从秦岭堂主阶这条路线的第 5.25 米进入，距离按水平折线计算。
+需要复核源码包时，先生成 `scene route ground guide`，再执行 `python tests/rebuild.py`。脚本将建模输入复制到空临时目录，重建地形、建筑、植被、飞行与导航，逐项比对场景文件、数值数组、地面机位和 47 条导览。它会单独使用临时磁盘，原项目的影片检查点不受影响。
+
+调整沿线步行时，`web/itinerary.js` 负责进度、定位和转向，改完可用 `dev.py` 预览。更改 `web/itineraries.cjs` 里的路线或底层寻路数据后，请重新生成网页和剖面，再检查 47 条路线。跨区路线依次经过指定站位，主干道读取建模时生成的 `work/road_network.json`，`register` 会将副本保存到 `data/道路中心线.json`，局部路线使用站位表中的通路。`#trail=walk-25-1,5.25` 表示从秦岭堂主阶这条路线的第 5.25 米进入，距离按水平折线计算。
+
+修改 `web/nav.cpp` 中的碰撞判断或 `web/routing.py` 中的道路权重后，把下面第一条命令改成 `python build.py ground guide web profiles field`。主干道沿建模中心线检查，不能通过降低净空阈值或改动剖面采样线来隐藏障碍。碰撞层更新后，若站位移到附近的空地，请同时执行 `python build.py finish glb blend register sidebar`，将地图站位同步到固定相机和机位表。只改界面时可跳过三维射线检查。
 
 ```bash
-python build.py web profiles field
+python build.py web profiles field court
+node tests/graded.cjs --matrix
+python build.py clearance corridors
 node tests/itineraries.cjs
 python tests/itineraries.py
 python tests/profiles.py
 python tests/field.py
+python tests/court_plan.py
+python tests/views.py
+python tests/reference.py
 ```
+
+实拍资料有两类站位。雪后走访机位放在 `data/雪后走访.json` 中。字段 `xy` 是平面位置，`target` 是空间目标，`hfov` 是水平视角。按 `FIELD-01` 至 `FIELD-32` 排列。执行 `python build.py guide web register glb blend walkshots launcher` 可用新机位更新三维模型与入口页。网页对照功能在本机读取指定照片，测试使用程序生成的棋盘格。构建包只收录模型视角和数值。
 
 补拍站位放在 `gallery/field.json`，以米为单位记录相机平面位置和三维目标。`film/field.py` 通过 `web/guide.py` 读取漫游层的净空和眼高，按模型北向计算方位。缓存按几何、渲染器、视角和采样的摘要复用，改文本或界面时只需重新运行 `python build.py field`。
 

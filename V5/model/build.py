@@ -2,7 +2,7 @@
 from common import *
 import ground, streets, landmarks
 import ridge, sports, gardens, architecture, bronze, courtyard
-import east_gate, teaching, wenxin, eagle_court, outskirts, earthworks, mural
+import east_gate, teaching, wenxin, eagle_court, outskirts, earthworks, mural, dorm_winter, field_streets, faculty_lane
 from collections import Counter
 
 class Site(Model):
@@ -33,7 +33,8 @@ def route_extensions(base):
       ('road','人文社科组团东路',5.8,[(193.5,-364.52),(193.5,-494.0)]),
       ('walk','南操西侧步道',2.34,[(197.6,-364.42),(197.6,-494.0)]),
       ('walk','陇山堂前庭',5.72,[(-26.44,-204.),(-25.67,-180.64)]),
-      ('walk','羽毛球场东门',3.08,[(-67.,4.2),(-76.,4.2)]),
+      ('walk','菊园3–4号公寓',4.2,[(-463.,-5.35),(-434.25,-5.35)]),
+      ('walk','隆基大道南侧空地东口',3.08,[(-67.,4.2),(-76.,4.2)]),
       ('walk','明远楼前',3.7,[(-544.,-42.),(-598.,-42.),(-619.,-41.)])]
     from arrival_garden import walks
     extra.extend(('walk',name,width,path) for name,width,path in walks())
@@ -59,7 +60,7 @@ def annotate(a):
         if not size:continue
         I=order[p:p+size];p+=size
         name=L[j]
-        if name.startswith(('24 ·','18b · 坚守·奋斗 / commemorative','03 · 简易足球场','44 ·','34 · 东南组团 3','34 · 东南组团 4')):
+        if name.startswith(('24 ·','18b · 坚守·奋斗 / commemorative','44 ·','34 · 东南组团 3','34 · 东南组团 4')):
             ok[I]=False
             continue
         if name.startswith('01a'): M[I]=PATH
@@ -104,7 +105,7 @@ def annotate(a):
     names={label:i for i,label in enumerate(ids)}
     revised={'03 · 西区篮排球场':12,'10 ·':16,'13 ·':19,'15 · 秦岭堂':22,
              '18 ·':26,'22 ·':32,'10a ·':161,'15c · 秦岭堂':162,'15c · 陇山堂':163,'15 · 陇山堂':21,'15b ·':23,'15d ·':198,'18a ·':165,'22a ·':182,'20b ·':33,'34a ·':142,'34b ·':143,'34c ·':144,
-             '03e ·':197,'15e ·':199,'43 ·':211}
+             '03e ·':197,'30 · 菊园':60,'15e ·':199,'43 ·':211}
     mapping=np.full(len(L),-1,np.int32)
     for j in np.unique(G[ok]):
         name=str(L[j])
@@ -139,7 +140,8 @@ def map_layers(m,buildings):
                 width=2.1 if kind=='ramp' else 4.2,points=[[float(x),float(y)] for x,y in line],
                 source='V5 / reconstructed entrance route',osm=[]))
     save_json(path,roads)
-    save_json(WORK/'courts.json',[*wenxin.court_centres(),*getattr(m,'mural_courts',[])])
+    # The badminton courts west of Wenshao Hall remain a separate site.
+    save_json(WORK/'courts.json',getattr(m,'mural_courts',[]))
     # Only the road system and shopping strip are open in the distant east. The edge of the
     # bridge deck is still a barrier enforced by the real railings and the terrain height test.
     remote=unary_union([m.outside_roads,m.outside_walks]).buffer(6.5,quad_segs=3)
@@ -171,7 +173,7 @@ def assemble():
     print('Additional details',flush=True)
     buildings=unary_union([buildings,*mural.add(m),*p,rect(604,-112.5,618,-98.5)])
     from generals import reserved as villas
-    m.protected=unary_union([villas(),east_gate.reserved(),wenxin.reserved(),teaching.reserved(),eagle_court.reserved()])
+    m.protected=unary_union([villas(),east_gate.reserved(),wenxin.reserved(),teaching.reserved(),eagle_court.reserved(),dorm_winter.reserved(),field_streets.reserved(),faculty_lane.reserved()])
     shapely.prepare(m.protected)
     gardens.garden(m,buildings,roads,stadium)
     courtyard.gardens(m)
@@ -179,6 +181,9 @@ def assemble():
     # Late bedding is intentional. Raised flowerbeds and vines must not be reprojected to soil.
     east_gate.plant(m)
     eagle_court.add(m)
+    faculty_lane.plant(m)
+    dorm_winter.plant(m)
+    wenxin.plant(m)
     earthworks.add(m)
     m.campus_occupied=unary_union([buildings,stadium])
     outskirts.add(m)
